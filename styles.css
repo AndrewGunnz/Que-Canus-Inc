@@ -1047,6 +1047,40 @@ select.input {
   color: var(--fg-4);
 }
 
+/* Footer credit: a small rocket takes off, leaves its frame and lands back on the pad */
+.footer-credit { white-space: nowrap; }
+.credit-name { color: var(--fg-2); }
+.credit-rocket {
+  display: inline-block;
+  vertical-align: -0.12em;
+  margin-left: 0.35em;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+}
+.credit-rocket svg { display: block; width: 100%; height: 100%; }
+.credit-rocket .r-body { fill: var(--fg-2); }
+.credit-rocket .r-flame { fill: var(--steel); transform-origin: 5px 11px; transform: scale(0); }
+@media (prefers-reduced-motion: no-preference) {
+  .credit-rocket svg { animation: rocket-launch 3.2s cubic-bezier(0.55, 0, 0.75, 0.2) infinite; }
+  .credit-rocket .r-flame { animation: rocket-flame 3.2s ease-out infinite; }
+}
+@keyframes rocket-launch {
+  0%, 45% { transform: translate(0, 0); }
+  48%, 52% { transform: translate(0.4px, -0.2px); }
+  50% { transform: translate(-0.4px, 0.2px); }
+  80% { transform: translate(140%, -140%); opacity: 1; }
+  80.01% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  92%, 100% { transform: translate(0, 0) scale(1); opacity: 1; }
+}
+@keyframes rocket-flame {
+  0%, 44% { transform: scale(0); }
+  50% { transform: scale(1); }
+  56% { transform: scale(0.75); }
+  62%, 80% { transform: scale(1.15); }
+  86%, 100% { transform: scale(0); }
+}
+
 /* ==========================================================================
    Motion
    ========================================================================== */
