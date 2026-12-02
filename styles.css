@@ -179,7 +179,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   background: var(--btn-bg);
   color: var(--btn-fg);
   border: 1px solid var(--btn-border);
-  border-radius: var(--radius);
+  border-radius: 999px;
   font-weight: 600;
   font-size: 0.9375rem;
   letter-spacing: 0.005em;
@@ -194,8 +194,9 @@ h1, h2, h3, p, dl, dd { margin: 0; }
     transform var(--dur-press) var(--ease-out);
 }
 .btn:active { transform: scale(0.97); }
+.btn:focus-visible { border-radius: 999px; outline-offset: 4px; }
 
-.btn--lg { min-height: 56px; padding: 0 28px; font-size: 1rem; }
+.btn--lg { min-height: 56px; padding: 0 30px; font-size: 1rem; }
 
 .btn--ghost {
   --btn-bg: transparent;
@@ -318,7 +319,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   font-variant-numeric: tabular-nums;
 }
 
-.nav .btn { min-height: 40px; padding: 0 16px; font-size: 0.875rem; }
+.nav .btn { min-height: 42px; padding: 0 20px; font-size: 0.875rem; }
 
 .menu-toggle {
   display: none;
@@ -1124,7 +1125,7 @@ select.input {
   gap: 10px;
   margin-top: 18px;
 }
-.consent__btn { min-height: 44px; padding: 0 16px; font-size: 0.875rem; }
+.consent__btn { min-height: 44px; padding: 0 18px; font-size: 0.875rem; }
 @media (prefers-reduced-motion: reduce) {
   .consent { transform: none; transition: opacity 160ms ease; }
 }
