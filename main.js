@@ -12,15 +12,21 @@
     var seed = 7;
     var rnd = function () { return (seed = (seed * 16807) % 2147483647) / 2147483647; };
     var frag = document.createDocumentFragment();
-    for (var k = 0; k < 22; k++) {
+    // Geometry mirrors the design file, in logo units (2172 wide). Field: x 0–1440, y 150–410.
+    var FW = 1440, FH = 260;
+    for (var k = 0; k < 24; k++) {
+      var y = 185 + rnd() * 210, len = 80 + rnd() * 240, d = 0.9 + rnd() * 1.4,
+          b = 1.0 + rnd() * 1.2, op = 0.12 + rnd() * 0.4, sw = 1.5 + rnd() * 2.5;
       var i = document.createElement("i");
-      var len = 4 + rnd() * 11; // % of plane width
-      i.style.top = (rnd() * 96).toFixed(2) + "%";
-      i.style.width = len.toFixed(2) + "%";
-      i.style.height = (1 + rnd() * 2).toFixed(1) + "px";
-      i.style.setProperty("--d", (0.9 + rnd() * 1.3).toFixed(2) + "s");
-      i.style.setProperty("--b", (0.9 + rnd() * 1.1).toFixed(2) + "s");
-      i.style.setProperty("--o", (0.15 + rnd() * 0.4).toFixed(2));
+      i.style.top = ((y - 150) / FH * 100).toFixed(2) + "%";
+      i.style.width = (len / FW * 100).toFixed(2) + "%";
+      i.style.height = "max(1px, " + (sw / 2172 * 100).toFixed(3) + "cqw)";
+      // spawn at the cab (x≈1500) and sweep back past the bar tails, like the design
+      i.style.setProperty("--from", (1500 / len * 100).toFixed(1) + "%");
+      i.style.setProperty("--to", ((-len - 450) / len * 100).toFixed(1) + "%");
+      i.style.setProperty("--d", d.toFixed(2) + "s");
+      i.style.setProperty("--b", b.toFixed(2) + "s");
+      i.style.setProperty("--o", op.toFixed(2));
       if (k % 4 === 0) i.style.setProperty("--streak", "#8fb3d9");
       frag.appendChild(i);
     }

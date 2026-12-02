@@ -498,6 +498,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 }
 .logo-plane {
   position: absolute;
+  container-type: inline-size;
   left: 0;
   width: 100%;
   top: calc(-140 / 440 * 100%);
@@ -549,20 +550,22 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 }
 
 .logo-streaks {
-  left: 0; right: 0;
-  top: 25%;
-  height: 30%;
+  /* Wind streaks: same field as the design (x ≤ 1440, y 150–410 of 2172×724) */
+  left: 0;
+  width: 66.3%;
+  top: 20.72%;
+  height: 35.91%;
   overflow: hidden;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 15%, #000 62%, transparent 70%);
-  mask: linear-gradient(90deg, transparent, #000 15%, #000 62%, transparent 70%);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 94%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 12%, #000 94%, transparent);
 }
 .logo-streaks i {
   position: absolute;
   left: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, transparent, var(--streak, #dfe4ea));
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, var(--streak, #dfe4ea) 25%, var(--streak, #dfe4ea) 70%, transparent);
   opacity: 0;
+  will-change: transform;
 }
 
 /* ---------- Facts strip ---------- */
@@ -1204,13 +1207,14 @@ select.input {
 }
 
 .js .logo-streaks i {
-  animation: streak var(--d, 1.2s) linear var(--b, 1s) 3;
+  animation:
+    streak-in 300ms ease var(--b, 1s) forwards,
+    streak var(--d, 1.2s) linear var(--b, 1s) infinite;
 }
+@keyframes streak-in { to { opacity: var(--o, 0.4); } }
 @keyframes streak {
-  0%   { transform: translateX(1500%); opacity: 0; }
-  12%  { opacity: var(--o, 0.4); }
-  85%  { opacity: var(--o, 0.4); }
-  100% { transform: translateX(-200%); opacity: 0; }
+  from { transform: translateX(var(--from)); }
+  to   { transform: translateX(var(--to)); }
 }
 
 .js .logo-lamp {
