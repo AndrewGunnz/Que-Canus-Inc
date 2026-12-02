@@ -429,18 +429,11 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 
 .hero__slogan {
   margin-top: clamp(12px, 3vh, 40px);
-  font-size: clamp(2rem, 1.05rem + 3.4vw, 4.5rem);
+  font-size: clamp(1.75rem, 1.05rem + 3.4vw, 4.5rem);
   line-height: 1.12;
   letter-spacing: 0;
 }
-.hero__arrow {
-  display: inline-block;
-  width: 1.05em;
-  height: 0.55em;
-  margin: 0 0.06em 0 0.3em;
-  vertical-align: 0.08em;
-  color: var(--steel);
-}
+.hero__line { display: block; white-space: nowrap; }
 .hero__tagline {
   margin-top: clamp(14px, 2vh, 22px);
   font-size: clamp(0.8125rem, 0.72rem + 0.4vw, 1.0625rem);
@@ -1159,8 +1152,6 @@ select.input {
   animation-delay: calc(1100ms + var(--i, 0) * 90ms);
 }
 @keyframes intro { to { opacity: 1; transform: none; } }
-.js .hero__arrow { animation: arrow-in 700ms var(--ease-out) 1500ms both; }
-@keyframes arrow-in { from { opacity: 0; transform: translateX(-0.35em); } }
 
 /* Logo: three chrome bars arrive at speed, overshoot a hair, settle */
 .js .logo-base { opacity: 0; animation: base-in 900ms var(--ease-out) 650ms forwards; }
@@ -1226,7 +1217,7 @@ select.input {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .hero [data-intro] { transform: none; animation: intro 300ms ease forwards; animation-delay: 0ms; }
-  .js .logo-base, .js .logo-bar, .js .hero__arrow { animation: none; opacity: 1; }
+  .js .logo-base, .js .logo-bar { animation: none; opacity: 1; }
   .logo-streaks, .logo-glint { display: none; }
   .js .logo-lamp { animation: none; opacity: 0.4; }
   .js .steps::before, .js .plate__lines i { transform: none; transition: none; }
