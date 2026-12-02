@@ -170,4 +170,51 @@
       form.querySelector(".input").focus();
     });
   }
+
+  /* ---------- Cookie consent (Québec Law 25: opt-in, refusing as easy as accepting) ----------
+     Stores { analytics: true|false, at: ISO date } under "qc-consent-v1".
+     Anything that sets non-essential cookies (analytics, pixels) must check
+     window.qcConsent.analytics === true, or wait for the "qc:consent" event. */
+  var consent = document.getElementById("consent");
+  if (consent) {
+    var KEY = "qc-consent-v1";
+    var opener = null;
+    var read = function () {
+      try { return JSON.parse(window.localStorage.getItem(KEY)); } catch (e) { return null; }
+    };
+    var stored = read();
+    window.qcConsent = stored || { analytics: false, at: null };
+
+    var showConsent = function (fromButton) {
+      opener = fromButton || null;
+      consent.hidden = false;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { consent.classList.add("is-in"); });
+      });
+      if (fromButton) consent.querySelector("[data-consent]").focus({ preventScroll: true });
+    };
+    var hideConsent = function () {
+      consent.classList.remove("is-in");
+      var done = function () { consent.hidden = true; consent.removeEventListener("transitionend", done); };
+      consent.addEventListener("transitionend", done);
+      setTimeout(done, 400);
+      if (opener) { opener.focus({ preventScroll: true }); opener = null; }
+    };
+
+    consent.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-consent]");
+      if (!btn) return;
+      var value = { analytics: btn.getAttribute("data-consent") === "accept", at: new Date().toISOString() };
+      try { window.localStorage.setItem(KEY, JSON.stringify(value)); } catch (err) { /* private mode: choice lasts this visit */ }
+      window.qcConsent = value;
+      document.dispatchEvent(new CustomEvent("qc:consent", { detail: value }));
+      hideConsent();
+    });
+
+    document.querySelectorAll("[data-consent-open]").forEach(function (b) {
+      b.addEventListener("click", function () { showConsent(b); });
+    });
+
+    if (!stored) setTimeout(function () { showConsent(null); }, reduceMotion ? 0 : 1600);
+  }
 })();

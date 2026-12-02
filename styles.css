@@ -1027,12 +1027,22 @@ select.input {
   font-size: 0.8125rem;
   color: var(--fg-4);
 }
-.footer__sublinks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; }
-.footer__sublinks a { color: var(--fg-2); transition: color var(--dur-ui) ease; }
+.footer__credit { margin-top: 8px; }
+.footer__sublinks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.footer__sublinks a,
+.footer__cookies { color: var(--fg-2); transition: color var(--dur-ui) ease; }
+.footer__cookies {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: inherit;
+  cursor: pointer;
+}
 
 @media (hover: hover) and (pointer: fine) {
   .footer__links a:hover,
-  .footer__sublinks a:hover { color: #fff; }
+  .footer__sublinks a:hover,
+  .footer__cookies:hover { color: #fff; }
 }
 
 @media (max-width: 960px) {
@@ -1077,6 +1087,46 @@ select.input {
   56% { transform: scale(0.75); }
   62%, 80% { transform: scale(1.15); }
   86%, 100% { transform: scale(0); }
+}
+
+/* ---------- Cookie consent ---------- */
+.consent {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 60;
+  width: min(400px, calc(100vw - 32px));
+  padding: 22px 22px 20px;
+  background: var(--ink-2);
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35), 0 24px 48px -12px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 220ms ease, transform 320ms var(--ease-out);
+}
+.consent.is-in { opacity: 1; transform: none; }
+.consent__title {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  color: var(--fg-1);
+}
+.consent__text {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--fg-3);
+  text-wrap: pretty;
+}
+.consent__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+.consent__btn { min-height: 44px; padding: 0 16px; font-size: 0.875rem; }
+@media (prefers-reduced-motion: reduce) {
+  .consent { transform: none; transition: opacity 160ms ease; }
 }
 
 /* ==========================================================================
