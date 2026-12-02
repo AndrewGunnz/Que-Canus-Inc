@@ -452,6 +452,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 }
 
 .hero__actions {
+  margin-top: clamp(28px, 3vw, 40px);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -769,6 +770,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 @media (max-width: 900px) { .company__grid { grid-template-columns: 1fr; align-items: start; } }
 
 .company__text { display: grid; gap: 22px; }
+.company__body { color: var(--fg-3); line-height: 1.65; max-width: 34em; text-wrap: pretty; }
 
 .facts-list {
   display: grid;
@@ -1037,14 +1039,84 @@ select.input {
 }
 
 .footer {
+  border-top: 1px solid var(--line-1);
+  background: var(--ink-1);
+  font-size: 0.9375rem;
+  color: var(--fg-3);
+}
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  gap: 48px clamp(32px, 4vw, 64px);
+  padding-block: clamp(48px, 6vw, 72px) clamp(56px, 7vw, 88px);
+}
+.footer__logo { display: inline-block; }
+.footer__logo img { width: 200px; height: auto; }
+.footer__about {
+  max-width: 21rem;
+  margin-top: 28px;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--fg-3);
+  text-wrap: pretty;
+}
+.nowrap { white-space: nowrap; }
+.footer__places { margin-top: 16px; font-size: 0.875rem; color: var(--fg-2); }
+
+.footer__heading {
+  margin: 0 0 22px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-4);
+}
+.footer__links {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer__links a {
+  color: var(--fg-2);
+  transition: color var(--dur-ui) ease;
+}
+.footer__phone { font-variant-numeric: tabular-nums; }
+.footer__office { display: grid; gap: 4px; font-size: 0.875rem; line-height: 1.5; color: var(--fg-2); }
+.footer__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--fg-4);
+}
+
+.footer__bottom {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 12px 24px;
-  padding-block: 28px;
+  gap: 20px 32px;
+  padding-block: 28px 36px;
   border-top: 1px solid var(--line-1);
   font-size: 0.8125rem;
   color: var(--fg-4);
+}
+.footer__sublinks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 12px; }
+.footer__sublinks a { color: var(--fg-2); transition: color var(--dur-ui) ease; }
+
+@media (hover: hover) and (pointer: fine) {
+  .footer__links a:hover,
+  .footer__sublinks a:hover { color: #fff; }
+}
+
+@media (max-width: 960px) {
+  .footer__top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+  .footer__col:last-child { grid-column: 1 / -1; }
+  .footer__bottom { align-items: flex-start; flex-direction: column; }
 }
 
 /* Footer credit: a small rocket takes off, leaves its frame and lands back on the pad */
