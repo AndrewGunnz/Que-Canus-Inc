@@ -1,0 +1,166 @@
+/* Que-Canus Inc. — progressive enhancement only. The page is complete without it. */
+(function () {
+  "use strict";
+
+  var doc = document.documentElement;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lang = doc.lang && doc.lang.slice(0, 2) === "fr" ? "fr" : "en";
+
+  /* ---------- Hero speed streaks (seeded, so every visit looks the same) ---------- */
+  var streaks = document.querySelector(".logo-streaks");
+  if (streaks && !reduceMotion) {
+    var seed = 7;
+    var rnd = function () { return (seed = (seed * 16807) % 2147483647) / 2147483647; };
+    var frag = document.createDocumentFragment();
+    for (var k = 0; k < 22; k++) {
+      var i = document.createElement("i");
+      var len = 4 + rnd() * 11; // % of plane width
+      i.style.top = (rnd() * 96).toFixed(2) + "%";
+      i.style.width = len.toFixed(2) + "%";
+      i.style.height = (1 + rnd() * 2).toFixed(1) + "px";
+      i.style.setProperty("--d", (0.9 + rnd() * 1.3).toFixed(2) + "s");
+      i.style.setProperty("--b", (0.9 + rnd() * 1.1).toFixed(2) + "s");
+      i.style.setProperty("--o", (0.15 + rnd() * 0.4).toFixed(2));
+      if (k % 4 === 0) i.style.setProperty("--streak", "#8fb3d9");
+      frag.appendChild(i);
+    }
+    streaks.appendChild(frag);
+  }
+
+  /* ---------- Pause idle hero loops when off-screen ---------- */
+  var hero = document.querySelector(".hero");
+  if (hero && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      hero.setAttribute("data-paused", entries[0].isIntersecting ? "false" : "true");
+    }).observe(hero);
+  }
+
+  /* ---------- Header state ---------- */
+  var header = document.querySelector(".site-header");
+  var onScroll = function () {
+    header.setAttribute("data-scrolled", window.scrollY > 8 ? "true" : "false");
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Mobile menu ---------- */
+  var toggle = document.querySelector(".menu-toggle");
+  var nav = document.getElementById("site-nav");
+  var setMenu = function (open) {
+    toggle.setAttribute("aria-expanded", String(open));
+    nav.setAttribute("data-open", String(open));
+    toggle.setAttribute("aria-label", open
+      ? (lang === "fr" ? "Fermer le menu" : "Close menu")
+      : (lang === "fr" ? "Ouvrir le menu" : "Open menu"));
+  };
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      setMenu(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia("(min-width: 901px)").addEventListener("change", function (m) {
+      if (m.matches) setMenu(false);
+    });
+  }
+
+  /* ---------- Scroll reveals ---------- */
+  var revealables = document.querySelectorAll("[data-reveal], .steps, .plate");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+    revealables.forEach(function (el) { io.observe(el); });
+  } else {
+    revealables.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* ---------- Active section in nav ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav__link"));
+  if (links.length && "IntersectionObserver" in window) {
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var link = byId[entry.target.id];
+        if (!link) return;
+        if (entry.isIntersecting) {
+          links.forEach(function (l) { l.removeAttribute("aria-current"); });
+          link.setAttribute("aria-current", "true");
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(byId).forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) spy.observe(s);
+    });
+  }
+
+  /* ---------- Quote form ---------- */
+  var form = document.getElementById("quote-form");
+  var sent = document.getElementById("quote-sent");
+  if (form && sent) {
+    var msg = {
+      en: { required: "Required.", contact: "Enter an email or a phone number." },
+      fr: { required: "Champ obligatoire.", contact: "Entrez un courriel ou un numéro de téléphone." }
+    }[lang];
+
+    var looksLikeContact = function (v) {
+      return /\S+@\S+\.\S+/.test(v) || v.replace(/\D/g, "").length >= 10;
+    };
+
+    var validate = function (field) {
+      var err = document.getElementById(field.id + "-error");
+      var v = field.value.trim();
+      var problem = "";
+      if (field.required && !v) problem = msg.required;
+      else if (field.name === "contact" && v && !looksLikeContact(v)) problem = msg.contact;
+      field.setAttribute("aria-invalid", problem ? "true" : "false");
+      if (err) err.textContent = problem;
+      return !problem;
+    };
+
+    form.addEventListener("blur", function (e) {
+      if (e.target.matches(".input[required], [name=contact]") && e.target.value) validate(e.target);
+    }, true);
+    form.addEventListener("input", function (e) {
+      if (e.target.getAttribute("aria-invalid") === "true") validate(e.target);
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var fields = form.querySelectorAll(".input[required], [name=contact]");
+      var firstBad = null;
+      fields.forEach(function (f) { if (!validate(f) && !firstBad) firstBad = f; });
+      if (firstBad) { firstBad.focus(); return; }
+
+      // TODO: connect to the real endpoint (Formspree, Netlify Forms, or an email relay).
+      // Set form.action and remove preventDefault-based handling, or POST with fetch here.
+      form.hidden = true;
+      sent.hidden = false;
+      requestAnimationFrame(function () { sent.classList.add("is-in"); });
+      sent.querySelector("h3").focus({ preventScroll: true });
+    });
+
+    document.getElementById("quote-reset").addEventListener("click", function () {
+      form.reset();
+      form.querySelectorAll("[aria-invalid]").forEach(function (f) { f.setAttribute("aria-invalid", "false"); });
+      sent.classList.remove("is-in");
+      sent.hidden = true;
+      form.hidden = false;
+      form.querySelector(".input").focus();
+    });
+  }
+})();
