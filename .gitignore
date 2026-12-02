@@ -1,0 +1,6 @@
+# Local working state written by design skills (not part of the site)
+.taste-skill/
+.impeccable/
+.claude/settings.local.json
+.claude/skills/impeccable/scripts/bin/
+node_modules/
