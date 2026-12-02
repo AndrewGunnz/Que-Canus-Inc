@@ -197,6 +197,8 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .btn:focus-visible { border-radius: 999px; outline-offset: 4px; }
 
 .btn--lg { min-height: 56px; padding: 0 30px; font-size: 1rem; }
+.btn--xl { min-height: 64px; padding: 0 38px; gap: 12px; font-size: 1.0625rem; }
+.btn--xl .arrow { width: 16px; height: 16px; }
 
 .btn--ghost {
   --btn-bg: transparent;
@@ -419,32 +421,34 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  padding-top: clamp(28px, 5vw, 56px);
-  padding-bottom: clamp(72px, 9vw, 112px);
-}
-
-.hero__meta {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 18px;
-  margin: 36px 0 0;
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fg-4);
-}
-.hero__meta span + span::before {
-  content: "/";
-  margin-right: 18px;
-  color: var(--line-3);
+  text-align: center;
+  min-height: calc(100svh - var(--header-h));
+  padding-block: clamp(24px, 4vh, 56px) clamp(40px, 6vh, 72px);
 }
 
-.hero h1 {
-  font-size: var(--step-4);
-  line-height: 1.28;
-  max-width: 22em;
+.hero__slogan {
+  margin-top: clamp(12px, 3vh, 40px);
+  font-size: clamp(2rem, 1.05rem + 3.4vw, 4.5rem);
+  line-height: 1.12;
+  letter-spacing: 0;
+}
+.hero__arrow {
+  display: inline-block;
+  width: 1.05em;
+  height: 0.55em;
+  margin: 0 0.06em 0 0.3em;
+  vertical-align: 0.08em;
+  color: var(--steel);
+}
+.hero__tagline {
+  margin-top: clamp(14px, 2vh, 22px);
+  font-size: clamp(0.8125rem, 0.72rem + 0.4vw, 1.0625rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  text-wrap: balance;
 }
 
 .hero .lede {
@@ -453,7 +457,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 }
 
 .hero__actions {
-  margin-top: clamp(28px, 3vw, 40px);
+  margin-top: clamp(28px, 5vh, 52px);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -463,8 +467,6 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 @media (max-width: 520px) {
   .hero__actions { width: 100%; }
   .hero__actions .btn { flex: 1 1 100%; }
-  .hero__meta span + span::before { display: none; }
-  .hero__meta { flex-direction: column; gap: 6px; }
 }
 
 /* Logo stage. The source art is 2172×724 with generous empty margins;
@@ -472,8 +474,11 @@ h1, h2, h3, p, dl, dd { margin: 0; }
    inner plane keeps the original coordinate system for every layer. */
 .logo-stage {
   position: relative;
-  width: 100%;
-  max-width: 1000px;
+  /* As large as the screen allows: up to 94vw / 1480px wide, and short enough
+     that the slogan and buttons still fit on the first screen. It may grow past
+     the content column; the hero clips any overflow. */
+  flex: none;
+  width: max(min(100%, 520px), min(94vw, 1480px, calc((100svh - var(--header-h) - 400px) * 4.936)));
   aspect-ratio: 2172 / 440;
 }
 @media (max-width: 640px) {
@@ -1154,6 +1159,8 @@ select.input {
   animation-delay: calc(1100ms + var(--i, 0) * 90ms);
 }
 @keyframes intro { to { opacity: 1; transform: none; } }
+.js .hero__arrow { animation: arrow-in 700ms var(--ease-out) 1500ms both; }
+@keyframes arrow-in { from { opacity: 0; transform: translateX(-0.35em); } }
 
 /* Logo: three chrome bars arrive at speed, overshoot a hair, settle */
 .js .logo-base { opacity: 0; animation: base-in 900ms var(--ease-out) 650ms forwards; }
@@ -1219,7 +1226,7 @@ select.input {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .hero [data-intro] { transform: none; animation: intro 300ms ease forwards; animation-delay: 0ms; }
-  .js .logo-base, .js .logo-bar { animation: none; opacity: 1; }
+  .js .logo-base, .js .logo-bar, .js .hero__arrow { animation: none; opacity: 1; }
   .logo-streaks, .logo-glint { display: none; }
   .js .logo-lamp { animation: none; opacity: 0.4; }
   .js .steps::before, .js .plate__lines i { transform: none; transition: none; }
