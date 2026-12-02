@@ -42,9 +42,18 @@ User-invoked only (type the slash command): `/review-animations`, `/ask-emil`, `
   `/opt/pw-browsers/chromium` (set `CHROME_PATH` if a script cannot find it). Its working state goes
   in `.taste-skill/` (gitignored).
 - Impeccable's engine binary downloads on first use into `~/.impeccable/bin/`, checked against
-  `engine-checksums.txt`. Its optional per-edit hook is **not** installed. Run
-  `npx impeccable install --providers=claude --scope=project` to add it locally (it writes
-  `.claude/settings.local.json`, which is gitignored).
+  `engine-checksums.txt`.
+
+### Hooks (`.claude/settings.json`, committed)
+
+- **Impeccable design hook:** runs on session start, after every `Edit`/`Write`, and at turn end.
+  After an edit it scans the changed UI file and returns findings (for example gradient text or
+  low contrast). Triage every finding: fix real problems, and suppress deliberate design choices or
+  false positives as the hook describes. Say in your reply what you fixed, suppressed or left.
+- **Taste Skill finish gate:** a Stop hook running `design-taste-frontend/scripts/gate.mjs`. It only
+  acts while a Taste build is armed (`.taste-skill/build.json`, written by its `start.mjs`). On the
+  existing site it exits at once. During a Taste build it blocks finishing while fixable FAILs remain.
+  The command matches the skill's own hook exactly, so Claude Code runs it once.
 
 ## Quality bar
 
