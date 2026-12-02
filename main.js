@@ -13,17 +13,18 @@
     var rnd = function () { return (seed = (seed * 16807) % 2147483647) / 2147483647; };
     var frag = document.createDocumentFragment();
     // Geometry mirrors the design file, in logo units (2172 wide). Field: x 0–1440, y 150–410.
-    var FW = 1440, FH = 260;
+    var FH = 260;
     for (var k = 0; k < 24; k++) {
       var y = 185 + rnd() * 210, len = 80 + rnd() * 240, d = 0.9 + rnd() * 1.4,
           b = 1.0 + rnd() * 1.2, op = 0.12 + rnd() * 0.4, sw = 1.5 + rnd() * 2.5;
       var i = document.createElement("i");
       i.style.top = ((y - 150) / FH * 100).toFixed(2) + "%";
-      i.style.width = (len / FW * 100).toFixed(2) + "%";
+      i.style.width = (len / 2172 * 100).toFixed(3) + "cqw";
       i.style.height = "max(1px, " + (sw / 2172 * 100).toFixed(3) + "cqw)";
-      // spawn at the cab (x≈1500) and sweep back past the bar tails, like the design
-      i.style.setProperty("--from", (1500 / len * 100).toFixed(1) + "%");
-      i.style.setProperty("--to", ((-len - 450) / len * 100).toFixed(1) + "%");
+      // anchored at the cab end of the field; spawn just ahead of the cab (x≈1500)
+      // and sweep all the way off the left edge of the screen
+      i.style.setProperty("--from", ((60 + len) / 2172 * 100).toFixed(3) + "cqw");
+      i.style.setProperty("--to", "calc(-1 * var(--field-w) - 2cqw)");
       i.style.setProperty("--d", d.toFixed(2) + "s");
       i.style.setProperty("--b", b.toFixed(2) + "s");
       i.style.setProperty("--o", op.toFixed(2));

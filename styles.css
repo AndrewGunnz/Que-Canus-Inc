@@ -550,18 +550,20 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 }
 
 .logo-streaks {
-  /* Wind streaks: same field as the design (x ≤ 1440, y 150–410 of 2172×724) */
-  left: 0;
-  width: 66.3%;
+  /* Wind streaks: from the cab (x 1440 of 2172) back to the viewport's left edge,
+     band y 150–410 of 724. 100% here = plane width; the plane is centred. */
+  --field-w: calc(66.3cqw + (100vw - 100cqw) / 2);
+  left: calc((100cqw - 100vw) / 2);
+  width: var(--field-w);
   top: 20.72%;
   height: 35.91%;
   overflow: hidden;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 94%, transparent);
-  mask: linear-gradient(90deg, transparent, #000 12%, #000 94%, transparent);
+  -webkit-mask: linear-gradient(90deg, #000 calc(100% - 3cqw), transparent);
+  mask: linear-gradient(90deg, #000 calc(100% - 3cqw), transparent);
 }
 .logo-streaks i {
   position: absolute;
-  left: 0;
+  right: 0;
   border-radius: 99px;
   background: linear-gradient(90deg, transparent, var(--streak, #dfe4ea) 25%, var(--streak, #dfe4ea) 70%, transparent);
   opacity: 0;
