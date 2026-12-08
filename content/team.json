@@ -35,7 +35,7 @@
     },
     {
       "name": "Pauline Melnyk",
-      "photo": null,
+      "photo": "pauline-melnyk.webp",
       "role": { "en": "Accounts Payable & Receivable", "fr": "Comptes fournisseurs et clients" },
       "tenure": { "en": "15 years", "fr": "15 ans" },
       "description": {
@@ -45,7 +45,7 @@
     },
     {
       "name": "Frank Fiorino",
-      "photo": null,
+      "photo": "frank-fiorino.webp",
       "role": { "en": "Invoicing, Pricing & Sales", "fr": "Facturation, tarification et ventes" },
       "tenure": { "en": "36 years", "fr": "36 ans" },
       "description": {
