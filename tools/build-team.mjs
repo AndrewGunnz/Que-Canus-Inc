@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Renders the "Meet the Team" section from content/team.json into both pages.
 // Edit content/team.json, then run:  node tools/build-team.mjs
-// Commit the updated index.html and fr/index.html along with the JSON.
+// Cloudflare runs this on every deploy too (wrangler.jsonc → build.command),
+// so a JSON edit made on GitHub still reaches the live site.
 // The section lives between <!-- team:start --> and <!-- team:end --> in
 // index.html and fr/index.html; everything else in the pages is left alone.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
