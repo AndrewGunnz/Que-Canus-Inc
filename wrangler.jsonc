@@ -2,8 +2,6 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "que-canus-inc",
   "compatibility_date": "2025-09-01",
-  // Renders the team section from content/team.json into both pages before each deploy
-  "build": { "command": "node tools/build-team.mjs" },
   "assets": {
     "directory": ".",
     "not_found_handling": "404-page"

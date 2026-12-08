@@ -1,5 +1,5 @@
 {
-  "_howto": "Edit profiles here, then run: node tools/build-team.mjs  (Cloudflare also runs it on every deploy). 'photo' is a file in assets/team/ or null for an initials placeholder. Order here = order on the page.",
+  "_howto": "Edit profiles here, then run: node tools/build-team.mjs and commit the updated pages. 'photo' is a file in assets/team/ or null for an initials placeholder. Order here = order on the page.",
   "heading": {
     "en": "Meet the Team",
     "fr": "Notre équipe"
