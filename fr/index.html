@@ -42,7 +42,10 @@
       "postalCode": "J7T 1X7",
       "addressCountry": "CA"
     },
-    "employee": { "@type": "Person", "name": "Mark Melnyk", "jobTitle": "Actionnaire directeur" }
+    "employee": [
+      { "@type": "Person", "name": "Mark Melnyk", "jobTitle": "Propriétaire" },
+      { "@type": "Person", "name": "Robert Melnyk", "jobTitle": "Propriétaire" }
+    ]
   }
   </script>
 </head>
@@ -234,24 +237,65 @@
           </div>
           <p class="lede">Depuis quarante ans, Que-Canus inc. transporte des marchandises générales à partir de Saint-Lazare. Une seule équipe responsable s'occupe de vos prix, de la répartition et de la livraison, du premier appel jusqu'au connaissement signé.</p>
           <p class="company__body">Que-Canus inc. a été constituée le 27 juin 1986 et exerce ses activités à Saint-Lazare, dans le corridor ouest de Montréal, depuis ce temps. Quand vous appelez, vous parlez directement aux personnes qui établissent le prix, répartissent et répondent de votre marchandise.</p>
-          <dl class="facts-list">
-            <dt>Constitution</dt><dd>27 juin 1986 · Québec</dd>
-            <dt>Activités</dt><dd>Camionnage de marchandises générales · Location de wagons</dd>
-            <dt>Siège social</dt><dd>1555 Canyon, Saint-Lazare, QC J7T 1X7</dd>
-            <dt>Second bureau</dt><dd>Rue Étienne-Lavoie, Sainte-Dorothée (Laval), QC</dd>
-          </dl>
         </div>
 
-        <div class="person">
-          <div class="monogram" aria-hidden="true">MM</div>
-          <div>
-            <p class="person__name">Mark Melnyk</p>
-            <span class="person__role">Actionnaire directeur</span>
-            <p>Supervise les opérations, la tarification et les ventes.</p>
-          </div>
-        </div>
+        <dl class="facts-list">
+          <dt>Constitution</dt><dd>27 juin 1986 · Québec</dd>
+          <dt>Activités</dt><dd>Camionnage de marchandises générales · Location de wagons</dd>
+          <dt>Siège social</dt><dd>1555 Canyon, Saint-Lazare, QC J7T 1X7</dd>
+          <dt>Second bureau</dt><dd>Rue Étienne-Lavoie, Sainte-Dorothée (Laval), QC</dd>
+        </dl>
       </div>
     </section>
+
+    <!-- ============ Team ============ -->
+    <!-- team:start (generated from content/team.json by tools/build-team.mjs — edit the JSON, not this block) -->
+    <section class="section team" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="display h2" id="team-title">Notre équipe</h2>
+          <p class="lede">Voici les gens derrière Que-Canus qui établissent vos prix, coordonnent vos transports et appuient vos expéditions.</p>
+        </div>
+        <ul class="team-grid" role="list">
+          <li class="member">
+            <div class="member__photo"><img src="../assets/team/mark-melnyk.webp" alt="" width="640" height="768" loading="lazy" decoding="async"></div>
+            <h3 class="member__name">Mark Melnyk</h3>
+            <p class="member__role">Propriétaire</p>
+            <p class="member__tenure">24 ans et 7 mois chez <span class="nowrap">Que-Canus</span></p>
+            <p class="member__desc">Supervise la tarification et les opérations quotidiennes de l’entreprise.</p>
+          </li>
+          <li class="member">
+            <div class="member__photo"><img src="../assets/team/robert-melnyk.webp" alt="" width="640" height="768" loading="lazy" decoding="async"></div>
+            <h3 class="member__name">Robert Melnyk</h3>
+            <p class="member__role">Propriétaire</p>
+            <p class="member__tenure">40 ans chez <span class="nowrap">Que-Canus</span></p>
+            <p class="member__desc">Gère la tenue de livres et la comptabilité de l’entreprise.</p>
+          </li>
+          <li class="member">
+            <div class="member__photo member__photo--initials" aria-hidden="true"><span>PM</span></div>
+            <h3 class="member__name">Pauline Melnyk</h3>
+            <p class="member__role">Comptes fournisseurs et clients</p>
+            <p class="member__tenure">15 ans chez <span class="nowrap">Que-Canus</span></p>
+            <p class="member__desc">Gère les comptes fournisseurs et les comptes clients.</p>
+          </li>
+          <li class="member">
+            <div class="member__photo member__photo--initials" aria-hidden="true"><span>FF</span></div>
+            <h3 class="member__name">Frank Fiorino</h3>
+            <p class="member__role">Facturation, tarification et ventes</p>
+            <p class="member__tenure">36 ans chez <span class="nowrap">Que-Canus</span></p>
+            <p class="member__desc">S’occupe de la facturation aux clients, prépare les prix et appuie les ventes de transport.</p>
+          </li>
+          <li class="member">
+            <div class="member__photo"><img src="../assets/team/tammy-elliott.webp" alt="" width="640" height="768" loading="lazy" decoding="async"></div>
+            <h3 class="member__name">Tammy Elliott</h3>
+            <p class="member__role">Coordination logistique</p>
+            <p class="member__tenure">3 ans et 11 mois chez <span class="nowrap">Que-Canus</span></p>
+            <p class="member__desc">Coordonne les expéditions par camion et appuie les opérations de transport au quotidien.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- team:end -->
 
     <!-- ============ Quote ============ -->
     <section class="section quote" id="quote" aria-labelledby="quote-title">
@@ -356,6 +400,7 @@
           <h2 class="footer__heading" id="footer-company">Entreprise</h2>
           <ul class="footer__links">
             <li><a href="#company">À propos</a></li>
+            <li><a href="#team">Notre équipe</a></li>
             <li><a href="#approach">Notre approche</a></li>
             <li><a href="#process">Notre processus</a></li>
             <li><a href="#quote">Demander une soumission</a></li>

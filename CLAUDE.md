@@ -78,6 +78,12 @@ Premium, distinctive, production quality. Never generic or "AI-made".
 
 - **EN/FR parity:** every content or markup change goes into both `index.html` and `fr/index.html`.
   The French uses Québec usage ("soumission", "cueillette", "courriel", "inc.").
+  Edit `index.html`, add any new phrase's French to `pairs` in `tools/make-fr.py`, then run
+  `python3 tools/make-fr.py && node tools/build-team.mjs` from the repo root.
+- **Team section:** profiles live only in `content/team.json` (EN + FR, photo file or `null` for
+  initials). `tools/build-team.mjs` writes the section between the `team:start`/`team:end` markers
+  in both pages; Cloudflare also runs it on deploy (`build.command` in `wrangler.jsonc`). Never edit
+  the generated block by hand. Headshots go in `assets/team/` (640×768 webp, 5:6).
 - **Facts:** don't invent facts (fleet size, lanes, certifications, testimonials, street numbers).
   Only use what the client has supplied.
 - **Verify in a browser:** render with Playwright before reporting a visual change done. The CSS logo

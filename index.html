@@ -42,7 +42,10 @@
       "postalCode": "J7T 1X7",
       "addressCountry": "CA"
     },
-    "employee": { "@type": "Person", "name": "Mark Melnyk", "jobTitle": "Managing Shareholder" }
+    "employee": [
+      { "@type": "Person", "name": "Mark Melnyk", "jobTitle": "Owner" },
+      { "@type": "Person", "name": "Robert Melnyk", "jobTitle": "Owner" }
+    ]
   }
   </script>
 </head>
@@ -234,24 +237,65 @@
           </div>
           <p class="lede">Que-Canus Inc. has hauled general freight out of Saint-Lazare for four decades. One accountable team handles your pricing, dispatch and delivery, from the first call to the signed bill of lading.</p>
           <p class="company__body">Que-Canus Inc. was incorporated on June 27, 1986 and has operated from Saint-Lazare, on Montréal's west island corridor, ever since. When you call, you reach the people who price, dispatch and answer for your freight.</p>
-          <dl class="facts-list">
-            <dt>Incorporated</dt><dd>June 27, 1986 · Québec</dd>
-            <dt>Activity</dt><dd>General freight trucking · Railcar rental</dd>
-            <dt>Head office</dt><dd>1555 Canyon, Saint-Lazare, QC J7T 1X7</dd>
-            <dt>Second office</dt><dd>Rue Étienne-Lavoie, Sainte-Dorothée (Laval), QC</dd>
-          </dl>
         </div>
 
-        <div class="person">
-          <div class="monogram" aria-hidden="true">MM</div>
-          <div>
-            <p class="person__name">Mark Melnyk</p>
-            <span class="person__role">Managing Shareholder</span>
-            <p>Oversees operations, pricing and sales.</p>
-          </div>
-        </div>
+        <dl class="facts-list">
+          <dt>Incorporated</dt><dd>June 27, 1986 · Québec</dd>
+          <dt>Activity</dt><dd>General freight trucking · Railcar rental</dd>
+          <dt>Head office</dt><dd>1555 Canyon, Saint-Lazare, QC J7T 1X7</dd>
+          <dt>Second office</dt><dd>Rue Étienne-Lavoie, Sainte-Dorothée (Laval), QC</dd>
+        </dl>
       </div>
     </section>
+
+    <!-- ============ Team ============ -->
+    <!-- team:start (generated from content/team.json by tools/build-team.mjs — edit the JSON, not this block) -->
+    <section class="section team" id="team" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="display h2" id="team-title">Meet the Team</h2>
+          <p class="lede">Meet the people behind Que-Canus who price, coordinate, and support your shipments.</p>
+        </div>
+        <ul class="team-grid" role="list">
+          <li class="member">
+            <div class="member__photo"><img src="assets/team/mark-melnyk.webp" alt="" width="640" height="768" loading="lazy" decoding="async"></div>
+            <h3 class="member__name">Mark Melnyk</h3>
+            <p class="member__role">Owner</p>
+            <p class="member__tenure">24 years, 7 months with <span class="nowrap">Que-Canus</span></p>
+            <p class="member__desc">Oversees pricing and the company’s day-to-day operations.</p>
+          </li>
+          <li class="member">
+            <div class="member__photo"><img src="assets/team/robert-melnyk.webp" alt="" width="640" height="768" loading="lazy" decoding="async"></div>
+            <h3 class="member__name">Robert Melnyk</h3>
+            <p class="member__role">Owner</p>
+            <p class="member__tenure">40 years with <span class="nowrap">Que-Canus</span></p>
+            <p class="member__desc">Manages the company’s bookkeeping and accounting.</p>
+          </li>
+          <li class="member">
+            <div class="member__photo member__photo--initials" aria-hidden="true"><span>PM</span></div>
+            <h3 class="member__name">Pauline Melnyk</h3>
+            <p class="member__role">Accounts Payable &amp; Receivable</p>
+            <p class="member__tenure">15 years with <span class="nowrap">Que-Canus</span></p>
+            <p class="member__desc">Manages accounts payable and receivable.</p>
+          </li>
+          <li class="member">
+            <div class="member__photo member__photo--initials" aria-hidden="true"><span>FF</span></div>
+            <h3 class="member__name">Frank Fiorino</h3>
+            <p class="member__role">Invoicing, Pricing &amp; Sales</p>
+            <p class="member__tenure">36 years with <span class="nowrap">Que-Canus</span></p>
+            <p class="member__desc">Handles customer invoicing, prepares pricing, and supports freight sales.</p>
+          </li>
+          <li class="member">
+            <div class="member__photo"><img src="assets/team/tammy-elliott.webp" alt="" width="640" height="768" loading="lazy" decoding="async"></div>
+            <h3 class="member__name">Tammy Elliott</h3>
+            <p class="member__role">Logistics Coordinator</p>
+            <p class="member__tenure">3 years, 11 months with <span class="nowrap">Que-Canus</span></p>
+            <p class="member__desc">Coordinates truck shipments and supports day-to-day freight operations.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- team:end -->
 
     <!-- ============ Quote ============ -->
     <section class="section quote" id="quote" aria-labelledby="quote-title">
@@ -356,6 +400,7 @@
           <h2 class="footer__heading" id="footer-company">Company</h2>
           <ul class="footer__links">
             <li><a href="#company">About</a></li>
+            <li><a href="#team">Our team</a></li>
             <li><a href="#approach">Our approach</a></li>
             <li><a href="#process">How it works</a></li>
             <li><a href="#quote">Request a quote</a></li>

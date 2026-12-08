@@ -1,0 +1,67 @@
+{
+  "_howto": "Edit profiles here, then run: node tools/build-team.mjs  (Cloudflare also runs it on every deploy). 'photo' is a file in assets/team/ or null for an initials placeholder. Order here = order on the page.",
+  "heading": {
+    "en": "Meet the Team",
+    "fr": "Notre équipe"
+  },
+  "intro": {
+    "en": "Meet the people behind Que-Canus who price, coordinate, and support your shipments.",
+    "fr": "Voici les gens derrière Que-Canus qui établissent vos prix, coordonnent vos transports et appuient vos expéditions."
+  },
+  "tenureSuffix": {
+    "en": "with Que-Canus",
+    "fr": "chez Que-Canus"
+  },
+  "members": [
+    {
+      "name": "Mark Melnyk",
+      "photo": "mark-melnyk.webp",
+      "role": { "en": "Owner", "fr": "Propriétaire" },
+      "tenure": { "en": "24 years, 7 months", "fr": "24 ans et 7 mois" },
+      "description": {
+        "en": "Oversees pricing and the company’s day-to-day operations.",
+        "fr": "Supervise la tarification et les opérations quotidiennes de l’entreprise."
+      }
+    },
+    {
+      "name": "Robert Melnyk",
+      "photo": "robert-melnyk.webp",
+      "role": { "en": "Owner", "fr": "Propriétaire" },
+      "tenure": { "en": "40 years", "fr": "40 ans" },
+      "description": {
+        "en": "Manages the company’s bookkeeping and accounting.",
+        "fr": "Gère la tenue de livres et la comptabilité de l’entreprise."
+      }
+    },
+    {
+      "name": "Pauline Melnyk",
+      "photo": null,
+      "role": { "en": "Accounts Payable & Receivable", "fr": "Comptes fournisseurs et clients" },
+      "tenure": { "en": "15 years", "fr": "15 ans" },
+      "description": {
+        "en": "Manages accounts payable and receivable.",
+        "fr": "Gère les comptes fournisseurs et les comptes clients."
+      }
+    },
+    {
+      "name": "Frank Fiorino",
+      "photo": null,
+      "role": { "en": "Invoicing, Pricing & Sales", "fr": "Facturation, tarification et ventes" },
+      "tenure": { "en": "36 years", "fr": "36 ans" },
+      "description": {
+        "en": "Handles customer invoicing, prepares pricing, and supports freight sales.",
+        "fr": "S’occupe de la facturation aux clients, prépare les prix et appuie les ventes de transport."
+      }
+    },
+    {
+      "name": "Tammy Elliott",
+      "photo": "tammy-elliott.webp",
+      "role": { "en": "Logistics Coordinator", "fr": "Coordination logistique" },
+      "tenure": { "en": "3 years, 11 months", "fr": "3 ans et 11 mois" },
+      "description": {
+        "en": "Coordinates truck shipments and supports day-to-day freight operations.",
+        "fr": "Coordonne les expéditions par camion et appuie les opérations de transport au quotidien."
+      }
+    }
+  ]
+}
