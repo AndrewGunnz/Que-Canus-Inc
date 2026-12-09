@@ -14,22 +14,6 @@
   },
   "members": [
     {
-      "name": "Mark Melnyk",
-      "photo": "mark-melnyk.webp",
-      "role": {
-        "en": "Owner",
-        "fr": "Propriétaire"
-      },
-      "tenure": {
-        "en": "24 years, 7 months",
-        "fr": "24 ans et 7 mois"
-      },
-      "description": {
-        "en": "Vice President, Operations & Pricing",
-        "fr": "Vice-président, opérations et tarification"
-      }
-    },
-    {
       "name": "Robert Melnyk",
       "photo": "robert-melnyk.webp",
       "role": {
@@ -43,6 +27,22 @@
       "description": {
         "en": "President",
         "fr": "Président"
+      }
+    },
+    {
+      "name": "Mark Melnyk",
+      "photo": "mark-melnyk.webp",
+      "role": {
+        "en": "Owner",
+        "fr": "Propriétaire"
+      },
+      "tenure": {
+        "en": "24 years, 7 months",
+        "fr": "24 ans et 7 mois"
+      },
+      "description": {
+        "en": "Vice President, Operations & Pricing",
+        "fr": "Vice-président, opérations et tarification"
       }
     },
     {
