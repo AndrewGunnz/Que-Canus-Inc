@@ -29,6 +29,12 @@
   --paper-ink-2: #3f464e;
   --paper-line: #d4d8dd;
 
+  /* Light "Advantage" band: white, charcoal type, electric-blue accents (5.3:1 on white) */
+  --electric: #0a5cff;
+  --charcoal: #1f2328;
+  --charcoal-2: #4a5058;
+  --hairline: #e3e6ea;
+
   /* Type */
   --font-display: "Michroma", "Eurostile", system-ui, sans-serif;
   --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -562,6 +568,106 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 }
 @media (max-width: 860px) {
   .section-head { grid-template-columns: 1fr; }
+}
+
+/* ---------- Home: The Que-Canus Advantage ---------- */
+.advantage {
+  background: #fff;
+  color: var(--charcoal);
+  color-scheme: light;
+  padding-block: var(--section);
+}
+.advantage ::selection { background: var(--electric); color: #fff; }
+.advantage :focus-visible { outline-color: var(--electric); }
+
+.adv__head {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 28px clamp(40px, 6vw, 96px);
+  align-items: end;
+  margin-bottom: clamp(48px, 6vw, 80px);
+}
+@media (max-width: 900px) { .adv__head { grid-template-columns: 1fr; align-items: start; } }
+
+.adv__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--electric);
+}
+.adv__title {
+  margin-top: 16px;
+  font-size: clamp(1.75rem, 1.05rem + 2.6vw, 3.125rem);
+  line-height: 1.18;
+  color: var(--charcoal);
+}
+.adv__sub {
+  margin-top: 16px;
+  font-size: var(--step-1);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--charcoal-2);
+  text-wrap: balance;
+}
+.adv__intro p {
+  font-size: var(--step-1);
+  line-height: 1.7;
+  color: var(--charcoal-2);
+  max-width: 36em;
+  text-wrap: pretty;
+}
+.adv__intro .adv__promise {
+  margin-top: 20px;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.adv__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(32px, 4vw, 56px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 960px) { .adv__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .adv__grid { grid-template-columns: 1fr; } }
+
+.adv__item {
+  padding: clamp(28px, 3vw, 36px) 0 clamp(32px, 3.5vw, 44px);
+  border-top: 1px solid var(--hairline);
+}
+.adv__icon { display: block; width: 32px; height: 32px; color: var(--electric); }
+.adv__item-title {
+  margin-top: 20px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--charcoal);
+}
+.adv__item-text {
+  margin-top: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--charcoal-2);
+  text-wrap: pretty;
+}
+
+.adv__tagline {
+  margin-top: clamp(48px, 6vw, 88px);
+  text-align: center;
+  font-size: clamp(1.25rem, 0.9rem + 1.4vw, 2rem);
+  line-height: 1.3;
+  color: var(--charcoal);
+}
+.adv__tagline::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin: 0 auto 28px;
+  background: var(--electric);
 }
 
 /* ---------- Home: index of pages ---------- */
