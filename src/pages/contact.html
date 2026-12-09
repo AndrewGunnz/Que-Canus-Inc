@@ -1,0 +1,76 @@
+    <!-- ============ Quote ============ -->
+    <section class="section quote" id="quote" aria-labelledby="quote-title">
+      <div class="wrap quote__grid">
+        <div class="quote__intro">
+          <h1 class="display h2" id="quote-title">Tell us about the load.</h1>
+          <p class="lede">Send the lane and the freight details. We reply with a price by the next business day. For same-day moves, email us directly.</p>
+          <a class="quote__phone" href="mailto:mark@quecanus.com">mark@quecanus.com</a>
+        </div>
+
+        <div class="card">
+          <form class="form" id="quote-form" method="post" novalidate>
+            <div class="field">
+              <label for="q-pickup">Pickup city</label>
+              <input class="input" id="q-pickup" name="pickup" required autocomplete="address-level2" placeholder="Saint-Lazare, QC" aria-describedby="q-pickup-error">
+              <span class="field__error" id="q-pickup-error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="q-delivery">Delivery city</label>
+              <input class="input" id="q-delivery" name="delivery" required placeholder="Toronto, ON" aria-describedby="q-delivery-error">
+              <span class="field__error" id="q-delivery-error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="q-service">Service</label>
+              <select class="input" id="q-service" name="service">
+                <option>General freight – full load</option>
+                <option>General freight – partial load</option>
+                <option>Railcar rental</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="q-date">Pickup date <span class="opt">(optional)</span></label>
+              <input class="input" id="q-date" name="date" type="date">
+            </div>
+            <div class="field">
+              <label for="q-weight">Weight / pallets <span class="opt">(optional)</span></label>
+              <input class="input" id="q-weight" name="weight" placeholder="e.g. 12 pallets, 9,000 kg">
+            </div>
+            <div class="field">
+              <label for="q-company">Company <span class="opt">(optional)</span></label>
+              <input class="input" id="q-company" name="company" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="q-name">Your name</label>
+              <input class="input" id="q-name" name="name" required autocomplete="name" aria-describedby="q-name-error">
+              <span class="field__error" id="q-name-error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="q-contact">Email or phone</label>
+              <input class="input" id="q-contact" name="contact" required autocomplete="email" inputmode="email" aria-describedby="q-contact-error">
+              <span class="field__error" id="q-contact-error" aria-live="polite"></span>
+            </div>
+            <div class="field field--full">
+              <label for="q-notes">Notes <span class="opt">(optional)</span></label>
+              <textarea class="input" id="q-notes" name="notes" rows="3" placeholder="Dock hours, tailgate, special handling…"></textarea>
+            </div>
+            <div class="form__foot">
+              <button class="btn btn--lg btn--dark" type="submit">
+                Send request
+                <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+              <span class="form__note">Reply by the next business day.</span>
+            </div>
+          </form>
+
+          <div class="sent" id="quote-sent" hidden aria-live="polite">
+            <svg class="sent__check" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="24" cy="24" r="22" pathLength="1"/>
+              <path d="M15 24.5l6 6 12-13" pathLength="1"/>
+            </svg>
+            <h3 tabindex="-1">Thank you. We'll be in touch by the next business day.</h3>
+            <button class="btn btn--outline-dark" type="button" id="quote-reset">Send another</button>
+          </div>
+        </div>
+      </div>
+    </section>

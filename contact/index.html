@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact · Request a quote · Que-Canus Inc.</title>
+  <meta name="description" content="Send the lane and the freight details. We reply with a price by the next business day.">
+  <meta name="theme-color" content="#000000">
+  <link rel="alternate" hreflang="en-CA" href="/contact/">
+  <link rel="alternate" hreflang="fr-CA" href="/fr/contact/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Que-Canus Inc. · Skip the Que. Keep Moving.">
+  <meta property="og:description" content="General freight trucking and railcar rental out of Saint-Lazare, Québec, since 1986.">
+  <meta property="og:image" content="/assets/og-image.jpg">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:locale:alternate" content="fr_CA">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Michroma&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MovingCompany",
+    "name": "Que-Canus Inc.",
+    "foundingDate": "1986-06-27",
+    "email": "mark@quecanus.com",
+    "areaServed": "Québec, Canada",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1555 Canyon",
+      "addressLocality": "Saint-Lazare",
+      "addressRegion": "QC",
+      "postalCode": "J7T 1X7",
+      "addressCountry": "CA"
+    },
+    "employee": [
+      { "@type": "Person", "name": "Mark Melnyk", "jobTitle": "Owner" },
+      { "@type": "Person", "name": "Robert Melnyk", "jobTitle": "Owner" }
+    ]
+  }
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-scrolled="false">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Que-Canus Inc., home">
+        <img src="/assets/logo-header.webp" alt="" width="640" height="125">
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="site-nav" aria-label="Primary" data-open="false">
+        <ul class="nav__links">
+          <li><a class="nav__link" href="/services/">Services</a></li>
+          <li><a class="nav__link" href="/process/">Process</a></li>
+          <li><a class="nav__link" href="/approach/">Approach</a></li>
+          <li><a class="nav__link" href="/about/">About us</a></li>
+          <li><a class="nav__link" href="/contact/" aria-current="page">Contact</a></li>
+        </ul>
+        <div class="nav__meta">
+          <a class="lang" href="/fr/contact/" hreflang="fr-CA" lang="fr-CA" aria-label="Version française">FR</a>
+          <a class="phone phone--nav" href="mailto:mark@quecanus.com">mark@quecanus.com</a>
+          <a class="btn" href="/contact/#quote">Request a quote <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Quote ============ -->
+    <section class="section quote" id="quote" aria-labelledby="quote-title">
+      <div class="wrap quote__grid">
+        <div class="quote__intro">
+          <h1 class="display h2" id="quote-title">Tell us about the load.</h1>
+          <p class="lede">Send the lane and the freight details. We reply with a price by the next business day. For same-day moves, email us directly.</p>
+          <a class="quote__phone" href="mailto:mark@quecanus.com">mark@quecanus.com</a>
+        </div>
+
+        <div class="card">
+          <form class="form" id="quote-form" method="post" novalidate>
+            <div class="field">
+              <label for="q-pickup">Pickup city</label>
+              <input class="input" id="q-pickup" name="pickup" required autocomplete="address-level2" placeholder="Saint-Lazare, QC" aria-describedby="q-pickup-error">
+              <span class="field__error" id="q-pickup-error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="q-delivery">Delivery city</label>
+              <input class="input" id="q-delivery" name="delivery" required placeholder="Toronto, ON" aria-describedby="q-delivery-error">
+              <span class="field__error" id="q-delivery-error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="q-service">Service</label>
+              <select class="input" id="q-service" name="service">
+                <option>General freight – full load</option>
+                <option>General freight – partial load</option>
+                <option>Railcar rental</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="q-date">Pickup date <span class="opt">(optional)</span></label>
+              <input class="input" id="q-date" name="date" type="date">
+            </div>
+            <div class="field">
+              <label for="q-weight">Weight / pallets <span class="opt">(optional)</span></label>
+              <input class="input" id="q-weight" name="weight" placeholder="e.g. 12 pallets, 9,000 kg">
+            </div>
+            <div class="field">
+              <label for="q-company">Company <span class="opt">(optional)</span></label>
+              <input class="input" id="q-company" name="company" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="q-name">Your name</label>
+              <input class="input" id="q-name" name="name" required autocomplete="name" aria-describedby="q-name-error">
+              <span class="field__error" id="q-name-error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="q-contact">Email or phone</label>
+              <input class="input" id="q-contact" name="contact" required autocomplete="email" inputmode="email" aria-describedby="q-contact-error">
+              <span class="field__error" id="q-contact-error" aria-live="polite"></span>
+            </div>
+            <div class="field field--full">
+              <label for="q-notes">Notes <span class="opt">(optional)</span></label>
+              <textarea class="input" id="q-notes" name="notes" rows="3" placeholder="Dock hours, tailgate, special handling…"></textarea>
+            </div>
+            <div class="form__foot">
+              <button class="btn btn--lg btn--dark" type="submit">
+                Send request
+                <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+              <span class="form__note">Reply by the next business day.</span>
+            </div>
+          </form>
+
+          <div class="sent" id="quote-sent" hidden aria-live="polite">
+            <svg class="sent__check" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="24" cy="24" r="22" pathLength="1"/>
+              <path d="M15 24.5l6 6 12-13" pathLength="1"/>
+            </svg>
+            <h3 tabindex="-1">Thank you. We'll be in touch by the next business day.</h3>
+            <button class="btn btn--outline-dark" type="button" id="quote-reset">Send another</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" aria-label="Contact and site information">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a class="footer__logo" href="/" aria-label="Que-Canus Inc., home">
+            <img src="/assets/logo-header.webp" alt="" width="640" height="125" loading="lazy">
+          </a>
+          <p class="footer__about">General freight trucking and railcar rental, out of <span class="nowrap">Saint-Lazare, Québec</span> since 1986.</p>
+          <p class="footer__places">Saint-Lazare · Laval</p>
+        </div>
+
+        <nav class="footer__col" aria-labelledby="footer-services">
+          <h2 class="footer__heading" id="footer-services">Services</h2>
+          <ul class="footer__links">
+            <li><a href="/services/">General freight trucking</a></li>
+            <li><a href="/services/">Railcar rental</a></li>
+            <li><a href="/services/">Pricing &amp; load planning</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer__col" aria-labelledby="footer-company">
+          <h2 class="footer__heading" id="footer-company">Company</h2>
+          <ul class="footer__links">
+            <li><a href="/about/">About us</a></li>
+            <li><a href="/about/#team">Our team</a></li>
+            <li><a href="/approach/">Our approach</a></li>
+            <li><a href="/process/">How it works</a></li>
+            <li><a href="/contact/#quote">Request a quote</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <h2 class="footer__heading">Contact</h2>
+          <ul class="footer__links">
+            <li><a class="footer__phone" href="mailto:mark@quecanus.com">mark@quecanus.com</a></li>
+            <li class="footer__office"><span class="footer__label">Head office</span>1555 Canyon, <span class="nowrap">Saint-Lazare, QC</span> J7T 1X7</li>
+            <li class="footer__office"><span class="footer__label">Second office</span><span class="nowrap">Rue Étienne-Lavoie,</span> <span class="nowrap">Sainte-Dorothée (Laval), QC</span></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&amp;query=1555+Canyon+Saint-Lazare+QC+J7T+1X7" target="_blank" rel="noopener">Open in Maps<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <div class="footer__legal">
+          <p>© 2026 Que-Canus Inc. · Incorporated in Québec, June 27, 1986</p>
+          <p class="footer__credit"><span class="footer-credit">Web design by <span class="credit-name" translate="no">Gunnz</span><span class="credit-rocket" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path class="r-flame" d="M5.2 10.8c-.9.3-1.6 1.2-1.9 3.1 1.9-.3 2.8-1 3.1-1.9z"/><path class="r-body" d="M14.6 1.4c-3.1-.2-5.6 1-7.6 3.6L5 5.2 3 7.3l2.3.6.4.4L8 10.6l.4.4.6 2.3 2.1-2 .2-2c2.6-2 3.8-4.5 3.6-7.6zM10.6 6.9a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></svg></span></span></p>
+        </div>
+        <p class="footer__sublinks"><a href="#top">Back to top</a><a href="/fr/contact/" hreflang="fr-CA" lang="fr-CA">Français</a><button class="footer__cookies" type="button" data-consent-open>Cookie preferences</button></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="consent" id="consent" role="dialog" aria-modal="false" aria-labelledby="consent-title" aria-describedby="consent-text" hidden>
+    <p class="consent__title" id="consent-title">Cookies</p>
+    <p class="consent__text" id="consent-text">With your consent, we use analytics cookies to see how the site is used and improve it. Essential storage that keeps the site working is always on.</p>
+    <div class="consent__actions">
+      <button class="btn consent__btn" type="button" data-consent="accept">Accept</button>
+      <button class="btn btn--ghost consent__btn" type="button" data-consent="decline">Decline</button>
+    </div>
+  </div>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>

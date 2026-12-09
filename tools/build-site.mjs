@@ -1,0 +1,138 @@
+#!/usr/bin/env node
+// Builds every page of the site, in English and French, from src/.
+//
+//   src/layout.html        shared <head>, header, footer, cookie pop-up
+//   src/pages/<key>.html   the content of each page (English)
+//   src/partials/cta.html  "Request a quote" band added to content pages
+//   content/translations.json  ordered [English, French] phrase pairs
+//
+// Run from anywhere:  node tools/build-site.mjs && node tools/build-team.mjs
+// (Cloudflare runs both on every deploy.) Never edit the generated
+// index.html files by hand: edit src/ and rebuild.
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (p) => readFileSync(join(root, p), "utf8");
+
+// Page list: English and French URL, title and meta description.
+const PAGES = [
+  {
+    key: "home", en: "/", fr: "/fr/", cta: false, preload: true,
+    title: { en: "Que-Canus Inc. · General freight trucking, Saint-Lazare QC", fr: "Que-Canus inc. · Camionnage de marchandises générales, Saint-Lazare QC" },
+    description: {
+      en: "Que-Canus Inc. has hauled general freight out of Saint-Lazare, Québec since 1986. Full and partial loads, railcar rental, and one accountable team from quote to signed bill of lading.",
+      fr: "Que-Canus inc. transporte des marchandises générales à partir de Saint-Lazare, au Québec, depuis 1986. Charges complètes et partielles, location de wagons, et une seule équipe responsable, de la soumission au connaissement signé.",
+    },
+  },
+  {
+    key: "services", en: "/services/", fr: "/fr/services/", cta: true,
+    title: { en: "Services · Que-Canus Inc.", fr: "Services · Que-Canus inc." },
+    description: {
+      en: "General freight trucking, railcar rental, and clear all-in pricing from Saint-Lazare, Québec.",
+      fr: "Camionnage de marchandises générales, location de wagons et prix clairs, tout compris, à partir de Saint-Lazare, au Québec.",
+    },
+  },
+  {
+    key: "process", en: "/process/", fr: "/fr/processus/", cta: true,
+    title: { en: "Process · Que-Canus Inc.", fr: "Processus · Que-Canus inc." },
+    description: {
+      en: "Four steps, one team. The person who quotes your load is never far from the person moving it.",
+      fr: "Quatre étapes, une seule équipe. La personne qui établit votre prix n’est jamais loin de celle qui transporte votre chargement.",
+    },
+  },
+  {
+    key: "approach", en: "/approach/", fr: "/fr/approche/", cta: true,
+    title: { en: "Approach · Que-Canus Inc.", fr: "Approche · Que-Canus inc." },
+    description: {
+      en: "A family-scale carrier with forty years of road behind it.",
+      fr: "Un transporteur à échelle humaine, fort de quarante ans sur la route.",
+    },
+  },
+  {
+    key: "about", en: "/about/", fr: "/fr/a-propos/", cta: true,
+    title: { en: "About us · Que-Canus Inc.", fr: "À propos · Que-Canus inc." },
+    description: {
+      en: "Owner-led since 1986. Meet the people behind Que-Canus who price, coordinate, and support your shipments.",
+      fr: "Dirigée par son propriétaire depuis 1986. Voici les gens derrière Que-Canus qui établissent vos prix, coordonnent vos transports et appuient vos expéditions.",
+    },
+  },
+  {
+    key: "contact", en: "/contact/", fr: "/fr/contact/", cta: false,
+    title: { en: "Contact · Request a quote · Que-Canus Inc.", fr: "Contact · Demander une soumission · Que-Canus inc." },
+    description: {
+      en: "Send the lane and the freight details. We reply with a price by the next business day.",
+      fr: "Envoyez-nous le trajet et les détails de la marchandise. Nous vous répondons avec un prix d’ici le jour ouvrable suivant.",
+    },
+  },
+];
+
+const layout = read("src/layout.html");
+const cta = read("src/partials/cta.html");
+const pairs = JSON.parse(read("content/translations.json")).pairs;
+const urlMap = Object.fromEntries(PAGES.map((p) => [p.en, p.fr]));
+const TEAM = /<!-- team:start[\s\S]*?<!-- team:end -->/;
+
+const escAttr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const outFile = (url) => (url === "/" ? "index.html" : `${url.slice(1)}index.html`);
+
+// Point internal links at the French pages. Tags that link to the English
+// version on purpose (hreflang="en-CA") are left alone.
+function mapLinks(html) {
+  return html.replace(/<(a|link)\b[^>]*>/g, (tag) => {
+    if (/hreflang="en-CA"/.test(tag)) return tag;
+    return tag.replace(/href="(\/[^"#]*)(#[^"]*)?"/, (m, path, hash = "") =>
+      urlMap[path] ? `href="${urlMap[path]}${hash}"` : m);
+  });
+}
+
+const usedPairs = new Set();
+function translate(html) {
+  pairs.forEach(([en, fr], i) => {
+    if (html.includes(en)) { usedPairs.add(i); html = html.split(en).join(fr); }
+  });
+  return mapLinks(html);
+}
+
+const suspects = new Set();
+for (const p of PAGES) {
+  for (const lang of ["en", "fr"]) {
+    const switchTo = lang === "en"
+      ? { url: p.fr, code: "fr-CA", short: "FR", long: "Français", label: "Version française" }
+      : { url: p.en, code: "en-CA", short: "EN", long: "English", label: "English version" };
+    let html = layout
+      .replace("{{CONTENT}}", read(`src/pages/${p.key}.html`) + (p.cta ? cta : ""))
+      .replace("{{TITLE}}", escAttr(p.title[lang]))
+      .replace("{{DESCRIPTION}}", escAttr(p.description[lang]))
+      .replace("{{URL_EN}}", p.en)
+      .replace("{{URL_FR}}", p.fr)
+      .replace("{{PRELOAD}}", p.preload ? '  <link rel="preload" href="/assets/logo-base.webp" as="image" type="image/webp">\n' : "")
+      .replace("{{LANG_SWITCH}}", `<a class="lang" href="${switchTo.url}" hreflang="${switchTo.code}" lang="${switchTo.code}" aria-label="${switchTo.label}">${switchTo.short}</a>`)
+      .replace("{{LANG_FOOTER}}", `<a href="${switchTo.url}" hreflang="${switchTo.code}" lang="${switchTo.code}">${switchTo.long}</a>`)
+      .replace(/\{\{CUR_(\w+)\}\}/g, (m, key) => (key === p.key ? ' aria-current="page"' : ""));
+    if (/\{\{[A-Z_]+\}\}/.test(html)) throw new Error(`${p.key}/${lang}: unfilled placeholder ${html.match(/\{\{[A-Z_]+\}\}/)[0]}`);
+    if (lang === "fr") html = translate(html);
+
+    const file = join(root, outFile(p[lang]));
+    // Keep the team block that build-team.mjs generated last time.
+    if (TEAM.test(html) && existsSync(file)) {
+      const prev = readFileSync(file, "utf8").match(TEAM);
+      if (prev) html = html.replace(TEAM, prev[0]);
+    }
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, html);
+
+    if (lang === "fr") {
+      const text = html.replace(TEAM, "").replace(/<script[\s\S]*?<\/script>/g, "");
+      for (const m of text.matchAll(/>([^<>]{4,})</g)) {
+        if (/\b(the|and|your|with|our|we|Request|Process|Approach|About)\b/.test(m[1]) && !/Skip the Que/.test(m[1])) suspects.add(m[1].trim());
+      }
+    }
+  }
+  console.log(`built ${outFile(p.en)} + ${outFile(p.fr)}`);
+}
+
+const unused = pairs.filter((_, i) => !usedPairs.has(i)).map(([en]) => en.slice(0, 60));
+if (unused.length) console.log("translation pairs not used on any page:", unused);
+if (suspects.size) console.log("possible untranslated English on French pages:", [...suspects]);

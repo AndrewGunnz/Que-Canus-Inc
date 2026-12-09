@@ -94,26 +94,14 @@
     revealables.forEach(function (el) { el.classList.add("is-in"); });
   }
 
-  /* ---------- Active section in nav ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll(".nav__link"));
-  if (links.length && "IntersectionObserver" in window) {
-    var byId = {};
-    links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        var link = byId[entry.target.id];
-        if (!link) return;
-        if (entry.isIntersecting) {
-          links.forEach(function (l) { l.removeAttribute("aria-current"); });
-          link.setAttribute("aria-current", "true");
-        }
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    Object.keys(byId).forEach(function (id) {
-      var s = document.getElementById(id);
-      if (s) spy.observe(s);
-    });
-  }
+  /* ---------- Old one-page links (e.g. /#services) → the page that now holds that section ---------- */
+  var legacy = {
+    en: { services: "/services/", process: "/process/", approach: "/approach/", company: "/about/", team: "/about/#team", quote: "/contact/#quote", contact: "/contact/" },
+    fr: { services: "/fr/services/", process: "/fr/processus/", approach: "/fr/approche/", company: "/fr/a-propos/", team: "/fr/a-propos/#team", quote: "/fr/contact/#quote", contact: "/fr/contact/" }
+  };
+  var home = location.pathname === "/" || location.pathname === "/index.html" || /^\/fr\/(index\.html)?$/.test(location.pathname);
+  var target = home && location.hash && legacy[lang][location.hash.slice(1)];
+  if (target) location.replace(target);
 
   /* ---------- Quote form ---------- */
   var form = document.getElementById("quote-form");

@@ -1,14 +1,28 @@
 # Que-Canus Inc. — project guide for Claude
 
-Static, bilingual (EN/FR) marketing site for a Québec general-freight carrier. No build step.
-Deployed to Cloudflare Workers (static assets) from the `main` branch via `npx wrangler deploy`.
+Static, bilingual (EN/FR) multi-page marketing site for a Québec general-freight carrier.
+Deployed to Cloudflare Workers (static assets) from the `main` branch via `npx wrangler deploy`,
+which first runs `node tools/build-site.mjs && node tools/build-team.mjs` (`wrangler.jsonc`).
+
+| Page | English | French |
+| --- | --- | --- |
+| Home (hero + page index) | `/` | `/fr/` |
+| Services | `/services/` | `/fr/services/` |
+| Process | `/process/` | `/fr/processus/` |
+| Approach | `/approach/` | `/fr/approche/` |
+| About us (company + team) | `/about/` | `/fr/a-propos/` |
+| Contact (quote form) | `/contact/` | `/fr/contact/` |
 
 ```
-index.html      English page        fr/index.html   French page (same structure, ../ paths)
-styles.css      tokens → base → layout → components → sections → motion
-main.js         progressive enhancement only; the page must work without it
-assets/         logo layers (webp), header logo, favicon, OG image
-wrangler.jsonc  Cloudflare config    .assetsignore  files kept OUT of the deploy
+src/layout.html          shared head, header, footer, cookie pop-up (placeholders {{…}})
+src/pages/<key>.html     each page's content, English only
+src/partials/cta.html    "Request a quote" band added to content pages
+content/translations.json  ordered [English, French] phrase pairs for the French pages
+content/team.json        team profiles (EN + FR)
+tools/build-site.mjs     builds all 12 pages; page titles/descriptions/URLs live here
+tools/build-team.mjs     writes the team section into the About pages
+*/index.html             GENERATED: never edit by hand; edit src/ and rebuild
+styles.css · main.js · assets/   shared by every page (root-relative URLs: /assets/…)
 ```
 
 ## Design skills — use them automatically
@@ -76,18 +90,21 @@ Premium, distinctive, production quality. Never generic or "AI-made".
 
 ## Project rules
 
-- **EN/FR parity:** every content or markup change goes into both `index.html` and `fr/index.html`.
+- **EN/FR parity:** edit the English in `src/`, add each new phrase's French to
+  `content/translations.json`, then run `node tools/build-site.mjs && node tools/build-team.mjs`.
+  The build lists unused pairs and English it suspects is left on French pages: fix both.
   The French uses Québec usage ("soumission", "cueillette", "courriel", "inc.").
-  Edit `index.html`, add any new phrase's French to `pairs` in `tools/make-fr.py`, then run
-  `python3 tools/make-fr.py && node tools/build-team.mjs` from the repo root.
+  New page: add it to `PAGES` in `tools/build-site.mjs`, create `src/pages/<key>.html`, add the
+  nav link in `src/layout.html` (`{{CUR_<key>}}`), and add its old-anchor redirect in `main.js` if any.
 - **Team section:** profiles live only in `content/team.json` (EN + FR, photo file or `null` for
   initials). `tools/build-team.mjs` writes the section between the `team:start`/`team:end` markers
-  in both pages; Cloudflare also runs it on deploy (`build.command` in `wrangler.jsonc`). Never edit
+  in `about/index.html` and `fr/a-propos/index.html`; Cloudflare also runs it on deploy (`build.command` in `wrangler.jsonc`). Never edit
   the generated block by hand. Headshots go in `assets/team/` (640×768 webp, 5:6).
 - **Facts:** don't invent facts (fleet size, lanes, certifications, testimonials, street numbers).
   Only use what the client has supplied.
-- **Verify in a browser:** render with Playwright before reporting a visual change done. The CSS logo
-  mask needs http, not `file://`.
+- **Verify in a browser:** render with Playwright before reporting a visual change done. Pages use
+  root-relative URLs, so serve them over http (or route a fake origin to the files in Playwright);
+  `file://` will not load the CSS or assets.
 - **Deploy hygiene:** anything that isn't site content (tooling, docs, `.claude/`) must be listed in
   `.assetsignore` so it never deploys publicly.
 - **Quote form:** it has no backend yet (see the TODO in `main.js`).

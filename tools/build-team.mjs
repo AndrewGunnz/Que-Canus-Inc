@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Renders the "Meet the Team" section from content/team.json into both pages.
+// Renders the "Meet the Team" section from content/team.json into the About pages.
 // Edit content/team.json, then run:  node tools/build-team.mjs
 // Cloudflare runs this on every deploy too (wrangler.jsonc → build.command),
 // so a JSON edit made on GitHub still reaches the live site.
 // The section lives between <!-- team:start --> and <!-- team:end --> in
-// index.html and fr/index.html; everything else in the pages is left alone.
+// about/index.html and fr/a-propos/index.html; everything else is left alone.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,8 +13,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const data = JSON.parse(readFileSync(join(root, "content/team.json"), "utf8"));
 
 const pages = [
-  { lang: "en", file: "index.html", assets: "assets/" },
-  { lang: "fr", file: "fr/index.html", assets: "../assets/" },
+  { lang: "en", file: "about/index.html", assets: "/assets/" },
+  { lang: "fr", file: "fr/a-propos/index.html", assets: "/assets/" },
 ];
 
 const esc = (s) =>
