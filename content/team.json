@@ -62,22 +62,6 @@
       }
     },
     {
-      "name": "Frank Fiorino",
-      "photo": "frank-fiorino.webp",
-      "role": {
-        "en": "Invoicing, Pricing & Sales",
-        "fr": "Facturation, tarification et ventes"
-      },
-      "tenure": {
-        "en": "36 years",
-        "fr": "36 ans"
-      },
-      "description": {
-        "en": "Handles customer invoicing, prepares pricing, and supports freight sales.",
-        "fr": "S’occupe de la facturation aux clients, prépare les prix et appuie les ventes de transport."
-      }
-    },
-    {
       "name": "Tammy Elliott",
       "photo": "tammy-elliott.webp",
       "role": {
@@ -91,6 +75,22 @@
       "description": {
         "en": "Coordinates truck shipments and supports day-to-day freight operations.",
         "fr": "Coordonne les expéditions par camion et appuie les opérations de transport au quotidien."
+      }
+    },
+    {
+      "name": "Frank Fiorino",
+      "photo": "frank-fiorino.webp",
+      "role": {
+        "en": "Invoicing, Pricing & Sales",
+        "fr": "Facturation, tarification et ventes"
+      },
+      "tenure": {
+        "en": "36 years",
+        "fr": "36 ans"
+      },
+      "description": {
+        "en": "Handles customer invoicing, prepares pricing, and supports freight sales.",
+        "fr": "S’occupe de la facturation aux clients, prépare les prix et appuie les ventes de transport."
       }
     }
   ]
