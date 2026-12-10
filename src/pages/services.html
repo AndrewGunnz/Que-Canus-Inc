@@ -1,43 +1,170 @@
-    <!-- ============ Services ============ -->
-    <section class="section services" id="services" aria-labelledby="services-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <h1 class="display h2" id="services-title">What we move, and how.</h1>
-          </div>
-          <p class="lede">Registered in Québec for general freight trucking (camionnage de marchandises ordinaires), with railcar rental for shippers who move volume by rail.</p>
+    <!-- ============ Services: hero ============ -->
+    <section class="svc-hero" aria-labelledby="services-title">
+      <img class="svc-hero__img" src="/assets/services/hero-truck-1600.webp" srcset="/assets/services/hero-truck-900.webp 900w, /assets/services/hero-truck-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="Tractor-trailer on a highway at sunset" fetchpriority="high">
+      <div class="wrap svc-hero__inner">
+        <h1 class="display svc-hero__title" id="services-title">Freight Solutions Without Borders.</h1>
+        <p class="svc-hero__sub">Reliable transportation solutions across Canada and the United States. From a single pallet to a full truckload, we connect your freight with the right carrier and equipment.</p>
+        <div class="svc-hero__actions">
+          <a class="btn btn--xl" href="/contact/#quote">Request a quote <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></a>
         </div>
+      </div>
+    </section>
 
-        <div class="service-list">
-          <article class="service">
-            <h3>General freight trucking</h3>
-            <div class="service__body">
-              <p>Full and partial loads of palletized, crated and boxed goods. Pickup from your dock, delivered to theirs, with one dispatcher following the load start to finish.</p>
-              <ul class="tags" aria-label="Includes">
-                <li class="tag">Full load</li><li class="tag">Partial load</li><li class="tag">Regional</li>
-              </ul>
-            </div>
+    <!-- ============ Services: geographic coverage ============ -->
+    <section class="section coverage" id="coverage" aria-labelledby="coverage-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <h2 class="display h2" id="coverage-title">Two Countries. Seamless Transportation.</h2>
+          <p class="lede">Que-Canus Inc. specializes exclusively in transportation across Canada and the United States, including domestic and cross-border freight.</p>
+        </div>
+        <figure class="map" data-reveal>
+          <img src="/assets/services/coverage-map-1600.webp" srcset="/assets/services/coverage-map-900.webp 900w, /assets/services/coverage-map-1600.webp 1600w" sizes="(min-width: 1240px) 1176px, 100vw" width="1600" height="901" alt="Map of Canada and the United States with a freight route crossing the border" loading="lazy" decoding="async">
+          <!-- Pulse along the printed route; ripple fires as it crosses the border (29.0% along the route) -->
+          <svg class="map__fx" viewBox="0 0 1671 941" aria-hidden="true" focusable="false">
+            <defs><filter id="map-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+            <path id="map-route" d="M851,236 C847.7,240.0 837.0,252.7 831,260 C825.0,267.3 819.8,273.3 815,280 C810.2,286.7 806.0,293.3 802,300 C798.0,306.7 794.7,313.3 791,320 C787.3,326.7 783.8,333.3 780,340 C776.2,346.7 771.3,352.5 768,360 C764.7,367.5 763.5,375.0 760,385 C756.5,395.0 750.7,410.8 747,420 C743.3,429.2 740.7,433.3 738,440 C735.3,446.7 733.5,453.3 731,460 C728.5,466.7 725.5,473.3 723,480 C720.5,486.7 718.3,493.3 716,500 C713.7,506.7 711.2,513.3 709,520 C706.8,526.7 705.0,533.3 703,540 C701.0,546.7 698.8,553.3 697,560 C695.2,566.7 693.5,573.3 692,580 C690.5,586.7 689.7,593.3 688,600 C686.3,606.7 683.5,613.3 682,620 C680.5,626.7 679.8,633.3 679,640 C678.2,646.7 677.3,653.3 677,660 C676.7,666.7 677.0,673.3 677,680 C677.0,686.7 676.8,693.3 677,700 C677.2,706.7 677.7,713.3 678,720 C678.3,726.7 677.7,733.3 679,740 C680.3,746.7 683.7,753.3 686,760 C688.3,766.7 691.2,773.3 693,780 C694.8,786.7 696.3,796.7 697,800" fill="none"/>
+            <g class="map__pulse">
+              <path d="M851,236 C847.7,240.0 837.0,252.7 831,260 C825.0,267.3 819.8,273.3 815,280 C810.2,286.7 806.0,293.3 802,300 C798.0,306.7 794.7,313.3 791,320 C787.3,326.7 783.8,333.3 780,340 C776.2,346.7 771.3,352.5 768,360 C764.7,367.5 763.5,375.0 760,385 C756.5,395.0 750.7,410.8 747,420 C743.3,429.2 740.7,433.3 738,440 C735.3,446.7 733.5,453.3 731,460 C728.5,466.7 725.5,473.3 723,480 C720.5,486.7 718.3,493.3 716,500 C713.7,506.7 711.2,513.3 709,520 C706.8,526.7 705.0,533.3 703,540 C701.0,546.7 698.8,553.3 697,560 C695.2,566.7 693.5,573.3 692,580 C690.5,586.7 689.7,593.3 688,600 C686.3,606.7 683.5,613.3 682,620 C680.5,626.7 679.8,633.3 679,640 C678.2,646.7 677.3,653.3 677,660 C676.7,666.7 677.0,673.3 677,680 C677.0,686.7 676.8,693.3 677,700 C677.2,706.7 677.7,713.3 678,720 C678.3,726.7 677.7,733.3 679,740 C680.3,746.7 683.7,753.3 686,760 C688.3,766.7 691.2,773.3 693,780 C694.8,786.7 696.3,796.7 697,800" pathLength="1000" fill="none" stroke="#4f9bff" stroke-width="12" stroke-linecap="round" stroke-dasharray="110 2000" opacity="0.6" filter="url(#map-glow)">
+                <animate attributeName="stroke-dashoffset" values="110;-890;-890" keyTimes="0;0.8;1" dur="5s" repeatCount="indefinite"/>
+              </path>
+              <path d="M851,236 C847.7,240.0 837.0,252.7 831,260 C825.0,267.3 819.8,273.3 815,280 C810.2,286.7 806.0,293.3 802,300 C798.0,306.7 794.7,313.3 791,320 C787.3,326.7 783.8,333.3 780,340 C776.2,346.7 771.3,352.5 768,360 C764.7,367.5 763.5,375.0 760,385 C756.5,395.0 750.7,410.8 747,420 C743.3,429.2 740.7,433.3 738,440 C735.3,446.7 733.5,453.3 731,460 C728.5,466.7 725.5,473.3 723,480 C720.5,486.7 718.3,493.3 716,500 C713.7,506.7 711.2,513.3 709,520 C706.8,526.7 705.0,533.3 703,540 C701.0,546.7 698.8,553.3 697,560 C695.2,566.7 693.5,573.3 692,580 C690.5,586.7 689.7,593.3 688,600 C686.3,606.7 683.5,613.3 682,620 C680.5,626.7 679.8,633.3 679,640 C678.2,646.7 677.3,653.3 677,660 C676.7,666.7 677.0,673.3 677,680 C677.0,686.7 676.8,693.3 677,700 C677.2,706.7 677.7,713.3 678,720 C678.3,726.7 677.7,733.3 679,740 C680.3,746.7 683.7,753.3 686,760 C688.3,766.7 691.2,773.3 693,780 C694.8,786.7 696.3,796.7 697,800" pathLength="1000" fill="none" stroke="#e8f1ff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="70 2000">
+                <animate attributeName="stroke-dashoffset" values="70;-930;-930" keyTimes="0;0.8;1" dur="5s" repeatCount="indefinite"/>
+              </path>
+              <circle r="7" fill="#ffffff">
+                <animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear"><mpath href="#map-route"/></animateMotion>
+                <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.78;0.8200000000000001;1" dur="5s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="760" cy="385" r="0" fill="none" stroke="#7fb6ff" stroke-width="3">
+                <animate attributeName="r" values="0;0;46;46" keyTimes="0;0.2318;0.4318;1" dur="5s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0;0;0.9;0;0" keyTimes="0;0.2318;0.2368;0.4318;1" dur="5s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="760" cy="385" r="0" fill="none" stroke="#7fb6ff" stroke-width="2">
+                <animate attributeName="r" values="0;0;78;78" keyTimes="0;0.2718;0.5118;1" dur="5s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0;0;0.6;0;0" keyTimes="0;0.2718;0.2768;0.5118;1" dur="5s" repeatCount="indefinite"/>
+              </circle>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ Services: LTL / FTL ============ -->
+    <section class="section modes" id="transportation" aria-labelledby="modes-title">
+      <div class="wrap">
+        <h2 class="display h2 modes__title" id="modes-title" data-reveal>Transportation Services</h2>
+        <div class="modes__grid">
+          <article class="mode" id="ltl" data-reveal style="--i:0">
+            <h3 class="mode__head"><span class="mode__abbr">LTL</span><span class="mode__name">Less Than Truckload</span></h3>
+            <p class="mode__text">Flexible and cost-effective transportation for shipments that do not require an entire trailer. Ideal for smaller shipments and businesses looking to optimize transportation costs.</p>
           </article>
-
-          <article class="service">
-            <h3>Railcar rental</h3>
-            <div class="service__body">
-              <p>Railcars available for shippers moving volume by rail. We help you match the car to the commodity and the schedule.</p>
-              <ul class="tags" aria-label="Includes">
-                <li class="tag">Rail</li><li class="tag">Volume freight</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="service">
-            <h3>Pricing &amp; load planning</h3>
-            <div class="service__body">
-              <p>Clear, all-in pricing before the truck rolls. We plan the lane, the equipment and the timing around your receiving windows.</p>
-              <ul class="tags" aria-label="Includes">
-                <li class="tag">Quotes</li><li class="tag">Scheduling</li>
-              </ul>
-            </div>
+          <article class="mode" id="ftl" data-reveal style="--i:1">
+            <h3 class="mode__head"><span class="mode__abbr">FTL</span><span class="mode__name">Full Truckload</span></h3>
+            <p class="mode__text">Dedicated trailer capacity for larger shipments, offering direct transportation and greater control over freight movement.</p>
           </article>
         </div>
       </div>
     </section>
+
+    <!-- ============ Services: equipment ============ -->
+    <section class="equipment" id="equipment" aria-labelledby="equipment-title">
+      <div class="wrap">
+        <div class="equipment__head" data-reveal>
+          <h2 class="display equipment__title" id="equipment-title">The Right Equipment for Every Load.</h2>
+          <p class="equipment__sub">Every shipment is different. We connect your freight with the equipment best suited to its dimensions, weight and transportation requirements.</p>
+        </div>
+        <ul class="equip__grid" role="list">
+          <li class="equip" data-reveal style="--i:0">
+            <div class="equip__img"><img src="/assets/equipment/dry-van.svg" alt="Illustration of a dry van trailer" width="480" height="200" loading="lazy" decoding="async"></div>
+            <h3 class="equip__name">Dry Vans</h3>
+            <p class="equip__text">Enclosed trailers for general freight requiring protection from weather and road conditions.</p>
+          </li>
+          <li class="equip" data-reveal style="--i:1">
+            <div class="equip__img"><img src="/assets/equipment/flatbed.svg" alt="Illustration of a flatbed trailer" width="480" height="200" loading="lazy" decoding="async"></div>
+            <h3 class="equip__name">Flatbeds</h3>
+            <p class="equip__text">Open-platform trailers for construction materials, machinery and freight requiring flexible loading.</p>
+          </li>
+          <li class="equip" data-reveal style="--i:2">
+            <div class="equip__img"><img src="/assets/equipment/roll-tite.svg" alt="Illustration of a Roll-Tite trailer" width="480" height="200" loading="lazy" decoding="async"></div>
+            <h3 class="equip__name">Roll-Tites</h3>
+            <p class="equip__text">Retractable tarp systems combining flatbed accessibility with weather protection.</p>
+          </li>
+          <li class="equip" data-reveal style="--i:3">
+            <div class="equip__img"><img src="/assets/equipment/rack-and-tarp.svg" alt="Illustration of a rack and tarp flatbed trailer" width="480" height="200" loading="lazy" decoding="async"></div>
+            <h3 class="equip__name">Rack &amp; Tarps</h3>
+            <p class="equip__text">Flexible covered transportation for freight requiring additional protection.</p>
+          </li>
+          <li class="equip" data-reveal style="--i:0">
+            <div class="equip__img"><img src="/assets/equipment/step-deck.svg" alt="Illustration of a step deck trailer" width="480" height="200" loading="lazy" decoding="async"></div>
+            <h3 class="equip__name">Step Decks</h3>
+            <p class="equip__text">Lower-deck trailers designed to accommodate taller cargo.</p>
+          </li>
+          <li class="equip" data-reveal style="--i:1">
+            <div class="equip__img"><img src="/assets/equipment/low-pro.svg" alt="Illustration of a low-profile flatbed trailer" width="480" height="200" loading="lazy" decoding="async"></div>
+            <h3 class="equip__name">Low Pros</h3>
+            <p class="equip__text">Low-profile trailers providing additional vertical clearance for taller freight.</p>
+          </li>
+          <li class="equip" data-reveal style="--i:2">
+            <div class="equip__img"><img src="/assets/equipment/rgn.svg" alt="Illustration of a removable gooseneck trailer" width="480" height="200" loading="lazy" decoding="async"></div>
+            <h3 class="equip__name">RGN (Removable Gooseneck)</h3>
+            <p class="equip__text">Specialized trailers designed for transporting heavy machinery and oversized equipment.</p>
+          </li>
+          <li class="equip" data-reveal style="--i:3">
+            <div class="equip__img"><img src="/assets/equipment/double-drop.svg" alt="Illustration of a double drop trailer" width="480" height="200" loading="lazy" decoding="async"></div>
+            <h3 class="equip__name">Double Drops</h3>
+            <p class="equip__text">Low-deck trailers designed for exceptionally tall and oversized cargo.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Services: our difference ============ -->
+    <section class="section diff" id="difference" aria-labelledby="difference-title">
+      <div class="wrap diff__grid">
+        <div class="diff__media" data-reveal>
+          <img src="/assets/services/loading-docks-1200.webp" srcset="/assets/services/loading-docks-700.webp 700w, /assets/services/loading-docks-1200.webp 1200w" sizes="(min-width: 900px) 46vw, 100vw" width="1200" height="900" alt="Loading docks at a distribution facility at night" loading="lazy" decoding="async">
+        </div>
+        <div class="diff__body" data-reveal style="--i:1">
+          <h2 class="display h2" id="difference-title">More Than a Freight Broker. Your Transportation Partner.</h2>
+          <p class="lede diff__intro">Freight brokerage is a people business. When you call, text or email Que-Canus, you reach a team that knows your shipment, answers quickly and stays with your freight until it’s delivered.</p>
+          <ul class="diff__list" role="list">
+            <li class="diff__item"><svg class="diff__check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Personalized customer service.</span></li>
+            <li class="diff__item"><svg class="diff__check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Direct communication by phone, text and email.</span></li>
+            <li class="diff__item"><svg class="diff__check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Proactive problem-solving.</span></li>
+            <li class="diff__item"><svg class="diff__check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Flexible transportation solutions.</span></li>
+            <li class="diff__item"><svg class="diff__check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dedicated customer support.</span></li>
+            <li class="diff__item"><svg class="diff__check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Strong focus on customer relationships.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Services: final call to action ============ -->
+    <section class="svc-cta" aria-labelledby="svc-cta-title">
+      <div class="wrap svc-cta__inner" data-reveal>
+        <h2 class="display svc-cta__title" id="svc-cta-title">Whatever You’re Shipping, Let’s Get It Moving.</h2>
+        <p class="svc-cta__sub">Tell us what you need to transport, and our team will help identify the right transportation solution.</p>
+        <div class="svc-cta__actions">
+          <a class="btn btn--lg" href="/contact/#quote">Request a quote <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a class="btn btn--lg btn--ghost" href="/contact/">Contact our team</a>
+        </div>
+        <p class="display svc-cta__slogan">Connecting Freight. Delivering Confidence.</p>
+      </div>
+    </section>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "Freight brokerage",
+      "provider": { "@type": "Organization", "name": "Que-Canus Inc." },
+      "areaServed": [{ "@type": "Country", "name": "Canada" }, { "@type": "Country", "name": "United States" }],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Transportation services",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "LTL (Less Than Truckload)" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "FTL (Full Truckload)" } }
+        ]
+      }
+    }
+    </script>

@@ -46,54 +46,6 @@
    "            Demander une soumission\n"
   ],
   [
-   "What we move, and how.",
-   "Ce que nous transportons, et comment."
-  ],
-  [
-   "Registered in Québec for general freight trucking (camionnage de marchandises ordinaires), with railcar rental for shippers who move volume by rail.",
-   "Immatriculée au Québec pour le camionnage de marchandises ordinaires, avec location de wagons pour les expéditeurs qui transportent de gros volumes par rail."
-  ],
-  [
-   "<h3>General freight trucking</h3>",
-   "<h3>Camionnage de marchandises générales</h3>"
-  ],
-  [
-   "Full and partial loads of palletized, crated and boxed goods. Pickup from your dock, delivered to theirs, with one dispatcher following the load start to finish.",
-   "Charges complètes et partielles de marchandises sur palettes, en caisses ou en boîtes. Cueillette à votre quai, livraison au leur, avec un seul répartiteur qui suit le chargement du début à la fin."
-  ],
-  [
-   "aria-label=\"Includes\"",
-   "aria-label=\"Comprend\""
-  ],
-  [
-   "<li class=\"tag\">Full load</li><li class=\"tag\">Partial load</li><li class=\"tag\">Regional</li>",
-   "<li class=\"tag\">Charge complète</li><li class=\"tag\">Charge partielle</li><li class=\"tag\">Régional</li>"
-  ],
-  [
-   "<h3>Railcar rental</h3>",
-   "<h3>Location de wagons</h3>"
-  ],
-  [
-   "Railcars available for shippers moving volume by rail. We help you match the car to the commodity and the schedule.",
-   "Wagons disponibles pour les expéditeurs qui transportent de gros volumes par rail. Nous vous aidons à choisir le wagon selon la marchandise et l'horaire."
-  ],
-  [
-   "<li class=\"tag\">Volume freight</li>",
-   "<li class=\"tag\">Gros volumes</li>"
-  ],
-  [
-   "<h3>Pricing &amp; load planning</h3>",
-   "<h3>Tarification et planification</h3>"
-  ],
-  [
-   "Clear, all-in pricing before the truck rolls. We plan the lane, the equipment and the timing around your receiving windows.",
-   "Un prix clair et tout compris avant le départ du camion. Nous planifions le trajet, l'équipement et l'horaire en fonction de vos plages de réception."
-  ],
-  [
-   "<li class=\"tag\">Quotes</li><li class=\"tag\">Scheduling</li>",
-   "<li class=\"tag\">Soumissions</li><li class=\"tag\">Horaires</li>"
-  ],
-  [
    "From first call to signed bill of lading.",
    "Du premier appel au connaissement signé."
   ],
@@ -342,18 +294,6 @@
    "Demander une soumission <svg"
   ],
   [
-   "<li><a href=\"/services/\">General freight trucking</a></li>",
-   "<li><a href=\"/services/\">Camionnage de marchandises générales</a></li>"
-  ],
-  [
-   "<li><a href=\"/services/\">Railcar rental</a></li>",
-   "<li><a href=\"/services/\">Location de wagons</a></li>"
-  ],
-  [
-   "<li><a href=\"/services/\">Pricing &amp; load planning</a></li>",
-   "<li><a href=\"/services/\">Tarification et planification</a></li>"
-  ],
-  [
    "<li><a href=\"/about/#team\">Our team</a></li>",
    "<li><a href=\"/about/#team\">Notre équipe</a></li>"
   ],
@@ -436,6 +376,234 @@
   [
    ">How we work</a>",
    ">Notre façon de faire</a>"
+  ],
+  [
+   "alt=\"Tractor-trailer on a highway at sunset\"",
+   "alt=\"Semi-remorque sur l’autoroute au coucher du soleil\""
+  ],
+  [
+   ">Freight Solutions Without Borders.<",
+   ">Des solutions de transport sans frontières.<"
+  ],
+  [
+   ">Reliable transportation solutions across Canada and the United States. From a single pallet to a full truckload, we connect your freight with the right carrier and equipment.<",
+   ">Des solutions de transport fiables partout au Canada et aux États-Unis. D’une seule palette à un chargement complet, nous jumelons votre marchandise au bon transporteur et au bon équipement.<"
+  ],
+  [
+   ">Two Countries. Seamless Transportation.<",
+   ">Deux pays. Un transport sans interruption.<"
+  ],
+  [
+   ">Que-Canus Inc. specializes exclusively in transportation across Canada and the United States, including domestic and cross-border freight.<",
+   ">Que-Canus inc. se spécialise exclusivement dans le transport au Canada et aux États-Unis, y compris le fret intérieur et transfrontalier.<"
+  ],
+  [
+   "alt=\"Map of Canada and the United States with a freight route crossing the border\"",
+   "alt=\"Carte du Canada et des États-Unis avec un trajet de fret qui traverse la frontière\""
+  ],
+  [
+   ">Transportation Services<",
+   ">Services de transport<"
+  ],
+  [
+   "<span class=\"mode__name\">Less Than Truckload</span>",
+   "<span class=\"mode__name\">Charge partielle</span>"
+  ],
+  [
+   ">Flexible and cost-effective transportation for shipments that do not require an entire trailer. Ideal for smaller shipments and businesses looking to optimize transportation costs.<",
+   ">Un transport souple et économique pour les envois qui ne nécessitent pas une remorque complète. Idéal pour les petits envois et les entreprises qui veulent optimiser leurs coûts de transport.<"
+  ],
+  [
+   "<span class=\"mode__name\">Full Truckload</span>",
+   "<span class=\"mode__name\">Charge complète</span>"
+  ],
+  [
+   ">Dedicated trailer capacity for larger shipments, offering direct transportation and greater control over freight movement.<",
+   ">Une remorque dédiée pour les envois plus importants, avec un transport direct et un meilleur contrôle du déplacement de votre marchandise.<"
+  ],
+  [
+   ">The Right Equipment for Every Load.<",
+   ">Le bon équipement pour chaque chargement.<"
+  ],
+  [
+   ">Every shipment is different. We connect your freight with the equipment best suited to its dimensions, weight and transportation requirements.<",
+   ">Chaque envoi est différent. Nous jumelons votre marchandise à l’équipement le mieux adapté à ses dimensions, à son poids et à ses exigences de transport.<"
+  ],
+  [
+   ">Dry Vans<",
+   ">Remorques fermées (dry van)<"
+  ],
+  [
+   ">Enclosed trailers for general freight requiring protection from weather and road conditions.<",
+   ">Remorques fermées pour le fret général qui doit être protégé des intempéries et des conditions routières.<"
+  ],
+  [
+   "alt=\"Illustration of a dry van trailer\"",
+   "alt=\"Illustration d’une remorque fermée (dry van)\""
+  ],
+  [
+   ">Flatbeds<",
+   ">Plateformes (flatbed)<"
+  ],
+  [
+   ">Open-platform trailers for construction materials, machinery and freight requiring flexible loading.<",
+   ">Remorques à plateau ouvert pour les matériaux de construction, la machinerie et le fret qui demande un chargement flexible.<"
+  ],
+  [
+   "alt=\"Illustration of a flatbed trailer\"",
+   "alt=\"Illustration d’une remorque plateforme (flatbed)\""
+  ],
+  [
+   ">Roll-Tites<",
+   ">Roll-Tite<"
+  ],
+  [
+   ">Retractable tarp systems combining flatbed accessibility with weather protection.<",
+   ">Systèmes de bâche rétractable qui combinent l’accessibilité d’une plateforme et la protection contre les intempéries.<"
+  ],
+  [
+   "alt=\"Illustration of a Roll-Tite trailer\"",
+   "alt=\"Illustration d’une remorque Roll-Tite\""
+  ],
+  [
+   ">Rack &amp; Tarps<",
+   ">Plateformes avec ridelles et bâches (rack &amp; tarp)<"
+  ],
+  [
+   ">Flexible covered transportation for freight requiring additional protection.<",
+   ">Un transport couvert et flexible pour le fret qui nécessite une protection supplémentaire.<"
+  ],
+  [
+   "alt=\"Illustration of a rack and tarp flatbed trailer\"",
+   "alt=\"Illustration d’une plateforme avec ridelles et bâche\""
+  ],
+  [
+   ">Step Decks<",
+   ">Plateformes surbaissées (step deck)<"
+  ],
+  [
+   ">Lower-deck trailers designed to accommodate taller cargo.<",
+   ">Remorques à plancher abaissé conçues pour accueillir des chargements plus hauts.<"
+  ],
+  [
+   "alt=\"Illustration of a step deck trailer\"",
+   "alt=\"Illustration d’une plateforme surbaissée (step deck)\""
+  ],
+  [
+   ">Low Pros<",
+   ">Plateformes à profil bas (low pro)<"
+  ],
+  [
+   ">Low-profile trailers providing additional vertical clearance for taller freight.<",
+   ">Remorques à profil bas qui offrent un dégagement vertical supplémentaire pour le fret plus haut.<"
+  ],
+  [
+   "alt=\"Illustration of a low-profile flatbed trailer\"",
+   "alt=\"Illustration d’une plateforme à profil bas\""
+  ],
+  [
+   ">RGN (Removable Gooseneck)<",
+   ">RGN (col de cygne amovible)<"
+  ],
+  [
+   ">Specialized trailers designed for transporting heavy machinery and oversized equipment.<",
+   ">Remorques spécialisées conçues pour le transport de machinerie lourde et d’équipement hors normes.<"
+  ],
+  [
+   "alt=\"Illustration of a removable gooseneck trailer\"",
+   "alt=\"Illustration d’une remorque à col de cygne amovible (RGN)\""
+  ],
+  [
+   ">Double Drops<",
+   ">Remorques à double surbaissement (double drop)<"
+  ],
+  [
+   ">Low-deck trailers designed for exceptionally tall and oversized cargo.<",
+   ">Remorques à plancher surbaissé conçues pour les chargements exceptionnellement hauts et hors normes.<"
+  ],
+  [
+   "alt=\"Illustration of a double drop trailer\"",
+   "alt=\"Illustration d’une remorque à double surbaissement (double drop)\""
+  ],
+  [
+   "alt=\"Loading docks at a distribution facility at night\"",
+   "alt=\"Quais de chargement d’un centre de distribution, la nuit\""
+  ],
+  [
+   ">More Than a Freight Broker. Your Transportation Partner.<",
+   ">Plus qu’un courtier en transport. Votre partenaire en transport.<"
+  ],
+  [
+   ">Freight brokerage is a people business. When you call, text or email Que-Canus, you reach a team that knows your shipment, answers quickly and stays with your freight until it’s delivered.<",
+   ">Le courtage en transport, c’est d’abord une affaire de personnes. Quand vous appelez, textez ou écrivez à Que-Canus, vous joignez une équipe qui connaît votre expédition, répond rapidement et suit votre marchandise jusqu’à sa livraison.<"
+  ],
+  [
+   "<span>Personalized customer service.</span>",
+   "<span>Un service à la clientèle personnalisé.</span>"
+  ],
+  [
+   "<span>Direct communication by phone, text and email.</span>",
+   "<span>Une communication directe par téléphone, texto et courriel.</span>"
+  ],
+  [
+   "<span>Proactive problem-solving.</span>",
+   "<span>Une résolution proactive des problèmes.</span>"
+  ],
+  [
+   "<span>Flexible transportation solutions.</span>",
+   "<span>Des solutions de transport flexibles.</span>"
+  ],
+  [
+   "<span>Dedicated customer support.</span>",
+   "<span>Un soutien à la clientèle dédié.</span>"
+  ],
+  [
+   "<span>Strong focus on customer relationships.</span>",
+   "<span>Une priorité accordée aux relations avec nos clients.</span>"
+  ],
+  [
+   ">Whatever You’re Shipping, Let’s Get It Moving.<",
+   ">Peu importe ce que vous expédiez, mettons-le en route.<"
+  ],
+  [
+   ">Tell us what you need to transport, and our team will help identify the right transportation solution.<",
+   ">Dites-nous ce que vous devez transporter, et notre équipe vous aidera à trouver la bonne solution de transport.<"
+  ],
+  [
+   ">Contact our team</a>",
+   ">Joindre notre équipe</a>"
+  ],
+  [
+   "\"serviceType\": \"Freight brokerage\"",
+   "\"serviceType\": \"Courtage en transport\""
+  ],
+  [
+   "\"name\": \"Transportation services\"",
+   "\"name\": \"Services de transport\""
+  ],
+  [
+   "\"name\": \"LTL (Less Than Truckload)\"",
+   "\"name\": \"LTL (charge partielle)\""
+  ],
+  [
+   "\"name\": \"FTL (Full Truckload)\"",
+   "\"name\": \"FTL (charge complète)\""
+  ],
+  [
+   "\"name\": \"United States\"",
+   "\"name\": \"États-Unis\""
+  ],
+  [
+   "<li><a href=\"/services/#ltl\">Less Than Truckload (LTL)</a></li>",
+   "<li><a href=\"/services/#ltl\">Charge partielle (LTL)</a></li>"
+  ],
+  [
+   "<li><a href=\"/services/#ftl\">Full Truckload (FTL)</a></li>",
+   "<li><a href=\"/services/#ftl\">Charge complète (FTL)</a></li>"
+  ],
+  [
+   "<li><a href=\"/services/#equipment\">Equipment</a></li>",
+   "<li><a href=\"/services/#equipment\">Équipement</a></li>"
   ]
  ]
 }

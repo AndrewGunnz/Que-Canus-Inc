@@ -103,6 +103,17 @@
   var target = home && location.hash && legacy[lang][location.hash.slice(1)];
   if (target) location.replace(target);
 
+  /* ---------- Services map: run the route pulse only while the map is on screen ---------- */
+  var mapFx = document.querySelector(".map__fx");
+  if (mapFx && mapFx.pauseAnimations) {
+    mapFx.pauseAnimations();
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) mapFx.unpauseAnimations(); else mapFx.pauseAnimations();
+      }, { threshold: 0.25 }).observe(mapFx);
+    }
+  }
+
   /* ---------- Quote form ---------- */
   var form = document.getElementById("quote-form");
   var sent = document.getElementById("quote-sent");

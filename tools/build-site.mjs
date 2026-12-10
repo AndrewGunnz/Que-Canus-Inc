@@ -27,11 +27,12 @@ const PAGES = [
     },
   },
   {
-    key: "services", en: "/services/", fr: "/fr/services/", cta: true,
-    title: { en: "Services · Que-Canus Inc.", fr: "Services · Que-Canus inc." },
+    key: "services", en: "/services/", fr: "/fr/services/", cta: false,
+    preloadImage: { href: "/assets/services/hero-truck-1600.webp", srcset: "/assets/services/hero-truck-900.webp 900w, /assets/services/hero-truck-1600.webp 1600w" },
+    title: { en: "Freight Brokerage Services · LTL, FTL & Equipment · Que-Canus Inc.", fr: "Services de courtage en transport · LTL, FTL et équipement · Que-Canus inc." },
     description: {
-      en: "General freight trucking, railcar rental, and clear all-in pricing from Saint-Lazare, Québec.",
-      fr: "Camionnage de marchandises générales, location de wagons et prix clairs, tout compris, à partir de Saint-Lazare, au Québec.",
+      en: "Freight brokerage across Canada and the United States: LTL and full truckload shipping, domestic and cross-border, with dry vans, flatbeds, step decks, RGNs and more.",
+      fr: "Courtage en transport au Canada et aux États-Unis : charges partielles (LTL) et complètes (FTL), fret intérieur et transfrontalier, remorques fermées, plateformes, surbaissées, RGN et plus.",
     },
   },
   {
@@ -99,7 +100,9 @@ for (const p of PAGES) {
       .replace("{{DESCRIPTION}}", escAttr(p.description[lang]))
       .replace("{{URL_EN}}", p.en)
       .replace("{{URL_FR}}", p.fr)
-      .replace("{{PRELOAD}}", p.preload ? '  <link rel="preload" href="/assets/logo-base.webp" as="image" type="image/webp">\n' : "")
+      .replace("{{PRELOAD}}",
+        (p.preload ? '  <link rel="preload" href="/assets/logo-base.webp" as="image" type="image/webp">\n' : "") +
+        (p.preloadImage ? `  <link rel="preload" as="image" type="image/webp" href="${p.preloadImage.href}" imagesrcset="${p.preloadImage.srcset}" imagesizes="100vw">\n` : ""))
       .replace("{{LANG_SWITCH}}", `<a class="lang lang--menu" href="${switchTo.url}" hreflang="${switchTo.code}" lang="${switchTo.code}" aria-label="${switchTo.label}">${switchTo.short}</a>`)
       // Phones: the same switch, always visible in the header next to the menu button
       .replace("{{LANG_SWITCH_HEADER}}", `<a class="lang lang--header" href="${switchTo.url}" hreflang="${switchTo.code}" lang="${switchTo.code}" aria-label="${switchTo.label}">${switchTo.short}</a>`)
