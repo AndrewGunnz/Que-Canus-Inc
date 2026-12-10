@@ -1270,9 +1270,24 @@ select.input {
   .footer__brand { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
-  .footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
-  .footer__col:last-child { grid-column: 1 / -1; }
-  .footer__bottom { align-items: flex-start; flex-direction: column; }
+  /* Phones: compact, evenly spaced groups instead of the airy desktop rhythm */
+  .footer__top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
+    padding-block: 40px 32px;
+  }
+  .footer__brand { padding-bottom: 28px; border-bottom: 1px solid var(--line-1); }
+  .footer__logo img { width: 156px; }
+  .footer__about { margin-top: 16px; max-width: none; }
+  .footer__places { margin-top: 8px; font-size: 0.8125rem; color: var(--fg-3); }
+  .footer__heading { margin-bottom: 12px; }
+  .footer__links { gap: 2px; }
+  .footer__links a { display: inline-block; padding-block: 6px; font-size: 0.9375rem; }
+  .footer__col:last-child { grid-column: 1 / -1; padding-top: 28px; border-top: 1px solid var(--line-1); }
+  .footer__col:last-child .footer__links { gap: 10px; }
+  .footer__col:last-child .footer__links a { padding-block: 2px; }
+  .footer__office { font-size: 0.875rem; }
+  .footer__bottom { align-items: flex-start; flex-direction: column; gap: 16px; padding-block: 20px 28px; }
 }
 
 /* Footer credit: a small rocket takes off, leaves its frame and lands back on the pad */
