@@ -108,7 +108,9 @@ for (const p of PAGES) {
       .replace("{{URL_EN}}", p.en)
       .replace("{{URL_FR}}", p.fr)
       .replace("{{PRELOAD}}", p.preload ? '  <link rel="preload" href="/assets/logo-base.webp" as="image" type="image/webp">\n' : "")
-      .replace("{{LANG_SWITCH}}", `<a class="lang" href="${switchTo.url}" hreflang="${switchTo.code}" lang="${switchTo.code}" aria-label="${switchTo.label}">${switchTo.short}</a>`)
+      .replace("{{LANG_SWITCH}}", `<a class="lang lang--menu" href="${switchTo.url}" hreflang="${switchTo.code}" lang="${switchTo.code}" aria-label="${switchTo.label}">${switchTo.short}</a>`)
+      // Phones: the same switch, always visible in the header next to the menu button
+      .replace("{{LANG_SWITCH_HEADER}}", `<a class="lang lang--header" href="${switchTo.url}" hreflang="${switchTo.code}" lang="${switchTo.code}" aria-label="${switchTo.label}">${switchTo.short}</a>`)
       .replace("{{LANG_FOOTER}}", `<a href="${switchTo.url}" hreflang="${switchTo.code}" lang="${switchTo.code}">${switchTo.long}</a>`)
       .replace(/\{\{CUR_(\w+)\}\}/g, (m, key) => (key === p.key ? ' aria-current="page"' : ""));
     if (/\{\{[A-Z_]+\}\}/.test(html)) throw new Error(`${p.key}/${lang}: unfilled placeholder ${html.match(/\{\{[A-Z_]+\}\}/)[0]}`);

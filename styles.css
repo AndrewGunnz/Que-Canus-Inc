@@ -329,6 +329,17 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 
 .nav .btn { min-height: 42px; padding: 0 20px; font-size: 0.875rem; }
 
+/* Phones only: language switch + menu button, grouped at the right of the header */
+.header__end { display: none; align-items: center; gap: 6px; }
+.lang--header {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 10px;
+}
+
 .menu-toggle {
   display: none;
   width: 44px;
@@ -356,7 +367,9 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 }
 
 @media (max-width: 900px) {
+  .header__end { display: flex; }
   .menu-toggle { display: block; }
+  .nav .lang--menu { display: none; }
   .brand img { width: 148px; }
 
   .nav {

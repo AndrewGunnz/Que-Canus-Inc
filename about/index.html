@@ -57,9 +57,12 @@
         <img src="/assets/logo-header.webp" alt="" width="640" height="125">
       </a>
 
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="header__end">
+        <a class="lang lang--header" href="/fr/a-propos/" hreflang="fr-CA" lang="fr-CA" aria-label="Version française">FR</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
 
       <nav class="nav" id="site-nav" aria-label="Primary" data-open="false">
         <ul class="nav__links">
@@ -70,7 +73,7 @@
           <li><a class="nav__link" href="/contact/">Contact</a></li>
         </ul>
         <div class="nav__meta">
-          <a class="lang" href="/fr/a-propos/" hreflang="fr-CA" lang="fr-CA" aria-label="Version française">FR</a>
+          <a class="lang lang--menu" href="/fr/a-propos/" hreflang="fr-CA" lang="fr-CA" aria-label="Version française">FR</a>
           <a class="phone phone--nav" href="mailto:mark@quecanus.com">mark@quecanus.com</a>
           <a class="btn" href="/contact/#quote">Request a quote <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></a>
         </div>
