@@ -312,10 +312,11 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   letter-spacing: 0.1em;
   color: var(--fg-2);
   border: 1px solid var(--line-2);
-  padding: 6px 9px;
-  border-radius: var(--radius);
+  padding: 7px 13px;
+  border-radius: 999px; /* pill, matching the site's buttons */
   transition: color var(--dur-ui) ease, border-color var(--dur-ui) ease;
 }
+.lang:focus-visible { border-radius: 999px; }
 @media (hover: hover) and (pointer: fine) {
   .lang:hover { color: #fff; border-color: var(--steel); }
 }
@@ -335,9 +336,9 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
+  min-width: 48px;
   height: 36px;
-  padding: 0 10px;
+  padding: 0 14px;
 }
 
 .menu-toggle {
