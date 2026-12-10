@@ -1266,11 +1266,22 @@ select.input {
   font-size: 0.9375rem;
   color: var(--fg-3);
 }
+/* Links first, then the brand block with the Contact us button built in */
 .footer__top {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 40px clamp(28px, 3.5vw, 56px);
+  grid-template-columns: repeat(2, minmax(0, 15rem)) minmax(0, 1fr); /* 3rd track lets the brand row span the full width */
+  gap: 40px clamp(32px, 6vw, 96px);
   padding-block: clamp(48px, 6vw, 64px) clamp(40px, 5vw, 56px);
+}
+.footer__brand {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding-top: clamp(32px, 4vw, 44px);
+  border-top: 1px solid var(--line-1);
 }
 .footer__logo { display: inline-block; }
 .footer__logo img { width: 200px; height: auto; }
@@ -1335,10 +1346,6 @@ select.input {
   .footer__cookies:hover { color: #fff; }
 }
 
-@media (max-width: 960px) {
-  .footer__top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .footer__brand { grid-column: 1 / -1; }
-}
 @media (max-width: 520px) {
   .cta-band .btn--lg, .svc-cta .btn--lg { min-height: 50px; padding: 0 24px; font-size: 0.9375rem; }
   .svc-hero .btn--xl { min-height: 54px; padding: 0 28px; font-size: 1rem; }
@@ -1351,14 +1358,13 @@ select.input {
     gap: 32px 20px;
     padding-block: 40px 32px;
   }
-  .footer__brand { padding-bottom: 28px; border-bottom: 1px solid var(--line-1); }
+  .footer__brand { flex-direction: column; align-items: flex-start; gap: 20px; padding-top: 28px; }
   .footer__logo img { width: 156px; }
   .footer__about { margin-top: 16px; max-width: none; }
   .footer__places { margin-top: 8px; font-size: 0.8125rem; color: var(--fg-3); }
   .footer__heading { margin-bottom: 12px; }
   .footer__links { gap: 2px; }
   .footer__links a { display: inline-block; padding-block: 6px; font-size: 0.9375rem; }
-  .footer__col--contact { grid-column: 1 / -1; padding-top: 28px; border-top: 1px solid var(--line-1); }
   .footer__bottom { align-items: flex-start; flex-direction: column; gap: 16px; padding-block: 20px 28px; }
 }
 
