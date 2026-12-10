@@ -278,10 +278,6 @@
    ">Envoyer une autre demande<"
   ],
   [
-   "(opens in a new tab)",
-   "(s’ouvre dans un nouvel onglet)"
-  ],
-  [
    "© 2026 Que-Canus Inc. · Incorporated in Québec, June 27, 1986",
    "© 2026 Que-Canus inc. · Constituée au Québec le 27 juin 1986"
   ],
@@ -298,20 +294,8 @@
    "id=\"footer-company\">Entreprise<"
   ],
   [
-   "<span class=\"footer__label\">Head office</span>",
-   "<span class=\"footer__label\">Siège social</span>"
-  ],
-  [
-   "<span class=\"footer__label\">Second office</span>",
-   "<span class=\"footer__label\">Second bureau</span>"
-  ],
-  [
    "<a href=\"#top\">Back to top</a>",
    "<a href=\"#top\">Retour en haut</a>"
-  ],
-  [
-   ">Open in Maps<span",
-   ">Ouvrir dans Maps<span"
   ],
   [
    "aria-label=\"Contact and site information\"",
@@ -476,6 +460,10 @@
   [
    ">Connecting Freight. Delivering Confidence.<",
    ">Relier le fret. Livrer la confiance.<"
+  ],
+  [
+   ">Contact us <svg",
+   ">Nous joindre <svg"
   ]
  ]
 }
