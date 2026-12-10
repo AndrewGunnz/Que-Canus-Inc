@@ -1276,17 +1276,19 @@ select.input {
 .footer__brand {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto; /* logo | Contact us, then the text below */
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   column-gap: 24px;
   padding-top: clamp(32px, 4vw, 44px);
   border-top: 1px solid var(--line-1);
 }
 .footer__brand-text { display: contents; }
-.footer__brand .footer__logo { grid-column: 1; grid-row: 1; justify-self: start; }
-.footer__brand .footer__cta { grid-column: 2; grid-row: 1; justify-self: end; }
-.footer__brand .footer__about,
-.footer__brand .footer__places { grid-column: 1 / -1; }
+/* logo, then the description, then "Saint-Lazare · Laval" with Contact us on the same line */
+.footer__brand .footer__logo { grid-column: 1 / -1; grid-row: 1; justify-self: start; }
+.footer__brand .footer__about { grid-column: 1 / -1; grid-row: 2; }
+.footer__brand .footer__places { grid-column: 1; grid-row: 3; align-self: center; margin-top: 0; }
+.footer__brand .footer__about { margin-bottom: 16px; }
+.footer__brand .footer__cta { grid-column: 2; grid-row: 3; justify-self: end; align-self: center; }
 .footer__logo { display: inline-block; }
 .footer__logo img { width: 200px; height: auto; }
 .footer__about {
