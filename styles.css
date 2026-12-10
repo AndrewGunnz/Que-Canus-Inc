@@ -751,15 +751,22 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 
 /* Geographic coverage */
 .coverage { background: var(--ink-0); }
+/* Full-bleed map: edge to edge and down to the next section. On narrow screens it becomes a
+   taller frame cropped on the centre; the SVG overlay uses the same "cover" crop
+   (preserveAspectRatio slice) so the pulse stays on the printed route. */
+.coverage { padding-bottom: 0; }
 .map {
   position: relative;
-  margin: 0;
-  border: 1px solid var(--line-1);
-  border-radius: 6px;
+  width: 100vw;
+  margin: 0 0 0 calc(50% - 50vw);
+  aspect-ratio: 1671 / 941;
   overflow: hidden;
   background: var(--ink-2);
+  border-top: 1px solid var(--line-1);
 }
-.map img { display: block; width: 100%; height: auto; }
+.map img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+@media (max-width: 900px) { .map { aspect-ratio: 1 / 1; } }
+@media (max-width: 520px) { .map { aspect-ratio: 4 / 5; } }
 .map__fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .map__pulse { display: none; } }
 
