@@ -698,7 +698,6 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   padding-block: clamp(48px, 6vw, 80px);
 }
 .cta-band__title { font-size: var(--step-3); line-height: 1.3; }
-@media (max-width: 520px) { .cta-band .btn { width: 100%; } }
 
 /* ---------- Services page ---------- */
 /* Hero: full-bleed photo, copy on a left-weighted scrim */
@@ -748,7 +747,6 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   .svc-hero { min-height: 88svh; }
   .svc-hero__img { object-position: 70% 50%; }
   .svc-hero::before { background: linear-gradient(0deg, rgba(5, 6, 8, 0.92) 8%, rgba(5, 6, 8, 0.55) 55%, rgba(5, 6, 8, 0.2) 100%); }
-  .svc-hero__actions .btn { width: 100%; }
 }
 
 /* Geographic coverage */
@@ -868,7 +866,6 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .svc-cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
 .svc-cta__slogan { margin-top: clamp(48px, 6vw, 72px); font-size: clamp(1rem, 0.85rem + 0.6vw, 1.375rem); color: var(--fg-2); }
 .svc-cta__slogan::before { content: ""; display: block; width: 40px; height: 2px; margin: 0 auto 22px; background: var(--electric); }
-@media (max-width: 520px) { .svc-cta__actions { width: 100%; } .svc-cta__actions .btn { flex: 1 1 100%; } }
 
 /* ---------- Process ---------- */
 .process { background: var(--ink-0); }
@@ -1307,7 +1304,7 @@ select.input {
   color: var(--fg-2);
   transition: color var(--dur-ui) ease;
 }
-.footer__cta { min-height: 46px; padding: 0 22px; font-size: 0.9375rem; }
+.footer__cta { min-height: 40px; padding: 0 18px; gap: 8px; font-size: 0.875rem; }
 
 .footer__bottom {
   display: flex;
@@ -1342,6 +1339,11 @@ select.input {
   .footer__top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer__brand { grid-column: 1 / -1; }
 }
+@media (max-width: 520px) {
+  .cta-band .btn--lg, .svc-cta .btn--lg { min-height: 50px; padding: 0 24px; font-size: 0.9375rem; }
+  .svc-hero .btn--xl { min-height: 54px; padding: 0 28px; font-size: 1rem; }
+}
+
 @media (max-width: 600px) {
   /* Phones: compact, evenly spaced groups instead of the airy desktop rhythm */
   .footer__top {
@@ -1357,7 +1359,6 @@ select.input {
   .footer__links { gap: 2px; }
   .footer__links a { display: inline-block; padding-block: 6px; font-size: 0.9375rem; }
   .footer__col--contact { grid-column: 1 / -1; padding-top: 28px; border-top: 1px solid var(--line-1); }
-  .footer__cta { width: 100%; min-height: 52px; }
   .footer__bottom { align-items: flex-start; flex-direction: column; gap: 16px; padding-block: 20px 28px; }
 }
 
