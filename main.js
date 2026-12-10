@@ -96,8 +96,8 @@
 
   /* ---------- Old one-page links (e.g. /#services) → the page that now holds that section ---------- */
   var legacy = {
-    en: { services: "/services/", process: "/process/", approach: "/approach/", company: "/about/", team: "/about/#team", quote: "/contact/#quote", contact: "/contact/" },
-    fr: { services: "/fr/services/", process: "/fr/processus/", approach: "/fr/approche/", company: "/fr/a-propos/", team: "/fr/a-propos/#team", quote: "/fr/contact/#quote", contact: "/fr/contact/" }
+    en: { services: "/services/", process: "/how-we-work/", approach: "/how-we-work/#approach", company: "/about/", team: "/about/#team", quote: "/contact/#quote", contact: "/contact/" },
+    fr: { services: "/fr/services/", process: "/fr/notre-facon-de-faire/", approach: "/fr/notre-facon-de-faire/#approach", company: "/fr/a-propos/", team: "/fr/a-propos/#team", quote: "/fr/contact/#quote", contact: "/fr/contact/" }
   };
   var home = location.pathname === "/" || location.pathname === "/index.html" || /^\/fr\/(index\.html)?$/.test(location.pathname);
   var target = home && location.hash && legacy[lang][location.hash.slice(1)];

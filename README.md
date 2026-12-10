@@ -2,9 +2,9 @@
 
 Static, bilingual (EN/FR) multi-page site deployed on Cloudflare Workers from `main`.
 
-Pages: Home `/`, Services `/services/`, Process `/process/`, Approach `/approach/`,
-About us `/about/`, Contact `/contact/`, and their French twins under `/fr/`
-(`/fr/services/`, `/fr/processus/`, `/fr/approche/`, `/fr/a-propos/`, `/fr/contact/`).
+Pages: Home `/`, Services `/services/`, How we work `/how-we-work/`, About us `/about/`,
+Contact `/contact/`, and their French twins under `/fr/` (`/fr/services/`,
+`/fr/notre-facon-de-faire/`, `/fr/a-propos/`, `/fr/contact/`). Retired URLs redirect via `_redirects`.
 
 ## Editing
 

@@ -311,7 +311,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   font-size: 0.75rem;
   letter-spacing: 0.1em;
   color: var(--fg-2);
-  border: 1px solid var(--line-2);
+  border: 1.5px solid var(--fg-4);
   padding: 7px 13px;
   border-radius: 999px; /* pill, matching the site's buttons */
   transition: color var(--dur-ui) ease, border-color var(--dur-ui) ease;
@@ -682,53 +682,6 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   height: 2px;
   margin: 0 auto 28px;
   background: var(--electric);
-}
-
-/* ---------- Home: index of pages ---------- */
-.explore { background: var(--ink-1); }
-.explore__list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line-1); }
-.explore__row {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) auto;
-  align-items: center;
-  gap: 12px clamp(24px, 4vw, 64px);
-  padding: clamp(24px, 3vw, 36px) 0;
-  border-top: 1px solid var(--line-1);
-  color: inherit;
-}
-.explore__row::before {
-  content: "";
-  position: absolute;
-  left: 0; right: 0; top: -1px;
-  height: 1px;
-  background: linear-gradient(90deg, var(--steel), rgba(169, 195, 227, 0) 70%);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 520ms var(--ease-out);
-}
-.explore__name {
-  font-family: var(--font-display);
-  font-size: var(--step-2);
-  line-height: 1.3;
-  color: var(--fg-1);
-}
-.explore__desc { font-size: var(--step-1); line-height: 1.5; color: var(--fg-3); text-wrap: pretty; }
-.explore__arrow {
-  width: 20px;
-  height: 20px;
-  color: var(--steel);
-  transition: transform var(--dur-ui) var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-  .explore__row:hover::before { transform: scaleX(1); }
-  .explore__row:hover .explore__arrow { transform: translateX(4px); }
-  .explore__row:hover .explore__name { color: #fff; }
-}
-@media (max-width: 720px) {
-  .explore__row { grid-template-columns: minmax(0, 1fr) auto; }
-  .explore__desc { grid-column: 1 / 2; grid-row: 2; font-size: 0.9375rem; }
-  .explore__arrow { grid-column: 2; grid-row: 1 / span 2; }
 }
 
 /* ---------- Call-to-action band (end of content pages) ---------- */

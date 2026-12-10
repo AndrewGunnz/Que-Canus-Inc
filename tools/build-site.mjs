@@ -35,19 +35,11 @@ const PAGES = [
     },
   },
   {
-    key: "process", en: "/process/", fr: "/fr/processus/", cta: true,
-    title: { en: "Process · Que-Canus Inc.", fr: "Processus · Que-Canus inc." },
+    key: "work", en: "/how-we-work/", fr: "/fr/notre-facon-de-faire/", cta: true,
+    title: { en: "How we work · Que-Canus Inc.", fr: "Notre façon de faire · Que-Canus inc." },
     description: {
-      en: "Four steps, one team. The person who quotes your load is never far from the person moving it.",
-      fr: "Quatre étapes, une seule équipe. La personne qui établit votre prix n’est jamais loin de celle qui transporte votre chargement.",
-    },
-  },
-  {
-    key: "approach", en: "/approach/", fr: "/fr/approche/", cta: true,
-    title: { en: "Approach · Que-Canus Inc.", fr: "Approche · Que-Canus inc." },
-    description: {
-      en: "A family-scale carrier with forty years of road behind it.",
-      fr: "Un transporteur à échelle humaine, fort de quarante ans sur la route.",
+      en: "From first call to signed bill of lading: four steps, one team, and a family-scale carrier with forty years of road behind it.",
+      fr: "Du premier appel au connaissement signé : quatre étapes, une seule équipe, et un transporteur à échelle humaine fort de quarante ans sur la route.",
     },
   },
   {
@@ -128,7 +120,7 @@ for (const p of PAGES) {
     if (lang === "fr") {
       const text = html.replace(TEAM, "").replace(/<script[\s\S]*?<\/script>/g, "");
       for (const m of text.matchAll(/>([^<>]{4,})</g)) {
-        if (/\b(the|and|your|with|our|we|Request|Process|Approach|About)\b/.test(m[1]) && !/Skip the Que/.test(m[1])) suspects.add(m[1].trim());
+        if (/\b(the|and|your|with|our|we|Request|How we work|About)\b/.test(m[1]) && !/Skip the Que/.test(m[1])) suspects.add(m[1].trim());
       }
     }
   }

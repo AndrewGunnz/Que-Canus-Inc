@@ -6,10 +6,9 @@ which first runs `node tools/build-site.mjs && node tools/build-team.mjs` (`wran
 
 | Page | English | French |
 | --- | --- | --- |
-| Home (hero + page index) | `/` | `/fr/` |
+| Home (hero + The Que-Canus Advantage) | `/` | `/fr/` |
 | Services | `/services/` | `/fr/services/` |
-| Process | `/process/` | `/fr/processus/` |
-| Approach | `/approach/` | `/fr/approche/` |
+| How we work (process + approach) | `/how-we-work/` | `/fr/notre-facon-de-faire/` |
 | About us (company + team) | `/about/` | `/fr/a-propos/` |
 | Contact (quote form) | `/contact/` | `/fr/contact/` |
 
@@ -19,7 +18,8 @@ src/pages/<key>.html     each page's content, English only
 src/partials/cta.html    "Request a quote" band added to content pages
 content/translations.json  ordered [English, French] phrase pairs for the French pages
 content/team.json        team profiles (EN + FR)
-tools/build-site.mjs     builds all 12 pages; page titles/descriptions/URLs live here
+tools/build-site.mjs     builds all 10 pages; page titles/descriptions/URLs live here
+_redirects               301s for retired URLs (/process/, /approach/ and FR twins)
 tools/build-team.mjs     writes the team section into the About pages
 */index.html             GENERATED: never edit by hand; edit src/ and rebuild
 styles.css · main.js · assets/   shared by every page (root-relative URLs: /assets/…)
