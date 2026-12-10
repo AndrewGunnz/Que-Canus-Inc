@@ -478,8 +478,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 }
 
 @media (max-width: 520px) {
-  .hero__actions { width: 100%; }
-  .hero__actions .btn { flex: 1 1 100%; }
+  .hero__actions .btn--xl { min-height: 56px; padding: 0 30px; font-size: 1rem; }
 }
 
 /* Logo stage. The source art is 2172×724 with generous empty margins;
