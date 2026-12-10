@@ -754,8 +754,10 @@ h1, h2, h3, p, dl, dd { margin: 0; }
    bottom spacing is reduced so there is no empty band below it. */
 .coverage { padding-bottom: clamp(48px, 6vw, 88px); }
 .map {
+  --map-w: min(calc(100vw - 2 * var(--gutter)), 1600px); /* wider than the text column, thin margins */
   position: relative;
-  margin: 0;
+  width: var(--map-w);
+  margin: 0 0 0 calc(50% - var(--map-w) / 2);
   border: 1px solid var(--line-1);
   border-radius: 6px;
   overflow: hidden;
