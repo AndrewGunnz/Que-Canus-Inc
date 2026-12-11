@@ -1141,6 +1141,87 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   .member__photo img { transition: none; }
 }
 
+/* Team photo viewer (opened by main.js) */
+.member__zoom {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.member__zoom:focus-visible { outline: 2px solid var(--steel); outline-offset: 3px; }
+.zoom-lock, .zoom-lock body { overflow: hidden; }
+
+.zoom { position: fixed; inset: 0; z-index: 90; cursor: zoom-out; }
+.zoom[hidden] { display: none; }
+.zoom__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 6, 8, 0.58);
+  -webkit-backdrop-filter: blur(16px) saturate(115%);
+  backdrop-filter: blur(16px) saturate(115%);
+  opacity: 0;
+  transition: opacity 360ms ease;
+}
+.zoom.is-open .zoom__backdrop { opacity: 1; }
+.zoom__img {
+  position: fixed;
+  object-fit: cover;
+  border-radius: 10px;
+  transform-origin: 0 0;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: transform 480ms var(--ease-out);
+  will-change: transform;
+}
+.zoom__caption {
+  position: fixed;
+  left: 0;
+  right: 0;
+  padding-inline: var(--gutter);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+.zoom.is-open .zoom__caption {
+  opacity: 1;
+  transform: none;
+  transition: opacity 320ms ease 220ms, transform 420ms var(--ease-out) 220ms;
+}
+.zoom__name { font-family: var(--font-display); font-size: var(--step-2); color: #fff; }
+.zoom__role { margin-top: 6px; font-size: 0.9375rem; font-weight: 500; color: var(--steel); }
+.zoom__close {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 240ms ease, background-color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
+}
+.zoom.is-open .zoom__close { opacity: 1; }
+.zoom__close svg { width: 22px; height: 22px; }
+.zoom__close:active { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) {
+  .zoom__close:hover { background: rgba(255, 255, 255, 0.22); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zoom__img { transition: none; }
+  .zoom__caption, .zoom.is-open .zoom__caption { transform: none; }
+}
+
 /* ---------- Quote ---------- */
 .quote {
   background: var(--paper);

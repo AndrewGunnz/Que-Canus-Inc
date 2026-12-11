@@ -114,6 +114,95 @@
     }
   }
 
+  /* ---------- Team photo viewer: the photo grows out of its card to the centre,
+     the page blurs behind it; X, a click anywhere or Escape sends it back ---------- */
+  var zoomButtons = document.querySelectorAll(".member__zoom");
+  if (zoomButtons.length) {
+    var t = lang === "fr" ? { close: "Fermer" } : { close: "Close" };
+    var viewer = document.createElement("div");
+    viewer.className = "zoom";
+    viewer.hidden = true;
+    viewer.setAttribute("role", "dialog");
+    viewer.setAttribute("aria-modal", "true");
+    viewer.innerHTML =
+      '<div class="zoom__backdrop"></div>' +
+      '<img class="zoom__img" alt="">' +
+      '<div class="zoom__caption"><p class="zoom__name"></p><p class="zoom__role"></p></div>' +
+      '<button class="zoom__close" type="button" aria-label="' + t.close + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>';
+    document.body.appendChild(viewer);
+    var zImg = viewer.querySelector(".zoom__img");
+    var zCap = viewer.querySelector(".zoom__caption");
+    var zClose = viewer.querySelector(".zoom__close");
+    var current = null; // { button, img }
+    var DURATION = reduceMotion ? 0 : 480;
+
+    var targetRect = function () {
+      var pad = 24, capSpace = 96;
+      var maxW = Math.min(window.innerWidth - pad * 2, 520);
+      var maxH = window.innerHeight - pad * 2 - capSpace;
+      var w = maxW, h = w * 6 / 5;               // photos are 5:6 (w:h)
+      if (h > maxH) { h = maxH; w = h * 5 / 6; }
+      return { left: (window.innerWidth - w) / 2, top: Math.max(pad, (window.innerHeight - h - capSpace) / 2), width: w, height: h };
+    };
+    // transform that maps the big (target) box onto the small card box
+    var fromCard = function (card, big) {
+      return "translate(" + (card.left - big.left) + "px," + (card.top - big.top) + "px) scale(" + (card.width / big.width) + "," + (card.height / big.height) + ")";
+    };
+
+    var open = function (button) {
+      if (current) return;
+      var img = button.querySelector("img");
+      var member = button.closest(".member");
+      var card = img.getBoundingClientRect();
+      var big = targetRect();
+      current = { button: button, img: img };
+      zImg.src = img.currentSrc || img.src;
+      zImg.style.left = big.left + "px"; zImg.style.top = big.top + "px";
+      zImg.style.width = big.width + "px"; zImg.style.height = big.height + "px";
+      zImg.style.transition = "none";
+      zImg.style.transform = reduceMotion ? "none" : fromCard(card, big);
+      zCap.style.top = (big.top + big.height + 18) + "px";
+      viewer.querySelector(".zoom__name").textContent = member.querySelector(".member__name").textContent;
+      viewer.querySelector(".zoom__role").textContent = member.querySelector(".member__role").textContent;
+      viewer.setAttribute("aria-label", member.querySelector(".member__name").textContent);
+      viewer.hidden = false;
+      doc.classList.add("zoom-lock");
+      img.style.visibility = "hidden";             // the card photo "becomes" the big one
+      void zImg.offsetWidth;                        // commit the start position
+      zImg.style.transition = "";
+      zImg.style.transform = "none";
+      viewer.classList.add("is-open");
+      zClose.focus({ preventScroll: true });
+    };
+
+    var close = function () {
+      if (!current) return;
+      var c = current; current = null;
+      var big = zImg.getBoundingClientRect();
+      var card = c.img.getBoundingClientRect();
+      viewer.classList.remove("is-open");
+      zImg.style.transform = reduceMotion ? "none" : fromCard(card, big);
+      var done = function () {
+        viewer.hidden = true;
+        c.img.style.visibility = "";
+        zImg.style.transform = ""; zImg.removeAttribute("src");
+        doc.classList.remove("zoom-lock");
+      };
+      setTimeout(done, DURATION);
+      c.button.focus({ preventScroll: true });
+    };
+
+    zoomButtons.forEach(function (b) { b.addEventListener("click", function () { open(b); }); });
+    viewer.addEventListener("click", close);       // X, the photo, or anywhere on screen
+    document.addEventListener("keydown", function (e) {
+      if (!current) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      if (e.key === "Tab") { e.preventDefault(); zClose.focus(); } // keep focus inside the viewer
+    });
+    window.addEventListener("resize", function () { if (current) close(); });
+  }
+
   /* ---------- Quote form ---------- */
   var form = document.getElementById("quote-form");
   var sent = document.getElementById("quote-sent");

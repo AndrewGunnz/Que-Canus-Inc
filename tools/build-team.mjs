@@ -42,7 +42,9 @@ function render(lang, assets) {
         throw new Error(`team.json: photo assets/team/${m.photo} for ${who} does not exist`);
       }
       // Empty alt: the name is the heading right below the photo.
-      photo = `<div class="member__photo"><img src="${assets}team/${esc(m.photo)}" alt="" width="640" height="768" loading="lazy" decoding="async"></div>`;
+      // The photo is a button: main.js opens it large in a blurred-background viewer.
+      const zoomLabel = { en: "Enlarge photo of", fr: "Agrandir la photo de" }[lang];
+      photo = `<div class="member__photo"><button class="member__zoom" type="button" aria-haspopup="dialog" aria-label="${zoomLabel} ${esc(m.name)}"><img src="${assets}team/${esc(m.photo)}" alt="" width="640" height="768" loading="lazy" decoding="async"></button></div>`;
     } else {
       photo = `<div class="member__photo member__photo--initials" aria-hidden="true"><span>${esc(initials(m.name))}</span></div>`;
     }
