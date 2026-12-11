@@ -94,6 +94,32 @@
     revealables.forEach(function (el) { el.classList.add("is-in"); });
   }
 
+  /* ---------- Home stats: count up once when they scroll into view ----------
+     The final figures are in the HTML (search engines, no-JS, reduced motion). */
+  var counters = document.querySelectorAll("[data-count]");
+  if (counters.length && !reduceMotion && "IntersectionObserver" in window && window.requestAnimationFrame) {
+    var fmt = function (n) { return n.toLocaleString(lang === "fr" ? "fr-CA" : "en-CA").replace(/\u202f|\u00a0/g, " "); };
+    var paint = function (el, n) { el.textContent = fmt(n) + (el.getAttribute("data-suffix") || ""); };
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        cio.unobserve(entry.target);
+        var el = entry.target, end = +el.getAttribute("data-count"), t0 = null, dur = end > 1000 ? 1800 : 1200;
+        (function step(t) {
+          if (t0 === null) t0 = t;
+          var p = Math.min((t - t0) / dur, 1);
+          paint(el, Math.round(end * (1 - Math.pow(1 - p, 4))));
+          if (p < 1) requestAnimationFrame(step);
+        })(performance.now());
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return; // already on screen: leave the final value
+      paint(el, 0);
+      cio.observe(el);
+    });
+  }
+
   /* ---------- Old one-page links (e.g. /#services) → the page that now holds that section ---------- */
   var legacy = {
     en: { services: "/services/", process: "/how-we-work/", approach: "/how-we-work/#approach", company: "/about/", team: "/about/#team", quote: "/contact/#quote", contact: "/contact/" },

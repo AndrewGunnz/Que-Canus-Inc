@@ -4,6 +4,7 @@
 //   src/layout.html        shared <head>, header, footer, cookie pop-up
 //   src/pages/<key>.html   the content of each page (English)
 //   src/partials/cta.html  "Request a quote" band added to content pages
+//   src/partials/hero-bg.html  cinematic hero art ({{HERO_BG}}), shared with build-team.mjs
 //   content/translations.json  ordered [English, French] phrase pairs
 //
 // Run from anywhere:  node tools/build-site.mjs && node tools/build-team.mjs
@@ -20,10 +21,10 @@ const read = (p) => readFileSync(join(root, p), "utf8");
 const PAGES = [
   {
     key: "home", en: "/", fr: "/fr/", cta: false, preload: true,
-    title: { en: "Que-Canus Inc. · General freight trucking, Saint-Lazare QC", fr: "Que-Canus inc. · Camionnage de marchandises générales, Saint-Lazare QC" },
+    title: { en: "Freight Broker Canada & USA | Que-Canus Inc.", fr: "Courtier en transport Canada et États-Unis | Que-Canus inc." },
     description: {
-      en: "Que-Canus Inc. connects your freight with the right carrier and equipment across Canada and the United States: LTL and full truckload, domestic and cross-border, from Saint-Lazare, Québec since 1986.",
-      fr: "Que-Canus inc. jumelle votre marchandise au bon transporteur et au bon équipement au Canada et aux États-Unis : charges partielles (LTL) et complètes (FTL), fret intérieur et transfrontalier, depuis Saint-Lazare, au Québec, depuis 1986.",
+      en: "Family-owned Canadian freight brokerage since 1986. Reliable Canada and USA cross-border freight, FTL, LTL, flatbed and specialized transportation solutions.",
+      fr: "Courtier en transport canadien et familial depuis 1986. Transport transfrontalier fiable entre le Canada et les États-Unis, charges complètes (FTL) et partielles (LTL), plateformes et transport spécialisé.",
     },
   },
   {
@@ -61,8 +62,13 @@ const PAGES = [
   },
 ];
 
+// Public address of the site: used for canonical URLs, hreflang and structured data.
+// Change this one line when the site moves to its own domain.
+const SITE = "https://que-canus-inc.andrewgunn-cd5.workers.dev";
+
 const layout = read("src/layout.html");
 const cta = read("src/partials/cta.html");
+const heroBg = read("src/partials/hero-bg.html"); // cinematic page-hero art, shared with build-team.mjs
 const pairs = JSON.parse(read("content/translations.json")).pairs;
 const urlMap = Object.fromEntries(PAGES.map((p) => [p.en, p.fr]));
 const TEAM = /<!-- team:start[\s\S]*?<!-- team:end -->/;
@@ -95,11 +101,15 @@ for (const p of PAGES) {
       ? { url: p.fr, code: "fr-CA", short: "FR", long: "Français", label: "Version française" }
       : { url: p.en, code: "en-CA", short: "EN", long: "English", label: "English version" };
     let html = layout
-      .replace("{{CONTENT}}", read(`src/pages/${p.key}.html`) + (p.cta ? cta : ""))
+      .replace("{{CONTENT}}", (read(`src/pages/${p.key}.html`) + (p.cta ? cta : "")).replace("{{HERO_BG}}", heroBg))
       .replace("{{TITLE}}", escAttr(p.title[lang]))
       .replace("{{DESCRIPTION}}", escAttr(p.description[lang]))
-      .replace("{{URL_EN}}", p.en)
-      .replace("{{URL_FR}}", p.fr)
+      .replace("{{URL_EN}}", SITE + p.en)
+      .replace("{{URL_FR}}", SITE + p.fr)
+      .replace("{{URL_DEFAULT}}", SITE + p.en)
+      .replace("{{CANONICAL}}", SITE + p[lang])
+      .replace("{{OG_URL}}", SITE + p[lang])
+      .split("{{SITE}}").join(SITE)
       // Header logo wind streaks on every page except Home (Home has the big hero version)
       .replace("{{BRAND_WIND}}", p.key === "home" ? "" : '<span class="brand__wind" aria-hidden="true">' + "<i></i>".repeat(7) + "</span>")
       .replace("{{PRELOAD}}",
