@@ -642,26 +642,6 @@
       ">Remorques fermées, plateformes, Roll-Tite, plateformes avec ridelles et bâches, plateformes surbaissées, plateformes à profil bas, RGN et remorques à double surbaissement.<"
     ],
     [
-      ">Connecting Canada and the United States Through Reliable Freight Transportation<",
-      ">Relier le Canada et les États-Unis grâce à un transport de marchandises fiable<"
-    ],
-    [
-      ">Our carrier relationships span both countries, so your freight moves with providers suited to the lane and the equipment, whether it stays in one country or crosses the border.<",
-      ">Nos relations avec les transporteurs couvrent les deux pays : votre marchandise voyage avec des fournisseurs adaptés au trajet et à l’équipement, qu’elle reste dans un seul pays ou qu’elle traverse la frontière.<"
-    ],
-    [
-      "<dt>Canadian domestic freight</dt><dd>Shipments within Canada, coordinated from our Quebec base.</dd>",
-      "<dt>Transport intérieur au Canada</dt><dd>Des envois au Canada, coordonnés depuis notre base au Québec.</dd>"
-    ],
-    [
-      "<dt>U.S. domestic freight</dt><dd>Shipments moving between American origins and destinations.</dd>",
-      "<dt>Transport intérieur aux États-Unis</dt><dd>Des envois entre des points d’origine et de destination américains.</dd>"
-    ],
-    [
-      "<dt>Cross-border freight</dt><dd>Canada to USA and USA to Canada, with one team following the load at every stage.</dd>",
-      "<dt>Transport transfrontalier</dt><dd>Du Canada vers les États-Unis et des États-Unis vers le Canada, avec une seule équipe qui suit le chargement à chaque étape.</dd>"
-    ],
-    [
       ">Why Businesses Choose Que-Canus as Their Freight Broker<",
       ">Pourquoi les entreprises choisissent Que-Canus comme courtier en transport<"
     ],
@@ -744,6 +724,18 @@
     [
       "aria-label=\"Quote request\"",
       "aria-label=\"Demande de soumission\""
+    ],
+    [
+      "<dt>Canadian domestic freight</dt><dd>Shipments within Canada, coordinated from our Quebec base.</dd>",
+      "<dt>Transport intérieur au Canada</dt><dd>Des envois au Canada, coordonnés depuis notre base au Québec.</dd>"
+    ],
+    [
+      "<dt>U.S. domestic freight</dt><dd>Shipments moving between American origins and destinations.</dd>",
+      "<dt>Transport intérieur aux États-Unis</dt><dd>Des envois entre des points d’origine et de destination américains.</dd>"
+    ],
+    [
+      "<dt>Cross-border freight</dt><dd>Canada to USA and USA to Canada, with one team following the load at every stage.</dd>",
+      "<dt>Transport transfrontalier</dt><dd>Du Canada vers les États-Unis et des États-Unis vers le Canada, avec une seule équipe qui suit le chargement à chaque étape.</dd>"
     ]
   ]
 }
