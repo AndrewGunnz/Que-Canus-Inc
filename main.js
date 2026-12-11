@@ -91,7 +91,7 @@
       : { region: "carousel", label: "Equipment, part ", of: " of " };
     var carousels = [];
 
-    var makeCarousel = function (set, n, delay) {
+    var makeCarousel = function (set, n) {
       var slides = Array.prototype.slice.call(set.children);
       var count = slides.length;
       var box = document.createElement("div");
@@ -124,7 +124,7 @@
       set.classList.add("is-carousel");
       set.tabIndex = 0;
 
-      var pos = 1, timer = 0, idle = 0, visible = false, touching = false, focused = false;
+      var pos = 1, idle = 0, visible = false, touching = false, focused = false;
       var width = function () { return (set.children[1].offsetLeft - set.children[0].offsetLeft) || set.clientWidth || 1; };
       var jump = function (p) {
         set.style.scrollSnapType = "none";
@@ -144,21 +144,19 @@
         mark();
       };
       var onScroll = function () { clearTimeout(idle); idle = setTimeout(settle, 120); };
-      var stop = function () { clearInterval(timer); timer = 0; };
-      var start = function () {
-        stop();
-        if (reduceMotion || !visible || touching || focused || document.hidden) return;
-        timer = setInterval(function () {
-          pos += 1;
-          mark();
-          set.scrollTo({ left: pos * width(), behavior: "smooth" });
-        }, 4000);
+      /* One shared clock drives both carousels so they slide together; a
+         carousel that is touched, focused or off-screen sits that beat out. */
+      var lastTouch = 0;
+      var tick = function () {
+        if (!visible || touching || focused || Date.now() - lastTouch < 2500) return;
+        pos += 1;
+        mark();
+        set.scrollTo({ left: pos * width(), behavior: "smooth" });
       };
-      var onDown = function () { touching = true; stop(); };
-      var onUp = function () { touching = false; start(); };
-      var onFocusIn = function () { focused = true; stop(); };
-      var onFocusOut = function () { focused = false; start(); };
-      var onVis = function () { start(); };
+      var onDown = function () { touching = true; };
+      var onUp = function () { touching = false; lastTouch = Date.now(); };
+      var onFocusIn = function () { focused = true; };
+      var onFocusOut = function () { focused = false; };
       var onResize = function () { jump(pos); };
       set.addEventListener("scroll", onScroll, { passive: true });
       set.addEventListener("touchstart", onDown, { passive: true });
@@ -168,18 +166,15 @@
       set.addEventListener("pointerup", onUp);
       box.addEventListener("focusin", onFocusIn);
       box.addEventListener("focusout", onFocusOut);
-      document.addEventListener("visibilitychange", onVis);
       window.addEventListener("resize", onResize);
       var obs = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
-        visible = es[0].isIntersecting; start();
+        visible = es[0].isIntersecting;
       }, { threshold: 0.35 }) : null;
-      var delayT = setTimeout(function () {
-        if (obs) obs.observe(box); else { visible = true; start(); }
-      }, delay);
+      if (obs) obs.observe(box); else visible = true;
       jump(1); mark();
 
-      return function teardown() {
-        stop(); clearTimeout(idle); clearTimeout(delayT);
+      var teardown = function () {
+        clearTimeout(idle);
         if (obs) obs.disconnect();
         set.removeEventListener("scroll", onScroll);
         set.removeEventListener("touchstart", onDown);
@@ -187,7 +182,6 @@
         set.removeEventListener("touchcancel", onUp);
         set.removeEventListener("pointerdown", onDown);
         set.removeEventListener("pointerup", onUp);
-        document.removeEventListener("visibilitychange", onVis);
         window.removeEventListener("resize", onResize);
         set.querySelectorAll(".equip--clone").forEach(function (c) { c.remove(); });
         slides.forEach(function (sl) {
@@ -200,15 +194,22 @@
         box.parentNode.insertBefore(set, box);
         box.remove();
       };
+      return { tick: tick, teardown: teardown };
     };
 
+    var clock = 0;
     var syncEquip = function () {
-      carousels.forEach(function (t) { t(); });
+      clearInterval(clock);
+      carousels.forEach(function (c) { c.teardown(); });
       carousels = [];
       if (!phoneMq.matches) return;
       equip.querySelectorAll(".equip__set").forEach(function (set, k) {
-        carousels.push(makeCarousel(set, k + 1, k * 2000));
+        carousels.push(makeCarousel(set, k + 1));
       });
+      if (!reduceMotion) clock = setInterval(function () {
+        if (document.hidden) return;
+        carousels.forEach(function (c) { c.tick(); });
+      }, 4000);
     };
     syncEquip();
     phoneMq.addEventListener("change", syncEquip);
