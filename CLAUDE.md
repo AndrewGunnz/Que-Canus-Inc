@@ -24,8 +24,8 @@ tools/build-team.mjs     writes the team section into the About pages
 */index.html             GENERATED: never edit by hand; edit src/ and rebuild
 styles.css · main.js · assets/   shared by every page (root-relative URLs: /assets/…)
 assets/services/         Services photos (hero truck, coverage map, loading docks), 2 widths each
-assets/equipment/        8 trailer side-profile illustrations (SVG); swap for photos with the
-                         same file name stem and update the <img> src in src/pages/services.html
+assets/equipment/        8 trailer photos (768×240 webp, 16:5), one per equipment card; replace a
+                         file with the same name to update a card
 ```
 
 ## Design skills — use them automatically
