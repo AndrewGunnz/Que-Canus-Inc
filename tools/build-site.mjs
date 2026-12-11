@@ -22,8 +22,8 @@ const PAGES = [
     key: "home", en: "/", fr: "/fr/", cta: false, preload: true,
     title: { en: "Que-Canus Inc. · General freight trucking, Saint-Lazare QC", fr: "Que-Canus inc. · Camionnage de marchandises générales, Saint-Lazare QC" },
     description: {
-      en: "Que-Canus Inc. has hauled general freight out of Saint-Lazare, Québec since 1986. Full and partial loads, railcar rental, and one accountable team from quote to signed bill of lading.",
-      fr: "Que-Canus inc. transporte des marchandises générales à partir de Saint-Lazare, au Québec, depuis 1986. Charges complètes et partielles, location de wagons, et une seule équipe responsable, de la soumission au connaissement signé.",
+      en: "Que-Canus Inc. connects your freight with the right carrier and equipment across Canada and the United States: LTL and full truckload, domestic and cross-border, from Saint-Lazare, Québec since 1986.",
+      fr: "Que-Canus inc. jumelle votre marchandise au bon transporteur et au bon équipement au Canada et aux États-Unis : charges partielles (LTL) et complètes (FTL), fret intérieur et transfrontalier, depuis Saint-Lazare, au Québec, depuis 1986.",
     },
   },
   {

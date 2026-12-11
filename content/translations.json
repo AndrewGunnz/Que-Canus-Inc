@@ -10,10 +10,6 @@
    "content=\"Que-Canus inc. · Skip the Que. Keep Moving.\""
   ],
   [
-   "content=\"General freight trucking and railcar rental out of Saint-Lazare, Québec, since 1986.\"",
-   "content=\"Camionnage de marchandises générales et location de wagons à partir de Saint-Lazare, au Québec, depuis 1986.\""
-  ],
-  [
    "<meta property=\"og:locale\" content=\"en_CA\">\n  <meta property=\"og:locale:alternate\" content=\"fr_CA\">",
    "<meta property=\"og:locale\" content=\"fr_CA\">\n  <meta property=\"og:locale:alternate\" content=\"en_CA\">"
   ],
@@ -134,10 +130,6 @@
    "<dt>Constitution</dt><dd>27 juin 1986 · Québec</dd>"
   ],
   [
-   "<dt>Activity</dt><dd>General freight trucking · Railcar rental</dd>",
-   "<dt>Activités</dt><dd>Camionnage de marchandises générales · Location de wagons</dd>"
-  ],
-  [
    "<dt>Head office</dt>",
    "<dt>Siège social</dt>"
   ],
@@ -160,18 +152,6 @@
   [
    ">Delivery city<",
    ">Ville de livraison<"
-  ],
-  [
-   "<option>General freight – full load</option>",
-   "<option>Marchandises générales – charge complète</option>"
-  ],
-  [
-   "<option>General freight – partial load</option>",
-   "<option>Marchandises générales – charge partielle</option>"
-  ],
-  [
-   "<option>Railcar rental</option>",
-   "<option>Location de wagons</option>"
   ],
   [
    "<option>Not sure yet</option>",
@@ -236,10 +216,6 @@
   [
    "Web design by <span",
    "Conception web par <span"
-  ],
-  [
-   "General freight trucking and railcar rental, out of <span class=\"nowrap\">Saint-Lazare, Québec</span> since 1986.",
-   "Camionnage de marchandises générales et location de wagons, à partir de <span class=\"nowrap\">Saint-Lazare</span>, au Québec, depuis 1986."
   ],
   [
    "id=\"footer-company\">Company<",
@@ -604,6 +580,26 @@
   [
    "<li><a href=\"/about/#company\">Our company</a></li>",
    "<li><a href=\"/about/#company\">Notre entreprise</a></li>"
+  ],
+  [
+   "content=\"Freight brokerage and transportation solutions across Canada and the United States, out of Saint-Lazare, Québec, since 1986.\"",
+   "content=\"Courtage en transport et solutions de transport au Canada et aux États-Unis, à partir de Saint-Lazare, au Québec, depuis 1986.\""
+  ],
+  [
+   "Freight brokerage and transportation solutions across Canada and the United States, out of <span class=\"nowrap\">Saint-Lazare, Québec</span> since 1986.",
+   "Courtage en transport et solutions de transport au Canada et aux États-Unis, à partir de <span class=\"nowrap\">Saint-Lazare</span>, au Québec, depuis 1986."
+  ],
+  [
+   "<dt>Activity</dt><dd>Freight brokerage · LTL and FTL</dd>",
+   "<dt>Activités</dt><dd>Courtage en transport · LTL et FTL</dd>"
+  ],
+  [
+   "<option>Full truckload (FTL)</option>",
+   "<option>Charge complète (FTL)</option>"
+  ],
+  [
+   "<option>Less than truckload (LTL)</option>",
+   "<option>Charge partielle (LTL)</option>"
   ]
  ]
 }
