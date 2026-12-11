@@ -73,7 +73,7 @@
         toggle.focus();
       }
     });
-    window.matchMedia("(min-width: 901px)").addEventListener("change", function (m) {
+    window.matchMedia("(min-width: 56.3125em)").addEventListener("change", function (m) {
       if (m.matches) setMenu(false);
     });
   }
@@ -104,10 +104,11 @@
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         cio.unobserve(entry.target);
-        var el = entry.target, end = +el.getAttribute("data-count"), t0 = null, dur = end > 1000 ? 1800 : 1200;
+        var el = entry.target, end = +el.getAttribute("data-count"), t0 = null, dur = 1400,
+            wait = 120 + (parseFloat(getComputedStyle(el.closest("[style]") || el).getPropertyValue("--i")) || 0) * 70;
         (function step(t) {
-          if (t0 === null) t0 = t;
-          var p = Math.min((t - t0) / dur, 1);
+          if (t0 === null) t0 = t + wait;
+          var p = Math.max(0, Math.min((t - t0) / dur, 1));
           paint(el, Math.round(end * (1 - Math.pow(1 - p, 4))));
           if (p < 1) requestAnimationFrame(step);
         })(performance.now());

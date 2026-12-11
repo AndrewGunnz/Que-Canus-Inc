@@ -52,7 +52,7 @@ function render(lang, assets) {
     }
     return `          <li class="member" data-reveal style="--i:${i}">
             ${photo}
-            <h3 class="member__name">${esc(m.name)}</h3>
+            <h2 class="member__name">${esc(m.name)}</h2>
             <p class="member__role">${esc(pick(m.role, lang, who))}</p>
             <p class="member__tenure">${keepName(`${esc(pick(m.tenure, lang, who))} ${esc(pick(data.tenureSuffix, lang, "tenureSuffix"))}`)}</p>
             <p class="member__desc">${keepName(esc(pick(m.description, lang, who)))}</p>
