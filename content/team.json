@@ -1,12 +1,12 @@
 {
   "_howto": "Edit profiles here, then run: node tools/build-team.mjs  (Cloudflare also runs it on every deploy). 'photo' is a file in assets/team/ or null for an initials placeholder. Order here = order on the page.",
   "heading": {
-    "en": "Meet the Team",
-    "fr": "Notre équipe"
+    "en": "Real people. Real expertise. Real accountability.",
+    "fr": "De vraies personnes. Une expertise réelle. Une responsabilité assumée."
   },
   "intro": {
-    "en": "Meet the people behind Que-Canus who price, coordinate, and support your shipments.",
-    "fr": "Voici les gens derrière Que-Canus qui établissent vos prix, coordonnent vos transports et appuient vos expéditions."
+    "en": "Meet the people who keep your business moving.",
+    "fr": "Voici les gens qui font avancer votre entreprise."
   },
   "tenureSuffix": {
     "en": "with Que-Canus",

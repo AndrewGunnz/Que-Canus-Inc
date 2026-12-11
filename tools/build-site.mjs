@@ -44,7 +44,7 @@ const PAGES = [
     },
   },
   {
-    key: "about", en: "/about/", fr: "/fr/a-propos/", cta: true,
+    key: "about", en: "/about/", fr: "/fr/a-propos/", cta: false,
     title: { en: "Meet the team · Que-Canus Inc.", fr: "Notre équipe · Que-Canus inc." },
     description: {
       en: "Owner-led since 1986. Meet the people behind Que-Canus who price, coordinate, and support your shipments.",

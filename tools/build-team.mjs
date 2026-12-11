@@ -61,7 +61,7 @@ function render(lang, assets) {
     <section class="section team" id="team" aria-labelledby="team-title">
       <div class="wrap">
         <div class="section-head">
-          <h1 class="display h2" id="team-title">${esc(pick(data.heading, lang, "heading"))}</h1>
+          <h2 class="display h2" id="team-title">${esc(pick(data.heading, lang, "heading"))}</h2>
           <p class="lede">${esc(pick(data.intro, lang, "intro"))}</p>
         </div>
         <ul class="team-grid" role="list">
