@@ -46,7 +46,7 @@ function render(lang, assets) {
     } else {
       photo = `<div class="member__photo member__photo--initials" aria-hidden="true"><span>${esc(initials(m.name))}</span></div>`;
     }
-    return `          <li class="member">
+    return `          <li class="member" data-reveal style="--i:${i}">
             ${photo}
             <h3 class="member__name">${esc(m.name)}</h3>
             <p class="member__role">${esc(pick(m.role, lang, who))}</p>
@@ -59,7 +59,7 @@ function render(lang, assets) {
     <section class="section team" id="team" aria-labelledby="team-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="display h2" id="team-title">${esc(pick(data.heading, lang, "heading"))}</h2>
+          <h1 class="display h2" id="team-title">${esc(pick(data.heading, lang, "heading"))}</h1>
           <p class="lede">${esc(pick(data.intro, lang, "intro"))}</p>
         </div>
         <ul class="team-grid" role="list">

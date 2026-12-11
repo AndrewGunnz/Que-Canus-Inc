@@ -9,7 +9,7 @@ which first runs `node tools/build-site.mjs && node tools/build-team.mjs` (`wran
 | Home (hero + The Que-Canus Advantage) | `/` | `/fr/` |
 | Services | `/services/` | `/fr/services/` |
 | How we work (process + approach) | `/how-we-work/` | `/fr/notre-facon-de-faire/` |
-| About us (company + team) | `/about/` | `/fr/a-propos/` |
+| Meet the team (team + company) | `/about/` | `/fr/a-propos/` |
 | Contact (quote form) | `/contact/` | `/fr/contact/` |
 
 ```

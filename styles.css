@@ -1499,6 +1499,18 @@ select.input {
    Motion
    ========================================================================== */
 
+/* Team photos: cards rise in turn; each photo wipes up into its frame and settles from a
+   slight zoom. `scale` (not `transform`) so the hover zoom on the image still works. */
+.js .member[data-reveal] { transition-delay: calc(var(--i, 0) * 110ms); }
+.js .member[data-reveal] .member__photo {
+  transition: clip-path 900ms var(--ease-out) calc(var(--i, 0) * 110ms + 100ms);
+}
+.js .member[data-reveal] .member__photo img {
+  transition: transform 700ms var(--ease-out), scale 1300ms var(--ease-out) calc(var(--i, 0) * 110ms + 100ms);
+}
+.js .member[data-reveal]:not(.is-in) .member__photo { clip-path: inset(100% 0 0 0 round 2px); }
+.js .member[data-reveal]:not(.is-in) .member__photo img { scale: 1.12; }
+
 /* Scroll reveal: a short rise + fade, only when JS runs and motion is allowed */
 .js [data-reveal] {
   opacity: 0;
@@ -1598,6 +1610,8 @@ select.input {
   .js .logo-lamp { animation: none; opacity: 0.4; }
   .js .steps::before, .js .plate__lines i { transform: none; transition: none; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .js .member[data-reveal] .member__photo { clip-path: none !important; transition: none; }
+  .js .member[data-reveal] .member__photo img { scale: none !important; }
   .btn:active { transform: none; }
   .sent.is-in .sent__check circle,
   .sent.is-in .sent__check path { animation: none; stroke-dashoffset: 0; }

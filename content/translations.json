@@ -286,16 +286,8 @@
    "aria-label=\"Que-Canus inc., accueil\""
   ],
   [
-   ">About us</a>",
-   ">À propos</a>"
-  ],
-  [
    "Request a quote <svg",
    "Demander une soumission <svg"
-  ],
-  [
-   "<li><a href=\"/about/#team\">Our team</a></li>",
-   "<li><a href=\"/about/#team\">Notre équipe</a></li>"
   ],
   [
    ">The Que-Canus Advantage<",
@@ -604,6 +596,14 @@
   [
    "<li><a href=\"/services/#equipment\">Equipment</a></li>",
    "<li><a href=\"/services/#equipment\">Équipement</a></li>"
+  ],
+  [
+   ">Meet the team</a>",
+   ">Notre équipe</a>"
+  ],
+  [
+   "<li><a href=\"/about/#company\">Our company</a></li>",
+   "<li><a href=\"/about/#company\">Notre entreprise</a></li>"
   ]
  ]
 }
