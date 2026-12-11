@@ -78,6 +78,142 @@
     });
   }
 
+  /* ---------- Services equipment: two looping carousels on phones ----------
+     Each set of four slides right to left every 4 s and loops seamlessly
+     through a clone at each end. Swipe works natively (scroll snap). Autoplay
+     pauses off-screen, while the tab is hidden, while touched or focused, and
+     never runs with reduced motion. Above 520px everything is undone. */
+  var equip = document.querySelector("[data-equip]");
+  if (equip && window.matchMedia) {
+    var phoneMq = window.matchMedia("(max-width: 520px)");
+    var EQ = lang === "fr"
+      ? { region: "carrousel", label: "Équipement, partie ", of: " de " }
+      : { region: "carousel", label: "Equipment, part ", of: " of " };
+    var carousels = [];
+
+    var makeCarousel = function (set, n, delay) {
+      var slides = Array.prototype.slice.call(set.children);
+      var count = slides.length;
+      var box = document.createElement("div");
+      box.className = "equip__carousel";
+      box.setAttribute("role", "region");
+      box.setAttribute("aria-roledescription", EQ.region);
+      box.setAttribute("aria-label", EQ.label + n);
+      set.parentNode.insertBefore(box, set);
+      box.appendChild(set);
+      var dots = document.createElement("div");
+      dots.className = "equip__dots";
+      dots.setAttribute("aria-hidden", "true");
+      slides.forEach(function (sl, k) {
+        dots.appendChild(document.createElement("i"));
+        sl.setAttribute("aria-label", (k + 1) + EQ.of + count);
+        var im = sl.querySelector("img");
+        if (im) im.loading = "eager";
+      });
+      box.appendChild(dots);
+      var cloneOf = function (sl) {
+        var c = sl.cloneNode(true);
+        c.setAttribute("aria-hidden", "true");
+        c.setAttribute("inert", "");
+        c.removeAttribute("aria-label");
+        c.classList.add("is-in", "equip--clone");
+        return c;
+      };
+      set.insertBefore(cloneOf(slides[count - 1]), slides[0]);
+      set.appendChild(cloneOf(slides[0]));
+      set.classList.add("is-carousel");
+      set.tabIndex = 0;
+
+      var pos = 1, timer = 0, idle = 0, visible = false, touching = false, focused = false;
+      var width = function () { return (set.children[1].offsetLeft - set.children[0].offsetLeft) || set.clientWidth || 1; };
+      var jump = function (p) {
+        set.style.scrollSnapType = "none";
+        set.scrollLeft = p * width();
+        void set.offsetWidth;
+        set.style.scrollSnapType = "";
+        pos = p;
+      };
+      var mark = function () {
+        var real = (pos - 1 + count) % count;
+        Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle("is-on", k === real); });
+      };
+      var settle = function () {
+        pos = Math.round(set.scrollLeft / width());
+        if (pos <= 0) jump(count);
+        else if (pos >= count + 1) jump(1);
+        mark();
+      };
+      var onScroll = function () { clearTimeout(idle); idle = setTimeout(settle, 120); };
+      var stop = function () { clearInterval(timer); timer = 0; };
+      var start = function () {
+        stop();
+        if (reduceMotion || !visible || touching || focused || document.hidden) return;
+        timer = setInterval(function () {
+          pos += 1;
+          mark();
+          set.scrollTo({ left: pos * width(), behavior: "smooth" });
+        }, 4000);
+      };
+      var onDown = function () { touching = true; stop(); };
+      var onUp = function () { touching = false; start(); };
+      var onFocusIn = function () { focused = true; stop(); };
+      var onFocusOut = function () { focused = false; start(); };
+      var onVis = function () { start(); };
+      var onResize = function () { jump(pos); };
+      set.addEventListener("scroll", onScroll, { passive: true });
+      set.addEventListener("touchstart", onDown, { passive: true });
+      set.addEventListener("touchend", onUp, { passive: true });
+      set.addEventListener("touchcancel", onUp, { passive: true });
+      set.addEventListener("pointerdown", onDown);
+      set.addEventListener("pointerup", onUp);
+      box.addEventListener("focusin", onFocusIn);
+      box.addEventListener("focusout", onFocusOut);
+      document.addEventListener("visibilitychange", onVis);
+      window.addEventListener("resize", onResize);
+      var obs = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting; start();
+      }, { threshold: 0.35 }) : null;
+      var delayT = setTimeout(function () {
+        if (obs) obs.observe(box); else { visible = true; start(); }
+      }, delay);
+      jump(1); mark();
+
+      return function teardown() {
+        stop(); clearTimeout(idle); clearTimeout(delayT);
+        if (obs) obs.disconnect();
+        set.removeEventListener("scroll", onScroll);
+        set.removeEventListener("touchstart", onDown);
+        set.removeEventListener("touchend", onUp);
+        set.removeEventListener("touchcancel", onUp);
+        set.removeEventListener("pointerdown", onDown);
+        set.removeEventListener("pointerup", onUp);
+        document.removeEventListener("visibilitychange", onVis);
+        window.removeEventListener("resize", onResize);
+        set.querySelectorAll(".equip--clone").forEach(function (c) { c.remove(); });
+        slides.forEach(function (sl) {
+          sl.removeAttribute("aria-label");
+        });
+        set.classList.remove("is-carousel");
+        set.removeAttribute("tabindex");
+        set.style.scrollSnapType = "";
+        set.scrollLeft = 0;
+        box.parentNode.insertBefore(set, box);
+        box.remove();
+      };
+    };
+
+    var syncEquip = function () {
+      carousels.forEach(function (t) { t(); });
+      carousels = [];
+      if (!phoneMq.matches) return;
+      equip.querySelectorAll(".equip__set").forEach(function (set, k) {
+        carousels.push(makeCarousel(set, k + 1, k * 2000));
+      });
+    };
+    syncEquip();
+    phoneMq.addEventListener("change", syncEquip);
+  }
+
   /* ---------- Scroll reveals ---------- */
   var revealables = document.querySelectorAll("[data-reveal], .steps, .plate");
   if ("IntersectionObserver" in window) {
