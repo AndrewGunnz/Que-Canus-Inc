@@ -2201,9 +2201,8 @@ input.qf-input[type="number"] { -moz-appearance: textfield; }
   .qf-done.is-in .qf-done__check circle, .qf-done.is-in .qf-done__check path { animation: none; stroke-dashoffset: 0; }
 }
 
-/* ---------- Contact page: quote path + general inquiry form ---------- */
-.contact__quote-title { font-size: var(--step-3); line-height: 1.25; }
-.contact__quote-btn { justify-self: start; margin-top: 8px; }
-.contact__alert { padding: 12px 14px; border: 1px solid rgba(180, 51, 43, 0.35); border-radius: 8px; background: rgba(180, 51, 43, 0.06); color: #8f241d; line-height: 1.5; }
-.contact__alert[hidden] { display: none; }
-.contact__ts:empty { display: none; }
+/* ---------- Contact page: link to the quote questionnaire under the form ---------- */
+.qf-aside { max-width: 760px; margin-top: clamp(40px, 6vw, 64px); padding-top: 20px; border-top: 1px solid var(--line-1); font-size: 0.9375rem; color: var(--fg-3); }
+.qf-aside a { margin-left: 4px; font-weight: 600; color: var(--electric-lit); text-decoration: underline; text-decoration-color: rgba(110, 168, 255, 0.4); text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .qf-aside a:hover { text-decoration-color: currentColor; } }
+@media (max-width: 600px) { .qf-aside { margin-bottom: 8px; } }

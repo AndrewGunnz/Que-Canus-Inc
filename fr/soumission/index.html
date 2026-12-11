@@ -82,7 +82,7 @@
   </header>
 
   <main id="main">
-    <!-- ============ Freight quote questionnaire (driven by /quote.js) ============ -->
+    <!-- ============ Freight quote questionnaire (driven by /questionnaire.js) ============ -->
     <section class="qf" aria-labelledby="qf-title">
       <div class="qf__top">
         <div class="wrap qf__top-inner">
@@ -96,7 +96,7 @@
       <div class="wrap qf__body">
         <noscript><p class="qf__noscript">Ce questionnaire nécessite JavaScript. Vous pouvez aussi joindre notre équipe à partir de la <a href="/fr/contact/">page contact</a>.</p></noscript>
 
-        <form class="qf__form" id="qf" action="/api/quote" method="post" novalidate hidden>
+        <form class="qf__form" id="qf" data-kind="quote" action="/api/quote" method="post" novalidate hidden>
           <div class="qf__hp" aria-hidden="true"><label>Laissez ce champ vide <input name="website" tabindex="-1" autocomplete="off"></label></div>
 
           <div class="qf__stage" data-qf-stage>
@@ -348,6 +348,6 @@
   </div>
 
   <script src="/main.js" defer></script>
-  <script src="/quote.js" defer></script>
+  <script src="/questionnaire.js" defer></script>
 </body>
 </html>

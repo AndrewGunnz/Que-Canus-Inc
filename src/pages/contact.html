@@ -1,60 +1,65 @@
-    <!-- ============ Contact: general inquiries (quotes go to /quote/) ============ -->
-    <section class="team-hero page-hero page-hero--edge" aria-labelledby="contact-title">
-{{HERO_BG}}      <div class="wrap team-hero__inner">
-        <div class="section-head">
-          <h1 class="display h2" id="contact-title">Talk to our team.</h1>
-          <p class="lede">Questions about a shipment, a lane or working with Que-Canus? Send us a message and we’ll get back to you.</p>
+    <!-- ============ Contact: general inquiries, same guided format as the quote (driven by /questionnaire.js) ============ -->
+    <section class="qf" aria-labelledby="qf-title">
+      <div class="qf__top">
+        <div class="wrap qf__top-inner">
+          <h1 class="qf__title" id="qf-title">Talk to our team</h1>
+          <p class="qf__count" aria-hidden="true"><span data-qf-count>Question 1 of 4</span><span class="qf__pct" data-qf-pct>0%</span></p>
         </div>
+        <div class="qf__track" role="progressbar" aria-label="Questionnaire progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="qf__fill" data-qf-fill></span></div>
       </div>
-    </section>
+      <p class="sr-only" aria-live="polite" data-qf-live></p>
 
-    <section class="section quote" id="message" aria-label="Contact form">
-      <div class="wrap quote__grid">
-        <div class="quote__intro">
-          <h2 class="display contact__quote-title">Need a price for a shipment?</h2>
-          <p class="lede">Our quote questionnaire walks you through it one question at a time, so our team gets everything needed to price your freight.</p>
-          <a class="btn btn--lg btn--dark contact__quote-btn" href="/quote/">Request a quote <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></a>
-        </div>
+      <div class="wrap qf__body">
+        <noscript><p class="qf__noscript">This form needs JavaScript to send your message.</p></noscript>
 
-        <div class="card">
-          <form class="form" id="contact-form" action="/api/contact" method="post" novalidate>
-            <div class="qf__hp" aria-hidden="true"><label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
-            <div class="field">
-              <label for="c-name">Your name</label>
-              <input class="input" id="c-name" name="name" required maxlength="120" autocomplete="name" aria-describedby="c-name-error">
-              <span class="field__error" id="c-name-error" aria-live="polite"></span>
-            </div>
-            <div class="field">
-              <label for="c-email">Email</label>
-              <input class="input" id="c-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="c-email-error">
-              <span class="field__error" id="c-email-error" aria-live="polite"></span>
-            </div>
-            <div class="field field--full">
-              <label for="c-phone">Phone <span class="opt">(optional)</span></label>
-              <input class="input" id="c-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel" aria-describedby="c-phone-error">
-              <span class="field__error" id="c-phone-error" aria-live="polite"></span>
-            </div>
-            <div class="field field--full">
-              <label for="c-message">Message</label>
-              <textarea class="input" id="c-message" name="message" rows="5" required maxlength="4000" aria-describedby="c-message-error"></textarea>
-              <span class="field__error" id="c-message-error" aria-live="polite"></span>
-            </div>
-            <div class="contact__ts field--full" data-contact-turnstile></div>
-            <p class="contact__alert field--full" role="alert" data-contact-alert hidden></p>
-            <div class="form__foot">
-              <button class="btn btn--lg btn--dark" type="submit" data-contact-submit>
-                <span data-contact-label>Send message</span>
-                <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>
-              </button>
-            </div>
-          </form>
-          <div class="sent" id="contact-sent" hidden>
-            <svg class="sent__check" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <circle cx="24" cy="24" r="22" pathLength="1"/>
-              <path d="M15 24.5l6 6 12-13" pathLength="1"/>
-            </svg>
-            <h2 tabindex="-1">Thank you. Your message is on its way, and our team will get back to you shortly.</h2>
+        <form class="qf__form" id="qf" data-kind="contact" action="/api/contact" method="post" novalidate hidden>
+          <div class="qf__hp" aria-hidden="true"><label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="qf__stage" data-qf-stage>
+            <fieldset class="qf-step" data-summary="Name">
+              <legend><span class="qf-step__n">1</span><span class="qf-step__q" tabindex="-1">What’s your name?</span></legend>
+              <div class="qf-field qf-field--full"><label for="qc-name">Full name</label><input class="qf-input" id="qc-name" name="name" required maxlength="120" autocomplete="name"><p class="qf-err" data-err="name"></p></div>
+            </fieldset>
+
+            <fieldset class="qf-step" data-summary="Email">
+              <legend><span class="qf-step__n">2</span><span class="qf-step__q" tabindex="-1">What’s your email address?</span></legend>
+              <div class="qf-field qf-field--full"><label for="qc-email">Email address</label><input class="qf-input" id="qc-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false"><p class="qf-err" data-err="email"></p></div>
+            </fieldset>
+
+            <fieldset class="qf-step" data-summary="Phone">
+              <legend><span class="qf-step__n">3</span><span class="qf-step__q" tabindex="-1">What’s the best number to reach you?</span></legend>
+              <div class="qf-field qf-field--full"><label for="qc-phone">Telephone number <span class="qf-opt-tag">(optional)</span></label><input class="qf-input" id="qc-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel"><p class="qf-err" data-err="phone"></p></div>
+            </fieldset>
+
+            <fieldset class="qf-step" data-summary="Message">
+              <legend><span class="qf-step__n">4</span><span class="qf-step__q" tabindex="-1">How can we help?</span></legend>
+              <div class="qf-field qf-field--full"><label for="qc-message">Your message</label><textarea class="qf-input" id="qc-message" name="message" rows="5" required maxlength="4000"></textarea><p class="qf-err" data-err="message"></p></div>
+            </fieldset>
+
+            <section class="qf-step qf-review" data-review aria-labelledby="qf-review-title">
+              <h2 class="qf-step__q qf-review__title" id="qf-review-title" tabindex="-1">Review your message</h2>
+              <p class="qf-review__sub">Check your answers. Select Edit to change anything.</p>
+              <dl class="qf-sum" data-qf-summary></dl>
+              <div class="qf-ts" data-qf-turnstile></div>
+              <p class="qf-alert" role="alert" data-qf-alert hidden></p>
+              <button class="btn btn--xl qf-submit" type="submit" data-qf-submit><span data-qf-submit-label>Send message</span><svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            </section>
           </div>
+
+          <div class="qf__nav" data-qf-nav>
+            <button class="qf-prev" type="button" data-qf-prev><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M13 7H2M6 3L2 7l4 4" stroke="currentColor" stroke-width="1.5"/></svg><span>Previous</span></button>
+            <span class="qf-hint" aria-hidden="true">press <kbd>Enter ↵</kbd></span>
+            <button class="btn btn--lg qf-next" type="button" data-qf-next><span data-qf-next-label>Continue</span><svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          </div>
+        </form>
+
+        <div class="qf-done" data-qf-done hidden>
+          <svg class="qf-done__check" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1"/><path d="M15 24.5l6 6 12-13" pathLength="1"/></svg>
+          <h2 class="display qf-done__title" tabindex="-1">Your message is on its way.</h2>
+          <p class="qf-done__text">Thank you for reaching out to Que-Canus. Our team will get back to you shortly.</p>
+          <a class="btn btn--lg btn--ghost" href="/">Back to home</a>
         </div>
+
+        <p class="qf-aside">Need a price for a shipment? <a href="/quote/">Request a freight quote</a></p>
       </div>
     </section>

@@ -53,7 +53,7 @@ const PAGES = [
     },
   },
   {
-    key: "quote", en: "/quote/", fr: "/fr/soumission/", cta: false, script: "/quote.js",
+    key: "quote", en: "/quote/", fr: "/fr/soumission/", cta: false, script: "/questionnaire.js",
     title: { en: "Request a Freight Quote · Que-Canus Inc.", fr: "Demander une soumission de transport · Que-Canus inc." },
     description: {
       en: "Request a freight quote in a few quick questions: route, pickup and delivery, service, freight details and timing. Canada and USA, FTL and LTL.",
@@ -61,11 +61,11 @@ const PAGES = [
     },
   },
   {
-    key: "contact", en: "/contact/", fr: "/fr/contact/", cta: false,
+    key: "contact", en: "/contact/", fr: "/fr/contact/", cta: false, script: "/questionnaire.js",
     title: { en: "Contact · Que-Canus Inc.", fr: "Contact · Que-Canus inc." },
     description: {
-      en: "Questions for the Que-Canus team? Send us a message. For pricing, request a freight quote in a few quick questions.",
-      fr: "Des questions pour l’équipe Que-Canus? Écrivez-nous. Pour un prix, demandez une soumission de transport en quelques questions rapides.",
+      en: "Questions for the Que-Canus team? Send us a message in four quick steps. For pricing, request a freight quote.",
+      fr: "Des questions pour l’équipe Que-Canus? Écrivez-nous en quatre étapes rapides. Pour un prix, demandez une soumission de transport.",
     },
   },
 ];

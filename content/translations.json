@@ -334,42 +334,6 @@
       ">Retour à l’accueil<"
     ],
     [
-      ">Talk to our team.<",
-      ">Parlez à notre équipe.<"
-    ],
-    [
-      ">Questions about a shipment, a lane or working with Que-Canus? Send us a message and we’ll get back to you.<",
-      ">Des questions sur un envoi, un trajet ou sur la façon de travailler avec Que-Canus? Écrivez-nous et nous vous répondrons.<"
-    ],
-    [
-      "aria-label=\"Contact form\"",
-      "aria-label=\"Formulaire de contact\""
-    ],
-    [
-      ">Need a price for a shipment?<",
-      ">Besoin d’un prix pour un envoi?<"
-    ],
-    [
-      ">Our quote questionnaire walks you through it one question at a time, so our team gets everything needed to price your freight.<",
-      ">Notre questionnaire de soumission vous guide une question à la fois, pour que notre équipe ait tout ce qu’il faut pour établir le prix de votre transport.<"
-    ],
-    [
-      "<label for=\"c-email\">Email</label>",
-      "<label for=\"c-email\">Courriel</label>"
-    ],
-    [
-      "<label for=\"c-phone\">Phone <span",
-      "<label for=\"c-phone\">Téléphone <span"
-    ],
-    [
-      "<span data-contact-label>Send message</span>",
-      "<span data-contact-label>Envoyer le message</span>"
-    ],
-    [
-      ">Thank you. Your message is on its way, and our team will get back to you shortly.<",
-      ">Merci. Votre message est en route et notre équipe vous répondra sous peu.<"
-    ],
-    [
       "<html lang=\"en-CA\">",
       "<html lang=\"fr-CA\">"
     ],
@@ -488,10 +452,6 @@
     [
       "(optional)",
       "(facultatif)"
-    ],
-    [
-      ">Your name<",
-      ">Votre nom<"
     ],
     [
       "© 2026 Que-Canus Inc. · Incorporated in Québec, June 27, 1986",
@@ -1032,6 +992,74 @@
     [
       "<dt>Cross-border freight</dt><dd>Canada to USA and USA to Canada, with one team following the load at every stage.</dd>",
       "<dt>Transport transfrontalier</dt><dd>Du Canada vers les États-Unis et des États-Unis vers le Canada, avec une seule équipe qui suit le chargement à chaque étape.</dd>"
+    ],
+    [
+      ">Talk to our team<",
+      ">Parlez à notre équipe<"
+    ],
+    [
+      ">Question 1 of 4<",
+      ">Question 1 sur 4<"
+    ],
+    [
+      ">This form needs JavaScript to send your message.<",
+      ">Ce formulaire nécessite JavaScript pour envoyer votre message.<"
+    ],
+    [
+      ">What’s your name?<",
+      ">Quel est votre nom?<"
+    ],
+    [
+      ">Full name<",
+      ">Nom complet<"
+    ],
+    [
+      ">What’s your email address?<",
+      ">Quelle est votre adresse courriel?<"
+    ],
+    [
+      ">What’s the best number to reach you?<",
+      ">À quel numéro pouvons-nous vous joindre?<"
+    ],
+    [
+      ">How can we help?<",
+      ">Comment pouvons-nous vous aider?<"
+    ],
+    [
+      ">Your message<",
+      ">Votre message<"
+    ],
+    [
+      ">Review your message<",
+      ">Vérifiez votre message<"
+    ],
+    [
+      ">Send message<",
+      ">Envoyer le message<"
+    ],
+    [
+      ">Your message is on its way.<",
+      ">Votre message est en route.<"
+    ],
+    [
+      ">Thank you for reaching out to Que-Canus. Our team will get back to you shortly.<",
+      ">Merci d’avoir écrit à Que-Canus. Notre équipe vous répondra sous peu.<"
+    ],
+    [
+      ">Need a price for a shipment? <a",
+      ">Besoin d’un prix pour un envoi? <a"
+    ],
+    [
+      "data-summary=\"Name\"",
+      "data-summary=\"Nom\""
+    ],
+    [
+      "data-summary=\"Email\"",
+      "data-summary=\"Courriel\""
+    ],
+    [
+      "data-summary=\"Phone\"",
+      "data-summary=\"Téléphone\""
     ]
   ]
 }

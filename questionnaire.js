@@ -1,6 +1,7 @@
-/* Que-Canus freight quote questionnaire.
+/* Que-Canus questionnaires: the freight quote (/quote/) and the contact form (/contact/).
    One question at a time, auto-advance on simple choices, answers kept for the session,
-   review + edit, Turnstile when configured, one submission per questionnaire. */
+   review + edit, Turnstile when configured, one submission per questionnaire.
+   The form's data-kind ("quote" or "contact") picks the endpoint, summary and payload. */
 (function () {
   "use strict";
   var form = document.getElementById("qf");
@@ -10,11 +11,12 @@
   var lang = doc.lang && doc.lang.slice(0, 2) === "fr" ? "fr" : "en";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  var STORE = "qc-quote-v1";
+  var kind = form.dataset.kind === "contact" ? "contact" : "quote";
+  var STORE = "qc-" + kind + "-v1";
 
   var T = {
     en: {
-      progress: "Question {n} of {t}", review: "Review", sent: "Request sent", reviewLive: "Review your request",
+      progress: "Question {n} of {t}", review: "Review", sent: "Request sent", sentContact: "Message sent", reviewLiveContact: "Review your message", reviewLive: "Review your request",
       required: "Please answer this question to continue.", field: "This field is required.",
       email: "Enter a valid email address.", phone: "Enter a phone number we can call.",
       postal: { CA: "Use a postal code like A1A 1A1.", US: "Use a ZIP code like 12345." },
@@ -22,16 +24,17 @@
       weight: "Enter the weight, or choose “Not sure yet”.", date: "Choose a date from today onward.",
       choose: "Choose…", canada: "Canada", usa: "United States",
       next: "Continue", backToReview: "Back to review", sending: "Sending…", edit: "Edit",
-      notSure: "Not sure yet", none: "None", piece: "piece", pieces: "pieces", pallet: "pallet", pallets: "pallets", size: "Size",
+      notSure: "Not sure yet", none: "None", notGiven: "Not provided", piece: "piece", pieces: "pieces", pallet: "pallet", pallets: "pallets", size: "Size",
       errors: {
         "not-configured": "Online quote requests aren’t switched on yet. Please contact our team from the contact page.",
+        "not-configured-contact": "Online messages aren’t switched on yet. Please try again later.",
         "rate-limited": "Too many attempts. Please wait a minute, then try again.",
         "verification-failed": "We couldn’t verify the request. Please try again.",
         generic: "Something went wrong and your request wasn’t sent. Your answers are saved, so you can try again."
       }
     },
     fr: {
-      progress: "Question {n} sur {t}", review: "Vérification", sent: "Demande envoyée", reviewLive: "Vérifiez votre demande",
+      progress: "Question {n} sur {t}", review: "Vérification", sent: "Demande envoyée", sentContact: "Message envoyé", reviewLiveContact: "Vérifiez votre message", reviewLive: "Vérifiez votre demande",
       required: "Veuillez répondre à cette question pour continuer.", field: "Ce champ est obligatoire.",
       email: "Entrez une adresse courriel valide.", phone: "Entrez un numéro de téléphone où vous joindre.",
       postal: { CA: "Utilisez un code postal comme A1A 1A1.", US: "Utilisez un code ZIP comme 12345." },
@@ -39,9 +42,10 @@
       weight: "Entrez le poids, ou choisissez « Je ne sais pas encore ».", date: "Choisissez une date à partir d’aujourd’hui.",
       choose: "Choisir…", canada: "Canada", usa: "États-Unis",
       next: "Continuer", backToReview: "Retour à la vérification", sending: "Envoi…", edit: "Modifier",
-      notSure: "Je ne sais pas encore", none: "Aucune", piece: "pièce", pieces: "pièces", pallet: "palette", pallets: "palettes", size: "Format",
+      notSure: "Je ne sais pas encore", none: "Aucune", notGiven: "Non fourni", piece: "pièce", pieces: "pièces", pallet: "palette", pallets: "palettes", size: "Format",
       errors: {
         "not-configured": "Les demandes de soumission en ligne ne sont pas encore activées. Veuillez joindre notre équipe à partir de la page contact.",
+        "not-configured-contact": "Les messages en ligne ne sont pas encore activés. Veuillez réessayer plus tard.",
         "rate-limited": "Trop de tentatives. Veuillez patienter une minute, puis réessayer.",
         "verification-failed": "Nous n’avons pas pu vérifier la demande. Veuillez réessayer.",
         generic: "Un problème est survenu et votre demande n’a pas été envoyée. Vos réponses sont conservées : vous pouvez réessayer."
@@ -146,6 +150,7 @@
     });
   }
   function dimRows() {
+    if (!dimsBox) return [];
     return $$(".qf-dim", dimsBox).map(function (row) {
       var o = {};
       $$("[data-dim]", row).forEach(function (input) { o[input.dataset.dim] = input.value.trim(); });
@@ -226,6 +231,14 @@
     if (step.contains(form.elements.phone) && val("contact_pref") && val("contact_pref") !== "email") {
       if (val("phone").replace(/\D/g, "").length < 7) fail("phone", T.phone);
     }
+    if (kind === "contact") {
+      $$("input[name], textarea[name]", step).forEach(function (el) {
+        var v = el.value.trim();
+        if (el.required && !v) fail(el.name, T.field);
+        else if (el.type === "email" && v && !EMAIL.test(v)) fail(el.name, T.email);
+        else if (el.type === "tel" && v && v.replace(/\D/g, "").length < 7) fail(el.name, T.phone);
+      });
+    }
     return bad;
   }
 
@@ -239,7 +252,7 @@
     fill.style.transform = "scaleX(" + Math.max(percent, 2) / 100 + ")";
     track.setAttribute("aria-valuenow", percent);
     track.setAttribute("aria-valuetext", label + ", " + percent + "%");
-    live.textContent = isReview ? T.reviewLive : label;
+    live.textContent = isReview ? (kind === "contact" ? T.reviewLiveContact : T.reviewLive) : label;
     prevBtn.hidden = current === 0;
     nextBtn.hidden = isReview;
     nav.classList.toggle("is-review", isReview);
@@ -327,6 +340,10 @@
   }
   var num = function (v) { return Number(String(v).replace(",", ".")).toLocaleString(lang === "fr" ? "fr-CA" : "en-CA"); };
   function answerFor(i) {
+    if (kind === "contact") {
+      var vals = $$("input[name], textarea[name]", steps[i]).map(function (el) { return el.value.trim(); }).filter(Boolean);
+      return vals.length ? vals.join("\n") : T.notGiven;
+    }
     switch (i) {
       case 0: return choiceText("route");
       case 1: return placeText("pickup");
@@ -385,7 +402,7 @@
         return new Promise(function (resolve) {
           window.qcTurnstileReady = function () {
             ts.id = window.turnstile.render($("[data-qf-turnstile]"), {
-              sitekey: cfg.siteKey, action: "quote", appearance: "interaction-only", theme: "dark",
+              sitekey: cfg.siteKey, action: kind, appearance: "interaction-only", theme: "dark",
               language: lang === "fr" ? "fr" : "en"
             });
             resolve(ts.id);
@@ -417,6 +434,14 @@
   /* ---------- Submit ---------- */
   function payload(token) {
     var p = new URLSearchParams();
+    if (kind === "contact") {
+      $$("[data-qf-stage] input[name], [data-qf-stage] textarea[name]").forEach(function (el) { if (el.value.trim()) p.append(el.name, el.value.trim()); });
+      p.append("website", form.elements.website.value);
+      p.append("lang", lang);
+      p.append("submission_id", state.id);
+      if (token) p.append("cf-turnstile-response", token);
+      return p;
+    }
     var add = function (k, v) { if (v !== undefined && v !== null && v !== "") p.append(k, v); };
     ["route", "pickup_city", "pickup_region", "pickup_postal", "delivery_city", "delivery_region", "delivery_postal",
       "service", "pallets", "dims", "weight", "commodity", "timing", "special", "first_name", "last_name", "company", "email", "contact_pref"
@@ -451,7 +476,7 @@
     form.hidden = true;
     done.hidden = false;
     document.querySelector(".qf").classList.add("is-done");
-    count.textContent = T.sent; pct.textContent = lang === "fr" ? "100 %" : "100%";
+    count.textContent = (kind === "contact" ? T.sentContact : T.sent); pct.textContent = lang === "fr" ? "100 %" : "100%";
     requestAnimationFrame(function () { done.classList.add("is-in"); });
     done.querySelector("h2").focus({ preventScroll: true });
     keepInView(done);
@@ -477,7 +502,7 @@
       .then(function (r) {
         if (r.ok) { state.sent = true; finish(); return; }
         var code = r.body && r.body.error;
-        showAlert(T.errors[code] || T.errors.generic);
+        showAlert(T.errors[code === "not-configured" && kind === "contact" ? "not-configured-contact" : code] || T.errors.generic);
         setSending(false);
         if (ts.id !== null && window.turnstile) window.turnstile.reset(ts.id);
       })
@@ -545,7 +570,7 @@
     if (t.dataset.dim !== undefined) { form.elements.dims[0].checked = true; setErr("dims", "", steps[current]); t.setAttribute("aria-invalid", "false"); }
     if (t.name === "weight_value") { form.elements.weight[0].checked = true; setErr("weight", "", steps[current]); }
     if (t.getAttribute("aria-invalid") === "true" && t.name) setErr(t.name, "", steps[current]);
-    if (t.name === "pallet_count" && dimsBox.children.length === 1) {
+    if (t.name === "pallet_count" && dimsBox && dimsBox.children.length === 1) {
       var qty = $("[data-dim=qty]", dimsBox);
       if (!qty.dataset.touched) qty.value = t.value;
     }
@@ -554,8 +579,8 @@
   });
   nextBtn.addEventListener("click", next);
   prevBtn.addEventListener("click", prev);
-  $("[data-qf-add]").addEventListener("click", function () { if (dimsBox.children.length < 10) addDimRow(null, true); save(); });
-  dimsBox.addEventListener("click", function (e) {
+  if (dimsBox) $("[data-qf-add]").addEventListener("click", function () { if (dimsBox.children.length < 10) addDimRow(null, true); save(); });
+  if (dimsBox) dimsBox.addEventListener("click", function (e) {
     var b = e.target.closest("[data-qf-remove]");
     if (!b) return;
     var row = b.closest(".qf-dim");
@@ -597,8 +622,8 @@
 
   /* ---------- Start ---------- */
   submitLabel.dataset.label = submitLabel.textContent;
-  $("[name=pickup_date]").min = today();
-  addDimRow();
+  if (form.elements.pickup_date) form.elements.pickup_date.min = today();
+  if (dimsBox) addDimRow();
   applyCountries();
   steps.forEach(function (s) { s.hidden = true; });
   var start = restore();

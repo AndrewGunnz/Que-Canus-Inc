@@ -20,7 +20,7 @@ src/partials/cta.html    "Request a quote" band added to content pages
 content/translations.json  ordered [English, French] phrase pairs for the French pages
 content/team.json        team profiles (EN + FR)
 tools/build-site.mjs     builds all 12 pages; page titles/descriptions/URLs live here
-quote.js                 the quote questionnaire (one question at a time, review, submit); /quote/ only
+questionnaire.js         the guided forms (quote on /quote/, contact on /contact/): one question at a time, review, submit
 worker/index.js          Cloudflare Worker: POST /api/quote, POST /api/contact, GET /api/turnstile-config
 _redirects               301s for retired URLs (/process/, /approach/ and FR twins)
 tools/build-team.mjs     writes the team section into the About pages
@@ -120,4 +120,4 @@ Premium, distinctive, production quality. Never generic or "AI-made".
   que-canus-inc > Settings > Variables and Secrets): `RESEND_API_KEY` (secret), `QUOTE_FROM`,
   `QUOTE_TO`, optional `CONTACT_TO`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` (secret). Until then the
   forms say so honestly instead of pretending to send. Questionnaire JS strings (errors, progress,
-  province/state names) live in `quote.js` in EN and FR; all page text goes through `translations.json`.
+  province/state names) live in `questionnaire.js` in EN and FR; all page text goes through `translations.json`.

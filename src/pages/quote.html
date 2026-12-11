@@ -1,4 +1,4 @@
-    <!-- ============ Freight quote questionnaire (driven by /quote.js) ============ -->
+    <!-- ============ Freight quote questionnaire (driven by /questionnaire.js) ============ -->
     <section class="qf" aria-labelledby="qf-title">
       <div class="qf__top">
         <div class="wrap qf__top-inner">
@@ -12,7 +12,7 @@
       <div class="wrap qf__body">
         <noscript><p class="qf__noscript">This questionnaire needs JavaScript. You can also reach our team from the <a href="/contact/">contact page</a>.</p></noscript>
 
-        <form class="qf__form" id="qf" action="/api/quote" method="post" novalidate hidden>
+        <form class="qf__form" id="qf" data-kind="quote" action="/api/quote" method="post" novalidate hidden>
           <div class="qf__hp" aria-hidden="true"><label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
 
           <div class="qf__stage" data-qf-stage>
