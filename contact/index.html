@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Contact · Request a quote · Que-Canus Inc.</title>
-  <meta name="description" content="Send the lane and the freight details. We reply with a price by the next business day.">
+  <title>Contact · Que-Canus Inc.</title>
+  <meta name="description" content="Questions for the Que-Canus team? Send us a message. For pricing, request a freight quote in a few quick questions.">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://que-canus-inc.andrewgunn-cd5.workers.dev/contact/">
   <link rel="alternate" hreflang="en-CA" href="https://que-canus-inc.andrewgunn-cd5.workers.dev/contact/">
@@ -75,15 +75,15 @@
         </ul>
         <div class="nav__meta">
           <a class="lang lang--menu" href="/fr/contact/" hreflang="fr-CA" lang="fr-CA" aria-label="Version française">FR</a>
-          <a class="btn" href="/contact/#quote">Request a quote <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a class="btn" href="/quote/">Request a quote <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></a>
         </div>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- ============ Quote ============ -->
-    <section class="team-hero page-hero page-hero--edge" aria-labelledby="quote-title">
+    <!-- ============ Contact: general inquiries (quotes go to /quote/) ============ -->
+    <section class="team-hero page-hero page-hero--edge" aria-labelledby="contact-title">
         <div class="team-hero__bg" aria-hidden="true">
           <svg class="team-hero__planes" viewBox="0 0 1440 350" preserveAspectRatio="xMidYMid slice" focusable="false">
             <defs>
@@ -107,77 +107,58 @@
         </div>
       <div class="wrap team-hero__inner">
         <div class="section-head">
-          <h1 class="display h2" id="quote-title">Tell us about the load.</h1>
-          <p class="lede">Send the lane and the freight details. We reply with a price by the next business day.</p>
+          <h1 class="display h2" id="contact-title">Talk to our team.</h1>
+          <p class="lede">Questions about a shipment, a lane or working with Que-Canus? Send us a message and we’ll get back to you.</p>
         </div>
       </div>
     </section>
 
-    <section class="section quote" id="quote" aria-label="Quote request">
-      <div class="wrap quote__single">
+    <section class="section quote" id="message" aria-label="Contact form">
+      <div class="wrap quote__grid">
+        <div class="quote__intro">
+          <h2 class="display contact__quote-title">Need a price for a shipment?</h2>
+          <p class="lede">Our quote questionnaire walks you through it one question at a time, so our team gets everything needed to price your freight.</p>
+          <a class="btn btn--lg btn--dark contact__quote-btn" href="/quote/">Request a quote <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
 
         <div class="card">
-          <form class="form" id="quote-form" method="post" novalidate>
+          <form class="form" id="contact-form" action="/api/contact" method="post" novalidate>
+            <div class="qf__hp" aria-hidden="true"><label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="field">
-              <label for="q-pickup">Pickup city</label>
-              <input class="input" id="q-pickup" name="pickup" required autocomplete="address-level2" placeholder="Saint-Lazare, QC" aria-describedby="q-pickup-error">
-              <span class="field__error" id="q-pickup-error" aria-live="polite"></span>
+              <label for="c-name">Your name</label>
+              <input class="input" id="c-name" name="name" required maxlength="120" autocomplete="name" aria-describedby="c-name-error">
+              <span class="field__error" id="c-name-error" aria-live="polite"></span>
             </div>
             <div class="field">
-              <label for="q-delivery">Delivery city</label>
-              <input class="input" id="q-delivery" name="delivery" required placeholder="Toronto, ON" aria-describedby="q-delivery-error">
-              <span class="field__error" id="q-delivery-error" aria-live="polite"></span>
-            </div>
-            <div class="field">
-              <label for="q-service">Service</label>
-              <select class="input" id="q-service" name="service">
-                <option>Full truckload (FTL)</option>
-                <option>Less than truckload (LTL)</option>
-                <option>Not sure yet</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="q-date">Pickup date <span class="opt">(optional)</span></label>
-              <input class="input" id="q-date" name="date" type="date">
-            </div>
-            <div class="field">
-              <label for="q-weight">Weight / pallets <span class="opt">(optional)</span></label>
-              <input class="input" id="q-weight" name="weight" placeholder="e.g. 12 pallets, 9,000 kg">
-            </div>
-            <div class="field">
-              <label for="q-company">Company <span class="opt">(optional)</span></label>
-              <input class="input" id="q-company" name="company" autocomplete="organization">
-            </div>
-            <div class="field">
-              <label for="q-name">Your name</label>
-              <input class="input" id="q-name" name="name" required autocomplete="name" aria-describedby="q-name-error">
-              <span class="field__error" id="q-name-error" aria-live="polite"></span>
-            </div>
-            <div class="field">
-              <label for="q-contact">Email or phone</label>
-              <input class="input" id="q-contact" name="contact" required autocomplete="email" inputmode="email" aria-describedby="q-contact-error">
-              <span class="field__error" id="q-contact-error" aria-live="polite"></span>
+              <label for="c-email">Email</label>
+              <input class="input" id="c-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="c-email-error">
+              <span class="field__error" id="c-email-error" aria-live="polite"></span>
             </div>
             <div class="field field--full">
-              <label for="q-notes">Notes <span class="opt">(optional)</span></label>
-              <textarea class="input" id="q-notes" name="notes" rows="3" placeholder="Dock hours, tailgate, special handling…"></textarea>
+              <label for="c-phone">Phone <span class="opt">(optional)</span></label>
+              <input class="input" id="c-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel" aria-describedby="c-phone-error">
+              <span class="field__error" id="c-phone-error" aria-live="polite"></span>
             </div>
+            <div class="field field--full">
+              <label for="c-message">Message</label>
+              <textarea class="input" id="c-message" name="message" rows="5" required maxlength="4000" aria-describedby="c-message-error"></textarea>
+              <span class="field__error" id="c-message-error" aria-live="polite"></span>
+            </div>
+            <div class="contact__ts field--full" data-contact-turnstile></div>
+            <p class="contact__alert field--full" role="alert" data-contact-alert hidden></p>
             <div class="form__foot">
-              <button class="btn btn--lg btn--dark" type="submit">
-                Send request
+              <button class="btn btn--lg btn--dark" type="submit" data-contact-submit>
+                <span data-contact-label>Send message</span>
                 <svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg>
               </button>
-              <span class="form__note">Reply by the next business day.</span>
             </div>
           </form>
-
-          <div class="sent" id="quote-sent" hidden aria-live="polite">
+          <div class="sent" id="contact-sent" hidden>
             <svg class="sent__check" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <circle cx="24" cy="24" r="22" pathLength="1"/>
               <path d="M15 24.5l6 6 12-13" pathLength="1"/>
             </svg>
-            <h2 tabindex="-1">Thank you. We'll be in touch by the next business day.</h2>
-            <button class="btn btn--outline-dark" type="button" id="quote-reset">Send another</button>
+            <h2 tabindex="-1">Thank you. Your message is on its way, and our team will get back to you shortly.</h2>
           </div>
         </div>
       </div>

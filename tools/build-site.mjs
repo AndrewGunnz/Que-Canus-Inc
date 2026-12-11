@@ -53,11 +53,19 @@ const PAGES = [
     },
   },
   {
-    key: "contact", en: "/contact/", fr: "/fr/contact/", cta: false,
-    title: { en: "Contact · Request a quote · Que-Canus Inc.", fr: "Contact · Demander une soumission · Que-Canus inc." },
+    key: "quote", en: "/quote/", fr: "/fr/soumission/", cta: false, script: "/quote.js",
+    title: { en: "Request a Freight Quote · Que-Canus Inc.", fr: "Demander une soumission de transport · Que-Canus inc." },
     description: {
-      en: "Send the lane and the freight details. We reply with a price by the next business day.",
-      fr: "Envoyez-nous le trajet et les détails de la marchandise. Nous vous répondons avec un prix d’ici le jour ouvrable suivant.",
+      en: "Request a freight quote in a few quick questions: route, pickup and delivery, service, freight details and timing. Canada and USA, FTL and LTL.",
+      fr: "Demandez une soumission de transport en quelques questions rapides : trajet, cueillette et livraison, service, marchandise et délais. Canada et États-Unis, FTL et LTL.",
+    },
+  },
+  {
+    key: "contact", en: "/contact/", fr: "/fr/contact/", cta: false,
+    title: { en: "Contact · Que-Canus Inc.", fr: "Contact · Que-Canus inc." },
+    description: {
+      en: "Questions for the Que-Canus team? Send us a message. For pricing, request a freight quote in a few quick questions.",
+      fr: "Des questions pour l’équipe Que-Canus? Écrivez-nous. Pour un prix, demandez une soumission de transport en quelques questions rapides.",
     },
   },
 ];
@@ -119,6 +127,7 @@ for (const p of PAGES) {
       // Phones: the same switch, always visible in the header next to the menu button
       .replace("{{LANG_SWITCH_HEADER}}", `<a class="lang lang--header" href="${switchTo.url}" hreflang="${switchTo.code}" lang="${switchTo.code}" aria-label="${switchTo.label}">${switchTo.short}</a>`)
       .replace("{{LANG_FOOTER}}", `<a href="${switchTo.url}" hreflang="${switchTo.code}" lang="${switchTo.code}">${switchTo.long}</a>`)
+      .replace("{{PAGE_SCRIPT}}", p.script ? `\n  <script src="${p.script}" defer></script>` : "")
       .replace(/\{\{CUR_(\w+)\}\}/g, (m, key) => (key === p.key ? ' aria-current="page"' : ""));
     if (/\{\{[A-Z_]+\}\}/.test(html)) throw new Error(`${p.key}/${lang}: unfilled placeholder ${html.match(/\{\{[A-Z_]+\}\}/)[0]}`);
     if (lang === "fr") html = translate(html);

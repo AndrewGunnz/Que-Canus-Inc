@@ -11,3 +11,6 @@ CLAUDE.md
 content
 tools
 src
+worker
+.dev.vars
+.dev.vars.*

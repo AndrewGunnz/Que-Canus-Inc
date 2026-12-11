@@ -123,8 +123,8 @@
 
   /* ---------- Old one-page links (e.g. /#services) → the page that now holds that section ---------- */
   var legacy = {
-    en: { services: "/services/", process: "/how-we-work/", approach: "/how-we-work/#approach", company: "/about/", team: "/about/#team", quote: "/contact/#quote", contact: "/contact/" },
-    fr: { services: "/fr/services/", process: "/fr/notre-facon-de-faire/", approach: "/fr/notre-facon-de-faire/#approach", company: "/fr/a-propos/", team: "/fr/a-propos/#team", quote: "/fr/contact/#quote", contact: "/fr/contact/" }
+    en: { services: "/services/", process: "/how-we-work/", approach: "/how-we-work/#approach", company: "/about/", team: "/about/#team", quote: "/quote/", contact: "/contact/" },
+    fr: { services: "/fr/services/", process: "/fr/notre-facon-de-faire/", approach: "/fr/notre-facon-de-faire/#approach", company: "/fr/a-propos/", team: "/fr/a-propos/#team", quote: "/fr/soumission/", contact: "/fr/contact/" }
   };
   var home = location.pathname === "/" || location.pathname === "/index.html" || /^\/fr\/(index\.html)?$/.test(location.pathname);
   var target = home && location.hash && legacy[lang][location.hash.slice(1)];
@@ -230,60 +230,99 @@
     window.addEventListener("resize", function () { if (current) close(); });
   }
 
-  /* ---------- Quote form ---------- */
-  var form = document.getElementById("quote-form");
-  var sent = document.getElementById("quote-sent");
-  if (form && sent) {
-    var msg = {
-      en: { required: "Required.", contact: "Enter an email or a phone number." },
-      fr: { required: "Champ obligatoire.", contact: "Entrez un courriel ou un numéro de téléphone." }
+  /* ---------- Contact form (general inquiries; quotes use the questionnaire on /quote/) ---------- */
+  var cform = document.getElementById("contact-form");
+  var csent = document.getElementById("contact-sent");
+  if (cform && csent) {
+    var cmsg = {
+      en: { required: "Required.", email: "Enter a valid email address.", phone: "Enter a valid phone number.", sending: "Sending…",
+            errors: { "not-configured": "Online messages aren’t switched on yet. Please try again later.", "rate-limited": "Too many attempts. Please wait a minute, then try again.", "verification-failed": "We couldn’t verify the message. Please try again.", generic: "Something went wrong and your message wasn’t sent. Please try again." } },
+      fr: { required: "Champ obligatoire.", email: "Entrez une adresse courriel valide.", phone: "Entrez un numéro de téléphone valide.", sending: "Envoi…",
+            errors: { "not-configured": "Les messages en ligne ne sont pas encore activés. Veuillez réessayer plus tard.", "rate-limited": "Trop de tentatives. Veuillez patienter une minute, puis réessayer.", "verification-failed": "Nous n’avons pas pu vérifier le message. Veuillez réessayer.", generic: "Un problème est survenu et votre message n’a pas été envoyé. Veuillez réessayer." } }
     }[lang];
+    var cAlert = cform.querySelector("[data-contact-alert]");
+    var cBtn = cform.querySelector("[data-contact-submit]");
+    var cLabel = cform.querySelector("[data-contact-label]");
+    var cLabelText = cLabel.textContent;
+    var cBusy = false;
+    var cId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    var tsId = null;
 
-    var looksLikeContact = function (v) {
-      return /\S+@\S+\.\S+/.test(v) || v.replace(/\D/g, "").length >= 10;
-    };
-
-    var validate = function (field) {
+    var cValidate = function (field) {
       var err = document.getElementById(field.id + "-error");
       var v = field.value.trim();
       var problem = "";
-      if (field.required && !v) problem = msg.required;
-      else if (field.name === "contact" && v && !looksLikeContact(v)) problem = msg.contact;
+      if (field.required && !v) problem = cmsg.required;
+      else if (field.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) problem = cmsg.email;
+      else if (field.type === "tel" && v && v.replace(/\D/g, "").length < 7) problem = cmsg.phone;
       field.setAttribute("aria-invalid", problem ? "true" : "false");
       if (err) err.textContent = problem;
       return !problem;
     };
+    cform.addEventListener("blur", function (e) { if (e.target.matches(".input") && e.target.value) cValidate(e.target); }, true);
+    cform.addEventListener("input", function (e) { if (e.target.getAttribute("aria-invalid") === "true") cValidate(e.target); });
 
-    form.addEventListener("blur", function (e) {
-      if (e.target.matches(".input[required], [name=contact]") && e.target.value) validate(e.target);
-    }, true);
-    form.addEventListener("input", function (e) {
-      if (e.target.getAttribute("aria-invalid") === "true") validate(e.target);
-    });
+    // Turnstile, only when the site has a key configured
+    var tsReady = fetch("/api/turnstile-config", { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (cfg) {
+        if (!cfg || !cfg.siteKey) return null;
+        return new Promise(function (resolve) {
+          window.qcContactTurnstile = function () {
+            tsId = window.turnstile.render(cform.querySelector("[data-contact-turnstile]"), { sitekey: cfg.siteKey, action: "contact", appearance: "interaction-only", language: lang });
+            resolve(tsId);
+          };
+          var s = document.createElement("script");
+          s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=qcContactTurnstile";
+          s.async = true;
+          s.onerror = function () { resolve(null); };
+          document.head.appendChild(s);
+        });
+      })
+      .catch(function () { return null; });
 
-    form.addEventListener("submit", function (e) {
+    var setBusy = function (on) {
+      cBusy = on;
+      cBtn.disabled = on;
+      cBtn.setAttribute("aria-busy", on ? "true" : "false");
+      cLabel.textContent = on ? cmsg.sending : cLabelText;
+    };
+    var showErr = function (m) { cAlert.textContent = m; cAlert.hidden = !m; };
+
+    cform.addEventListener("submit", function (e) {
       e.preventDefault();
-      var fields = form.querySelectorAll(".input[required], [name=contact]");
+      if (cBusy) return;
       var firstBad = null;
-      fields.forEach(function (f) { if (!validate(f) && !firstBad) firstBad = f; });
+      cform.querySelectorAll(".input").forEach(function (f) { if (!cValidate(f) && !firstBad) firstBad = f; });
       if (firstBad) { firstBad.focus(); return; }
-
-      // TODO: connect to the real endpoint (Formspree, Netlify Forms, or an email relay).
-      // Set form.action and remove preventDefault-based handling, or POST with fetch here.
-      form.hidden = true;
-      sent.hidden = false;
-      requestAnimationFrame(function () { sent.classList.add("is-in"); });
-      sent.querySelector("h3").focus({ preventScroll: true });
+      showErr("");
+      setBusy(true);
+      tsReady.then(function () {
+        var body = new URLSearchParams(new FormData(cform));
+        body.append("lang", lang);
+        body.append("submission_id", cId);
+        if (tsId !== null && window.turnstile) body.set("cf-turnstile-response", window.turnstile.getResponse(tsId) || "");
+        return fetch(cform.action, { method: "POST", body: body, credentials: "same-origin" });
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (b) { return { ok: res.ok && b.ok, body: b }; });
+      }).then(function (r) {
+        if (r.ok) {
+          cform.hidden = true;
+          csent.hidden = false;
+          requestAnimationFrame(function () { csent.classList.add("is-in"); });
+          csent.querySelector("h2").focus({ preventScroll: true });
+          return;
+        }
+        showErr(cmsg.errors[r.body && r.body.error] || cmsg.errors.generic);
+        setBusy(false);
+        if (tsId !== null && window.turnstile) window.turnstile.reset(tsId);
+      }).catch(function () { showErr(cmsg.errors.generic); setBusy(false); });
     });
+  }
 
-    document.getElementById("quote-reset").addEventListener("click", function () {
-      form.reset();
-      form.querySelectorAll("[aria-invalid]").forEach(function (f) { f.setAttribute("aria-invalid", "false"); });
-      sent.classList.remove("is-in");
-      sent.hidden = true;
-      form.hidden = false;
-      form.querySelector(".input").focus();
-    });
+  // Old "#quote" links to the contact page now open the questionnaire
+  if (/\/contact\/$/.test(location.pathname) && location.hash === "#quote") {
+    location.replace(lang === "fr" ? "/fr/soumission/" : "/quote/");
   }
 
   /* ---------- Cookie consent (Québec Law 25: opt-in, refusing as easy as accepting) ----------

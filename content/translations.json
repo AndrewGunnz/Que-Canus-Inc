@@ -2,6 +2,374 @@
   "_howto": "Ordered [English, French] replacements applied to each generated English page to make its French twin. Add a pair whenever you add English copy to src/. Page titles and descriptions live in tools/build-site.mjs.",
   "pairs": [
     [
+      "<span>lbs</span>",
+      "<span>lb</span>"
+    ],
+    [
+      ">Request a freight quote<",
+      ">Demander une soumission de transport<"
+    ],
+    [
+      "aria-label=\"Questionnaire progress\"",
+      "aria-label=\"Progression du questionnaire\""
+    ],
+    [
+      ">Question 1 of 12<",
+      ">Question 1 sur 12<"
+    ],
+    [
+      "This questionnaire needs JavaScript. You can also reach our team from the <a href=\"/contact/\">contact page</a>.",
+      "Ce questionnaire nécessite JavaScript. Vous pouvez aussi joindre notre équipe à partir de la <a href=\"/contact/\">page contact</a>."
+    ],
+    [
+      ">Leave this field empty <",
+      ">Laissez ce champ vide <"
+    ],
+    [
+      "data-summary=\"Route\"",
+      "data-summary=\"Trajet\""
+    ],
+    [
+      "data-summary=\"Pickup\"",
+      "data-summary=\"Cueillette\""
+    ],
+    [
+      "data-summary=\"Delivery\"",
+      "data-summary=\"Livraison\""
+    ],
+    [
+      "data-summary=\"Pallets\"",
+      "data-summary=\"Palettes\""
+    ],
+    [
+      "data-summary=\"Total weight\"",
+      "data-summary=\"Poids total\""
+    ],
+    [
+      "data-summary=\"Commodity\"",
+      "data-summary=\"Marchandise\""
+    ],
+    [
+      "data-summary=\"Pickup timing\"",
+      "data-summary=\"Moment de la cueillette\""
+    ],
+    [
+      "data-summary=\"Special requirements\"",
+      "data-summary=\"Exigences particulières\""
+    ],
+    [
+      "data-summary=\"Contact\"",
+      "data-summary=\"Coordonnées\""
+    ],
+    [
+      "data-summary=\"Preferred contact\"",
+      "data-summary=\"Mode de communication\""
+    ],
+    [
+      ">Where are you shipping?<",
+      ">Où expédiez-vous?<"
+    ],
+    [
+      ">Canada to Canada<",
+      ">Du Canada au Canada<"
+    ],
+    [
+      ">Canada to USA<",
+      ">Du Canada aux États-Unis<"
+    ],
+    [
+      ">USA to Canada<",
+      ">Des États-Unis au Canada<"
+    ],
+    [
+      ">Where are we picking up your freight?<",
+      ">Où faisons-nous la cueillette de votre marchandise?<"
+    ],
+    [
+      ">Where are we delivering your freight?<",
+      ">Où livrons-nous votre marchandise?<"
+    ],
+    [
+      ">City</label>",
+      ">Ville</label>"
+    ],
+    [
+      "data-label-us=\"State\">Province<",
+      "data-label-us=\"État\">Province<"
+    ],
+    [
+      "<span data-label-ca=\"Postal code\" data-label-us=\"ZIP code\">Postal code</span>",
+      "<span data-label-ca=\"Code postal\" data-label-us=\"Code ZIP\">Code postal</span>"
+    ],
+    [
+      ">What type of transportation service do you require?<",
+      ">De quel type de service de transport avez-vous besoin?<"
+    ],
+    [
+      "<span class=\"qf-opt__label\">Full Truckload (FTL)</span>",
+      "<span class=\"qf-opt__label\">Charge complète (FTL)</span>"
+    ],
+    [
+      "<span class=\"qf-opt__label\">Less-than-Truckload (LTL)</span>",
+      "<span class=\"qf-opt__label\">Charge partielle (LTL)</span>"
+    ],
+    [
+      ">Not sure, help me choose<",
+      ">Je ne sais pas, aidez-moi à choisir<"
+    ],
+    [
+      ">How many pallets are you shipping?<",
+      ">Combien de palettes expédiez-vous?<"
+    ],
+    [
+      ">Number of pallets<",
+      ">Nombre de palettes<"
+    ],
+    [
+      ">Pallets</label>",
+      ">Palettes</label>"
+    ],
+    [
+      ">Non-palletized freight<",
+      ">Marchandise non palettisée<"
+    ],
+    [
+      ">Not sure yet<",
+      ">Je ne sais pas encore<"
+    ],
+    [
+      ">What are the estimated dimensions of your freight?<",
+      ">Quelles sont les dimensions approximatives de votre marchandise?<"
+    ],
+    [
+      "aria-label=\"Unit\"",
+      "aria-label=\"Unité\""
+    ],
+    [
+      "<span>Inches</span>",
+      "<span>Pouces</span>"
+    ],
+    [
+      "<span>Feet</span>",
+      "<span>Pieds</span>"
+    ],
+    [
+      "<span>Centimetres</span>",
+      "<span>Centimètres</span>"
+    ],
+    [
+      "Add another size</button>",
+      "Ajouter un autre format</button>"
+    ],
+    [
+      "<span>or</span>",
+      "<span>ou</span>"
+    ],
+    [
+      "<span>Size</span>",
+      "<span>Format</span>"
+    ],
+    [
+      "<span>Length</span>",
+      "<span>Longueur</span>"
+    ],
+    [
+      "<span>Width</span>",
+      "<span>Largeur</span>"
+    ],
+    [
+      "<span>Height</span>",
+      "<span>Hauteur</span>"
+    ],
+    [
+      "<span>Quantity</span>",
+      "<span>Quantité</span>"
+    ],
+    [
+      "aria-label=\"Remove this size\"",
+      "aria-label=\"Retirer ce format\""
+    ],
+    [
+      ">What is the estimated total weight of your shipment?<",
+      ">Quel est le poids total approximatif de votre envoi?<"
+    ],
+    [
+      ">Estimated weight<",
+      ">Poids approximatif<"
+    ],
+    [
+      "aria-label=\"Weight unit\"",
+      "aria-label=\"Unité de poids\""
+    ],
+    [
+      ">What are you shipping?<",
+      ">Qu’expédiez-vous?<"
+    ],
+    [
+      ">Short description of the commodity or merchandise<",
+      ">Brève description de la marchandise<"
+    ],
+    [
+      ">When do you need your freight picked up?<",
+      ">Quand la cueillette doit-elle avoir lieu?<"
+    ],
+    [
+      ">Within 24 to 48 hours<",
+      ">D’ici 24 à 48 heures<"
+    ],
+    [
+      ">Within 24 hours<",
+      ">D’ici 24 heures<"
+    ],
+    [
+      ">Within 3 to 7 days<",
+      ">D’ici 3 à 7 jours<"
+    ],
+    [
+      ">More than a week from now<",
+      ">Dans plus d’une semaine<"
+    ],
+    [
+      ">Specific pickup date<",
+      ">Date de cueillette précise<"
+    ],
+    [
+      ">Pickup date<",
+      ">Date de cueillette<"
+    ],
+    [
+      ">Just looking for pricing<",
+      ">Je veux seulement connaître les prix<"
+    ],
+    [
+      ">Does your shipment have any special requirements?<",
+      ">Votre envoi comporte-t-il des exigences particulières?<"
+    ],
+    [
+      "<span class=\"qf-opt__label\">Yes</span>",
+      "<span class=\"qf-opt__label\">Oui</span>"
+    ],
+    [
+      "<span class=\"qf-opt__label\">No</span>",
+      "<span class=\"qf-opt__label\">Non</span>"
+    ],
+    [
+      ">Special instructions, equipment requirements or other details<",
+      ">Instructions particulières, besoins en équipement ou autres détails<"
+    ],
+    [
+      ">Who are we preparing this quote for?<",
+      ">Pour qui préparons-nous cette soumission?<"
+    ],
+    [
+      ">First name<",
+      ">Prénom<"
+    ],
+    [
+      ">Last name<",
+      ">Nom<"
+    ],
+    [
+      ">Company name <span",
+      ">Nom de l’entreprise <span"
+    ],
+    [
+      ">Email address<",
+      ">Adresse courriel<"
+    ],
+    [
+      ">How would you prefer to be contacted?<",
+      ">Comment préférez-vous être joint?<"
+    ],
+    [
+      "<span class=\"qf-opt__label\">Email</span>",
+      "<span class=\"qf-opt__label\">Courriel</span>"
+    ],
+    [
+      "<span class=\"qf-opt__label\">Phone</span>",
+      "<span class=\"qf-opt__label\">Téléphone</span>"
+    ],
+    [
+      "<span class=\"qf-opt__label\">Either</span>",
+      "<span class=\"qf-opt__label\">L’un ou l’autre</span>"
+    ],
+    [
+      ">Telephone number<",
+      ">Numéro de téléphone<"
+    ],
+    [
+      ">Review your request<",
+      ">Vérifiez votre demande<"
+    ],
+    [
+      ">Check your answers. Select Edit to change anything.<",
+      ">Vérifiez vos réponses. Choisissez Modifier pour changer quoi que ce soit.<"
+    ],
+    [
+      ">Request My Freight Quote<",
+      ">Demander ma soumission de transport<"
+    ],
+    [
+      "<span>Previous</span>",
+      "<span>Précédent</span>"
+    ],
+    [
+      "press <kbd>Enter ↵</kbd>",
+      "appuyez sur <kbd>Entrée ↵</kbd>"
+    ],
+    [
+      "<span data-qf-next-label>Continue</span>",
+      "<span data-qf-next-label>Continuer</span>"
+    ],
+    [
+      ">Your next shipment starts here.<",
+      ">Votre prochain envoi commence ici.<"
+    ],
+    [
+      ">Thank you for choosing Que-Canus. Our team will review your shipment requirements and contact you shortly.<",
+      ">Merci d’avoir choisi Que-Canus. Notre équipe examinera les exigences de votre envoi et communiquera avec vous sous peu.<"
+    ],
+    [
+      ">Back to home<",
+      ">Retour à l’accueil<"
+    ],
+    [
+      ">Talk to our team.<",
+      ">Parlez à notre équipe.<"
+    ],
+    [
+      ">Questions about a shipment, a lane or working with Que-Canus? Send us a message and we’ll get back to you.<",
+      ">Des questions sur un envoi, un trajet ou sur la façon de travailler avec Que-Canus? Écrivez-nous et nous vous répondrons.<"
+    ],
+    [
+      "aria-label=\"Contact form\"",
+      "aria-label=\"Formulaire de contact\""
+    ],
+    [
+      ">Need a price for a shipment?<",
+      ">Besoin d’un prix pour un envoi?<"
+    ],
+    [
+      ">Our quote questionnaire walks you through it one question at a time, so our team gets everything needed to price your freight.<",
+      ">Notre questionnaire de soumission vous guide une question à la fois, pour que notre équipe ait tout ce qu’il faut pour établir le prix de votre transport.<"
+    ],
+    [
+      "<label for=\"c-email\">Email</label>",
+      "<label for=\"c-email\">Courriel</label>"
+    ],
+    [
+      "<label for=\"c-phone\">Phone <span",
+      "<label for=\"c-phone\">Téléphone <span"
+    ],
+    [
+      "<span data-contact-label>Send message</span>",
+      "<span data-contact-label>Envoyer le message</span>"
+    ],
+    [
+      ">Thank you. Your message is on its way, and our team will get back to you shortly.<",
+      ">Merci. Votre message est en route et notre équipe vous répondra sous peu.<"
+    ],
+    [
       "<html lang=\"en-CA\">",
       "<html lang=\"fr-CA\">"
     ],
@@ -118,72 +486,12 @@
       "Parlez-nous de votre chargement."
     ],
     [
-      "Send the lane and the freight details. We reply with a price by the next business day.",
-      "Envoyez-nous le trajet et les détails de la marchandise. Nous vous répondons avec un prix d'ici le jour ouvrable suivant."
-    ],
-    [
-      ">Pickup city<",
-      ">Ville de cueillette<"
-    ],
-    [
-      ">Delivery city<",
-      ">Ville de livraison<"
-    ],
-    [
-      "<option>Not sure yet</option>",
-      "<option>Je ne sais pas encore</option>"
-    ],
-    [
-      "Pickup date <span",
-      "Date de cueillette <span"
-    ],
-    [
       "(optional)",
       "(facultatif)"
     ],
     [
-      "Weight / pallets <span",
-      "Poids / palettes <span"
-    ],
-    [
-      "placeholder=\"e.g. 12 pallets, 9,000 kg\"",
-      "placeholder=\"p. ex. 12 palettes, 9 000 kg\""
-    ],
-    [
-      "Company <span class=\"opt\">",
-      "Entreprise <span class=\"opt\">"
-    ],
-    [
       ">Your name<",
       ">Votre nom<"
-    ],
-    [
-      ">Email or phone<",
-      ">Courriel ou téléphone<"
-    ],
-    [
-      "Notes <span",
-      "Remarques <span"
-    ],
-    [
-      "placeholder=\"Dock hours, tailgate, special handling…\"",
-      "placeholder=\"Heures du quai, hayon, manutention particulière…\""
-    ],
-    [
-      "                Send request\n",
-      "                Envoyer la demande\n"
-    ],
-    [
-      "Reply by the next business day.",
-      "Réponse d’ici le jour ouvrable suivant."
-    ],
-    [
-      "Thank you. We'll be in touch by the next business day.",
-      "Merci. Nous vous répondrons d’ici le jour ouvrable suivant."
-    ],
-    [
-      ">Send another<",
-      ">Envoyer une autre demande<"
     ],
     [
       "© 2026 Que-Canus Inc. · Incorporated in Québec, June 27, 1986",
@@ -470,14 +778,6 @@
       "Courtage en transport et solutions de transport au Canada et aux États-Unis, à partir de <span class=\"nowrap\">Saint-Lazare</span>, au Québec, depuis 1986."
     ],
     [
-      "<option>Full truckload (FTL)</option>",
-      "<option>Charge complète (FTL)</option>"
-    ],
-    [
-      "<option>Less than truckload (LTL)</option>",
-      "<option>Charge partielle (LTL)</option>"
-    ],
-    [
       "alt=\"Dry van trailer\"",
       "alt=\"Remorque fermée (dry van)\""
     ],
@@ -720,10 +1020,6 @@
     [
       "\"name\": \"Specialized and oversized freight\"",
       "\"name\": \"Fret spécialisé et hors normes\""
-    ],
-    [
-      "aria-label=\"Quote request\"",
-      "aria-label=\"Demande de soumission\""
     ],
     [
       "<dt>Canadian domestic freight</dt><dd>Shipments within Canada, coordinated from our Quebec base.</dd>",

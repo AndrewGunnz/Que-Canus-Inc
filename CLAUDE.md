@@ -10,7 +10,8 @@ which first runs `node tools/build-site.mjs && node tools/build-team.mjs` (`wran
 | Services | `/services/` | `/fr/services/` |
 | How we work (process + approach) | `/how-we-work/` | `/fr/notre-facon-de-faire/` |
 | Meet the team (team + company) | `/about/` | `/fr/a-propos/` |
-| Contact (quote form) | `/contact/` | `/fr/contact/` |
+| Request a quote (12-question questionnaire) | `/quote/` | `/fr/soumission/` |
+| Contact (general inquiries) | `/contact/` | `/fr/contact/` |
 
 ```
 src/layout.html          shared head, header, footer, cookie pop-up (placeholders {{…}})
@@ -18,7 +19,9 @@ src/pages/<key>.html     each page's content, English only
 src/partials/cta.html    "Request a quote" band added to content pages
 content/translations.json  ordered [English, French] phrase pairs for the French pages
 content/team.json        team profiles (EN + FR)
-tools/build-site.mjs     builds all 10 pages; page titles/descriptions/URLs live here
+tools/build-site.mjs     builds all 12 pages; page titles/descriptions/URLs live here
+quote.js                 the quote questionnaire (one question at a time, review, submit); /quote/ only
+worker/index.js          Cloudflare Worker: POST /api/quote, POST /api/contact, GET /api/turnstile-config
 _redirects               301s for retired URLs (/process/, /approach/ and FR twins)
 tools/build-team.mjs     writes the team section into the About pages
 */index.html             GENERATED: never edit by hand; edit src/ and rebuild
@@ -110,4 +113,11 @@ Premium, distinctive, production quality. Never generic or "AI-made".
   `file://` will not load the CSS or assets.
 - **Deploy hygiene:** anything that isn't site content (tooling, docs, `.claude/`) must be listed in
   `.assetsignore` so it never deploys publicly.
-- **Quote form:** it has no backend yet (see the TODO in `main.js`).
+- **Quote questionnaire and contact form:** both post to the Worker (`worker/index.js`), which checks
+  same-origin, a honeypot, the rate limit and (when configured) Turnstile, validates every answer,
+  drops duplicate submissions and emails the team through Resend. Urgent pickups (24 h / 48 h) are
+  flagged in the subject. Sending only works once these are set in Cloudflare (Workers & Pages >
+  que-canus-inc > Settings > Variables and Secrets): `RESEND_API_KEY` (secret), `QUOTE_FROM`,
+  `QUOTE_TO`, optional `CONTACT_TO`, `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` (secret). Until then the
+  forms say so honestly instead of pretending to send. Questionnaire JS strings (errors, progress,
+  province/state names) live in `quote.js` in EN and FR; all page text goes through `translations.json`.
