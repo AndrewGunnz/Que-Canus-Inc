@@ -34,6 +34,14 @@ function pick(field, lang, who) {
   return v;
 }
 
+// Year the person joined (shown as "With Que-Canus since 1986"), so the page never goes stale.
+function since(m, who) {
+  if (!Number.isInteger(m.since) || m.since < 1900 || m.since > 2100) {
+    throw new Error(`team.json: ${who} needs "since" as a four-digit year`);
+  }
+  return String(m.since);
+}
+
 function render(lang, assets) {
   const cards = data.members.map((m, i) => {
     const who = m.name || `member #${i + 1}`;
@@ -54,7 +62,7 @@ function render(lang, assets) {
             ${photo}
             <h2 class="member__name">${esc(m.name)}</h2>
             <p class="member__role">${esc(pick(m.role, lang, who))}</p>
-            <p class="member__tenure">${keepName(`${esc(pick(m.tenure, lang, who))} ${esc(pick(data.tenureSuffix, lang, "tenureSuffix"))}`)}</p>
+            <p class="member__tenure">${keepName(esc(pick(data.tenureLabel, lang, "tenureLabel").replace("{year}", since(m, who))))}</p>
             <p class="member__desc">${keepName(esc(pick(m.description, lang, who)))}</p>
           </li>`;
   });

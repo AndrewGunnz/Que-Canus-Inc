@@ -1,5 +1,5 @@
 {
-  "_howto": "Edit profiles here, then run: node tools/build-team.mjs  (Cloudflare also runs it on every deploy). 'photo' is a file in assets/team/ or null for an initials placeholder. Order here = order on the page.",
+  "_howto": "Edit profiles here, then run: node tools/build-team.mjs  (Cloudflare also runs it on every deploy). 'photo' is a file in assets/team/ or null for an initials placeholder. Order here = order on the page. 'since' is the year the person joined; the page shows it via 'tenureLabel', so it never needs a yearly update.",
   "heading": {
     "en": "Real people. Real expertise. Real accountability.",
     "fr": "De vraies personnes. Une expertise réelle. Une responsabilité assumée."
@@ -8,9 +8,9 @@
     "en": "Meet the people who keep your business moving.",
     "fr": "Voici les gens qui font avancer votre entreprise."
   },
-  "tenureSuffix": {
-    "en": "with Que-Canus",
-    "fr": "chez Que-Canus"
+  "tenureLabel": {
+    "en": "With Que-Canus since {year}",
+    "fr": "Chez Que-Canus depuis {year}"
   },
   "members": [
     {
@@ -20,10 +20,7 @@
         "en": "Owner",
         "fr": "Propriétaire"
       },
-      "tenure": {
-        "en": "40 years",
-        "fr": "40 ans"
-      },
+      "since": 1986,
       "description": {
         "en": "President",
         "fr": "Président"
@@ -36,10 +33,7 @@
         "en": "Owner",
         "fr": "Propriétaire"
       },
-      "tenure": {
-        "en": "24 years, 7 months",
-        "fr": "24 ans et 7 mois"
-      },
+      "since": 2001,
       "description": {
         "en": "Vice President, Operations & Pricing",
         "fr": "Vice-président, opérations et tarification"
@@ -52,10 +46,7 @@
         "en": "Accounts Payable & Receivable",
         "fr": "Comptes fournisseurs et clients"
       },
-      "tenure": {
-        "en": "15 years",
-        "fr": "15 ans"
-      },
+      "since": 2011,
       "description": {
         "en": "Manages accounts payable and receivable.",
         "fr": "Gère les comptes fournisseurs et les comptes clients."
@@ -68,10 +59,7 @@
         "en": "Logistics Coordinator",
         "fr": "Coordination logistique"
       },
-      "tenure": {
-        "en": "3 years, 11 months",
-        "fr": "3 ans et 11 mois"
-      },
+      "since": 2022,
       "description": {
         "en": "Coordinates truck shipments and supports day-to-day freight operations.",
         "fr": "Coordonne les expéditions par camion et appuie les opérations de transport au quotidien."
@@ -84,10 +72,7 @@
         "en": "Invoicing, Pricing & Sales",
         "fr": "Facturation, tarification et ventes"
       },
-      "tenure": {
-        "en": "36 years",
-        "fr": "36 ans"
-      },
+      "since": 1990,
       "description": {
         "en": "Handles customer invoicing, prepares pricing, and supports freight sales.",
         "fr": "S’occupe de la facturation aux clients, prépare les prix et appuie les ventes de transport."
