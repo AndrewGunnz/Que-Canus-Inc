@@ -1,5 +1,5 @@
 {
-  "_howto": "Edit profiles here, then run: node tools/build-team.mjs  (Cloudflare also runs it on every deploy). 'photo' is a file in assets/team/ or null for an initials placeholder. Order here = order on the page. 'since' is the year the person joined; the page shows it via 'tenureLabel', so it never needs a yearly update.",
+  "_howto": "Edit profiles here, then run: node tools/build-team.mjs  (Cloudflare also runs it on every deploy). 'photo' is a file in assets/team/ or null for an initials placeholder. Order here = order on the page. 'since' is the year the person joined; the page shows it via 'tenureLabel', so it never needs a yearly update. Optional 'zoomTitles' lists the titles shown on separate lines under the name in the enlarged photo (otherwise the role is shown).",
   "heading": {
     "en": "Real people. Real expertise. Real accountability.",
     "fr": "De vraies personnes. Une expertise réelle. Une responsabilité assumée."
@@ -21,6 +21,16 @@
         "fr": "Propriétaire"
       },
       "since": 1986,
+      "zoomTitles": {
+        "en": [
+          "Owner",
+          "President"
+        ],
+        "fr": [
+          "Propriétaire",
+          "Président"
+        ]
+      },
       "description": {
         "en": "President",
         "fr": "Président"
@@ -34,6 +44,16 @@
         "fr": "Propriétaire"
       },
       "since": 2001,
+      "zoomTitles": {
+        "en": [
+          "Owner",
+          "Vice President"
+        ],
+        "fr": [
+          "Propriétaire",
+          "Vice-président"
+        ]
+      },
       "description": {
         "en": "Vice President, Operations & Pricing",
         "fr": "Vice-président, opérations et tarification"

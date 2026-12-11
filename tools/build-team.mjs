@@ -58,7 +58,9 @@ function render(lang, assets) {
     } else {
       photo = `<div class="member__photo member__photo--initials" aria-hidden="true"><span>${esc(initials(m.name))}</span></div>`;
     }
-    return `          <li class="member" data-reveal style="--i:${i}">
+    // Titles for the enlarged photo, one per line (main.js reads data-zoom-titles); defaults to the role
+    const zoomTitles = m.zoomTitles ? ` data-zoom-titles="${esc(pick(m.zoomTitles, lang, who).join("|"))}"` : "";
+    return `          <li class="member"${zoomTitles} data-reveal style="--i:${i}">
             ${photo}
             <h2 class="member__name">${esc(m.name)}</h2>
             <p class="member__role">${esc(pick(m.role, lang, who))}</p>

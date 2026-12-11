@@ -82,51 +82,428 @@
   </header>
 
   <main id="main">
-    <!-- ============ Contact: general inquiries, same guided format as the quote (driven by /questionnaire.js) ============ -->
-    <section class="qf" aria-labelledby="qf-title">
-      <div class="qf__top">
-        <div class="wrap qf__top-inner">
-          <h1 class="qf__title" id="qf-title">Parlez à notre équipe</h1>
-          <p class="qf__count" aria-hidden="true"><span data-qf-count>Question 1 sur 4</span><span class="qf__pct" data-qf-pct>0%</span></p>
+    <!-- ============ Contact: one guided questionnaire. The first answer picks the path:
+         a general inquiry (the contact questions), a freight quote (the same 12 questions as /quote/,
+         from src/partials/quote-steps.html) or a carrier application (src/partials/carrier-steps.html;
+         /contact/#carrier opens it directly). Driven by /questionnaire.js. ============ -->
+    <section class="team-hero page-hero" style="--hero-end: var(--ink-0)" aria-labelledby="contact-title">
+        <div class="team-hero__bg" aria-hidden="true">
+          <svg class="team-hero__planes" viewBox="0 0 1440 350" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <linearGradient id="th-pane-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c3e3" stop-opacity="0.11"/><stop offset="1" stop-color="#a9c3e3" stop-opacity="0"/></linearGradient>
+              <linearGradient id="th-pane-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.07"/><stop offset="0.6" stop-color="#ffffff" stop-opacity="0.01"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="th-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0.28" stop-color="#000"/><stop offset="0.62" stop-color="#fff"/></linearGradient>
+              <mask id="th-mask"><rect width="1440" height="350" fill="url(#th-fade)"/></mask>
+            </defs>
+            <g mask="url(#th-mask)">
+              <polygon points="820,0 1060,0 930,350 690,350" fill="url(#th-pane-a)"/>
+              <polygon points="1060,0 1240,0 1150,350 930,350" fill="url(#th-pane-b)"/>
+              <polygon points="1240,0 1440,0 1440,350 1150,350" fill="url(#th-pane-a)" opacity="0.6"/>
+              <g fill="none" stroke="#a9c3e3" stroke-opacity="0.14" stroke-width="1">
+                <line x1="1060" y1="0" x2="930" y2="350"/><line x1="1240" y1="0" x2="1150" y2="350"/>
+                <line x1="820" y1="0" x2="690" y2="350"/><line x1="690" y1="232" x2="1440" y2="196"/>
+              </g>
+            </g>
+          </svg>
+          <span class="team-hero__sheen"></span>
+          <span class="team-hero__horizon"></span>
         </div>
+      <div class="wrap team-hero__inner">
+        <div class="section-head">
+          <h1 class="display h2" id="contact-title"><span data-hero="default">Parlez à notre équipe.</span><span data-hero="carrier" hidden>Devenir un transporteur partenaire.</span></h1>
+          <p class="lede"><span data-hero="default">Des questions sur un envoi, un trajet ou sur la façon de travailler avec Que-Canus? Écrivez-nous et nous vous répondrons.</span><span data-hero="carrier" hidden>Joignez-vous au réseau de transporteurs de Que-Canus et bâtissez une relation d’affaires durable avec un courtier en transport qui valorise la fiabilité, le professionnalisme et la réussite mutuelle.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="qf" aria-label="Questionnaire">
+      <div class="qf__top">
         <div class="qf__track" role="progressbar" aria-label="Progression du questionnaire" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="qf__fill" data-qf-fill></span></div>
       </div>
       <p class="sr-only" aria-live="polite" data-qf-live></p>
 
       <div class="wrap qf__body">
+        <p class="qf-meter" aria-hidden="true"><span class="qf-meter__pct" data-qf-pct>0%</span><span class="qf-meter__count" data-qf-count>Question 1</span></p>
         <noscript><p class="qf__noscript">Ce formulaire nécessite JavaScript pour envoyer votre message.</p></noscript>
 
         <form class="qf__form" id="qf" data-kind="contact" action="/api/contact" method="post" novalidate hidden>
           <div class="qf__hp" aria-hidden="true"><label>Laissez ce champ vide <input name="website" tabindex="-1" autocomplete="off"></label></div>
 
           <div class="qf__stage" data-qf-stage>
+            <!-- First question: which path -->
+            <fieldset class="qf-step" data-qf-gate data-summary="Sujet">
+              <legend><span class="qf-step__n">1</span><span class="qf-step__q" tabindex="-1">De quoi aimeriez-vous parler?</span></legend>
+              <div class="qf-opts qf-opts--paths">
+                <label class="qf-opt qf-opt--path"><input type="radio" name="topic" value="contact" required data-advance><span class="qf-opt__key" aria-hidden="true">A</span><span class="qf-opt__body"><span class="qf-opt__label">J’aimerais parler à un membre de l’équipe</span><span class="qf-opt__desc">Pour les demandes générales, les questions ou les occasions d’affaires.</span></span></label>
+                <label class="qf-opt qf-opt--path"><input type="radio" name="topic" value="quote" data-advance><span class="qf-opt__key" aria-hidden="true">B</span><span class="qf-opt__body"><span class="qf-opt__label">J’ai besoin d’une soumission de transport</span><span class="qf-opt__desc">Pour les clients qui recherchent des services de transport de marchandises et des prix.</span></span></label>
+                <label class="qf-opt qf-opt--path"><input type="radio" name="topic" value="carrier" data-advance><span class="qf-opt__key" aria-hidden="true">C</span><span class="qf-opt__body"><span class="qf-opt__label">J’aimerais devenir un transporteur partenaire</span><span class="qf-opt__desc">Pour les propriétaires-exploitants et les entreprises de camionnage qui souhaitent transporter des marchandises avec Que-Canus.</span></span></label>
+              </div>
+              <p class="qf-err" data-err="topic"></p>
+            </fieldset>
+
+            <!-- Path 1: general inquiry -->
+            <div class="qf-path" data-path="contact">
             <fieldset class="qf-step" data-summary="Nom">
-              <legend><span class="qf-step__n">1</span><span class="qf-step__q" tabindex="-1">Quel est votre nom?</span></legend>
-              <div class="qf-field qf-field--full"><label for="qc-name">Nom complet</label><input class="qf-input" id="qc-name" name="name" required maxlength="120" autocomplete="name"><p class="qf-err" data-err="name"></p></div>
+              <legend><span class="qf-step__n">2</span><span class="qf-step__q" tabindex="-1">Quel est votre nom?</span></legend>
+              <div class="qf-field qf-field--full"><label for="qc-name">Nom complet</label><input class="qf-input" id="qc-name" name="c_name" required maxlength="120" autocomplete="name"><p class="qf-err" data-err="c_name"></p></div>
             </fieldset>
 
             <fieldset class="qf-step" data-summary="Courriel">
-              <legend><span class="qf-step__n">2</span><span class="qf-step__q" tabindex="-1">Quelle est votre adresse courriel?</span></legend>
-              <div class="qf-field qf-field--full"><label for="qc-email">Adresse courriel</label><input class="qf-input" id="qc-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false"><p class="qf-err" data-err="email"></p></div>
+              <legend><span class="qf-step__n">3</span><span class="qf-step__q" tabindex="-1">Quelle est votre adresse courriel?</span></legend>
+              <div class="qf-field qf-field--full"><label for="qc-email">Adresse courriel</label><input class="qf-input" id="qc-email" name="c_email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false"><p class="qf-err" data-err="c_email"></p></div>
             </fieldset>
 
             <fieldset class="qf-step" data-summary="Téléphone">
-              <legend><span class="qf-step__n">3</span><span class="qf-step__q" tabindex="-1">À quel numéro pouvons-nous vous joindre?</span></legend>
-              <div class="qf-field qf-field--full"><label for="qc-phone">Telephone number <span class="qf-opt-tag">(facultatif)</span></label><input class="qf-input" id="qc-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel"><p class="qf-err" data-err="phone"></p></div>
+              <legend><span class="qf-step__n">4</span><span class="qf-step__q" tabindex="-1">À quel numéro pouvons-nous vous joindre?</span></legend>
+              <div class="qf-field qf-field--full"><label for="qc-phone">Telephone number <span class="qf-opt-tag">(facultatif)</span></label><input class="qf-input" id="qc-phone" name="c_phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel"><p class="qf-err" data-err="c_phone"></p></div>
             </fieldset>
 
             <fieldset class="qf-step" data-summary="Message">
-              <legend><span class="qf-step__n">4</span><span class="qf-step__q" tabindex="-1">Comment pouvons-nous vous aider?</span></legend>
-              <div class="qf-field qf-field--full"><label for="qc-message">Votre message</label><textarea class="qf-input" id="qc-message" name="message" rows="5" required maxlength="4000"></textarea><p class="qf-err" data-err="message"></p></div>
+              <legend><span class="qf-step__n">5</span><span class="qf-step__q" tabindex="-1">Comment pouvons-nous vous aider?</span></legend>
+              <div class="qf-field qf-field--full"><label for="qc-message">Votre message</label><textarea class="qf-input" id="qc-message" name="c_message" rows="5" required maxlength="4000"></textarea><p class="qf-err" data-err="c_message"></p></div>
+            </fieldset>
+            </div>
+
+            <!-- Path 2: freight quote (the same questions as /quote/) -->
+            <div class="qf-path" data-path="quote">
+            <!-- 1 -->
+            <fieldset class="qf-step" data-summary="Trajet">
+              <legend><span class="qf-step__n">1</span><span class="qf-step__q" tabindex="-1">Où expédiez-vous?</span></legend>
+              <div class="qf-opts">
+                <label class="qf-opt"><input type="radio" name="route" value="ca-ca" required data-advance><span class="qf-opt__key" aria-hidden="true">A</span><span class="qf-opt__label">Du Canada au Canada</span></label>
+                <label class="qf-opt"><input type="radio" name="route" value="ca-us" data-advance><span class="qf-opt__key" aria-hidden="true">B</span><span class="qf-opt__label">Du Canada aux États-Unis</span></label>
+                <label class="qf-opt"><input type="radio" name="route" value="us-ca" data-advance><span class="qf-opt__key" aria-hidden="true">C</span><span class="qf-opt__label">Des États-Unis au Canada</span></label>
+              </div>
+              <p class="qf-err" data-err="route"></p>
             </fieldset>
 
+            <!-- 2 -->
+            <fieldset class="qf-step" data-summary="Cueillette" data-place="pickup">
+              <legend><span class="qf-step__n">2</span><span class="qf-step__q" tabindex="-1">Où faisons-nous la cueillette de votre marchandise?</span></legend>
+              <p class="qf-country" data-qf-country></p>
+              <div class="qf-fields">
+                <div class="qf-field qf-field--wide"><label for="qf-pickup-city">Ville</label><input class="qf-input" id="qf-pickup-city" name="pickup_city" required maxlength="80" autocomplete="address-level2"><p class="qf-err" data-err="pickup_city"></p></div>
+                <div class="qf-field"><label for="qf-pickup-region" data-label-ca="Province" data-label-us="État">Province</label><select class="qf-input" id="qf-pickup-region" name="pickup_region" required autocomplete="address-level1"></select><p class="qf-err" data-err="pickup_region"></p></div>
+                <div class="qf-field"><label for="qf-pickup-postal"><span data-label-ca="Code postal" data-label-us="Code ZIP">Code postal</span> <span class="qf-opt-tag">(facultatif)</span></label><input class="qf-input" id="qf-pickup-postal" name="pickup_postal" maxlength="12" autocomplete="postal-code" autocapitalize="characters" spellcheck="false"><p class="qf-err" data-err="pickup_postal"></p></div>
+              </div>
+            </fieldset>
+
+            <!-- 3 -->
+            <fieldset class="qf-step" data-summary="Livraison" data-place="delivery">
+              <legend><span class="qf-step__n">3</span><span class="qf-step__q" tabindex="-1">Où livrons-nous votre marchandise?</span></legend>
+              <p class="qf-country" data-qf-country></p>
+              <div class="qf-fields">
+                <div class="qf-field qf-field--wide"><label for="qf-delivery-city">Ville</label><input class="qf-input" id="qf-delivery-city" name="delivery_city" required maxlength="80" autocomplete="off"><p class="qf-err" data-err="delivery_city"></p></div>
+                <div class="qf-field"><label for="qf-delivery-region" data-label-ca="Province" data-label-us="État">Province</label><select class="qf-input" id="qf-delivery-region" name="delivery_region" required autocomplete="off"></select><p class="qf-err" data-err="delivery_region"></p></div>
+                <div class="qf-field"><label for="qf-delivery-postal"><span data-label-ca="Code postal" data-label-us="Code ZIP">Code postal</span> <span class="qf-opt-tag">(facultatif)</span></label><input class="qf-input" id="qf-delivery-postal" name="delivery_postal" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="qf-err" data-err="delivery_postal"></p></div>
+              </div>
+            </fieldset>
+
+            <!-- 4 -->
+            <fieldset class="qf-step" data-summary="Service">
+              <legend><span class="qf-step__n">4</span><span class="qf-step__q" tabindex="-1">De quel type de service de transport avez-vous besoin?</span></legend>
+              <div class="qf-opts">
+                <label class="qf-opt"><input type="radio" name="service" value="ftl" required data-advance><span class="qf-opt__key" aria-hidden="true">A</span><span class="qf-opt__label">Charge complète (FTL)</span></label>
+                <label class="qf-opt"><input type="radio" name="service" value="ltl" data-advance><span class="qf-opt__key" aria-hidden="true">B</span><span class="qf-opt__label">Charge partielle (LTL)</span></label>
+                <label class="qf-opt"><input type="radio" name="service" value="unsure" data-advance><span class="qf-opt__key" aria-hidden="true">C</span><span class="qf-opt__label">Je ne sais pas, aidez-moi à choisir</span></label>
+              </div>
+              <p class="qf-err" data-err="service"></p>
+            </fieldset>
+
+            <!-- 5 -->
+            <fieldset class="qf-step" data-summary="Palettes">
+              <legend><span class="qf-step__n">5</span><span class="qf-step__q" tabindex="-1">Combien de palettes expédiez-vous?</span></legend>
+              <div class="qf-opts">
+                <label class="qf-opt"><input type="radio" name="pallets" value="count" required data-show="qf-pallet-count"><span class="qf-opt__key" aria-hidden="true">A</span><span class="qf-opt__label">Nombre de palettes</span></label>
+                <div class="qf-more" id="qf-pallet-count" hidden>
+                  <div class="qf-field qf-field--num"><label for="qf-pallet-count-input">Palettes</label><input class="qf-input" id="qf-pallet-count-input" name="pallet_count" type="number" inputmode="numeric" min="1" max="999" step="1"><p class="qf-err" data-err="pallet_count"></p></div>
+                </div>
+                <label class="qf-opt"><input type="radio" name="pallets" value="loose" data-advance><span class="qf-opt__key" aria-hidden="true">B</span><span class="qf-opt__label">Marchandise non palettisée</span></label>
+                <label class="qf-opt"><input type="radio" name="pallets" value="unsure" data-advance><span class="qf-opt__key" aria-hidden="true">C</span><span class="qf-opt__label">Je ne sais pas encore</span></label>
+              </div>
+              <p class="qf-err" data-err="pallets"></p>
+            </fieldset>
+
+            <!-- 6 -->
+            <fieldset class="qf-step" data-summary="Dimensions">
+              <legend><span class="qf-step__n">6</span><span class="qf-step__q" tabindex="-1">Quelles sont les dimensions approximatives de votre marchandise?</span></legend>
+              <input class="qf-ghost" type="radio" name="dims" value="known" tabindex="-1" aria-hidden="true">
+              <div class="qf-seg" role="radiogroup" aria-label="Unité">
+                <label><input type="radio" name="dim_unit" value="in" checked><span>Pouces</span></label>
+                <label><input type="radio" name="dim_unit" value="ft"><span>Pieds</span></label>
+                <label><input type="radio" name="dim_unit" value="cm"><span>Centimètres</span></label>
+              </div>
+              <div class="qf-dims" data-qf-dims></div>
+              <button class="qf-add" type="button" data-qf-add><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg>Ajouter un autre format</button>
+              <p class="qf-err" data-err="dims"></p>
+              <div class="qf-or"><span>ou</span></div>
+              <div class="qf-opts qf-opts--single">
+                <label class="qf-opt"><input type="radio" name="dims" value="unsure" data-advance><span class="qf-opt__key" aria-hidden="true">A</span><span class="qf-opt__label">Je ne sais pas encore</span></label>
+              </div>
+              <template id="qf-dim-row">
+                <div class="qf-dim">
+                  <p class="qf-dim__name"><span>Format</span> <span data-n></span></p>
+                  <div class="qf-dim__grid">
+                    <label class="qf-dim__cell"><span>Longueur</span><input class="qf-input" data-dim="l" type="number" inputmode="decimal" min="0" step="any"></label>
+                    <label class="qf-dim__cell"><span>Largeur</span><input class="qf-input" data-dim="w" type="number" inputmode="decimal" min="0" step="any"></label>
+                    <label class="qf-dim__cell"><span>Hauteur</span><input class="qf-input" data-dim="h" type="number" inputmode="decimal" min="0" step="any"></label>
+                    <label class="qf-dim__cell"><span>Quantité</span><input class="qf-input" data-dim="qty" type="number" inputmode="numeric" min="1" step="1"></label>
+                  </div>
+                  <button class="qf-dim__remove" type="button" data-qf-remove aria-label="Retirer ce format"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                </div>
+              </template>
+            </fieldset>
+
+            <!-- 7 -->
+            <fieldset class="qf-step" data-summary="Poids total">
+              <legend><span class="qf-step__n">7</span><span class="qf-step__q" tabindex="-1">Quel est le poids total approximatif de votre envoi?</span></legend>
+              <input class="qf-ghost" type="radio" name="weight" value="known" tabindex="-1" aria-hidden="true">
+              <div class="qf-weight">
+                <div class="qf-field qf-field--num"><label for="qf-weight-value">Poids approximatif</label><input class="qf-input" id="qf-weight-value" name="weight_value" type="number" inputmode="decimal" min="0" step="any"></div>
+                <div class="qf-seg" role="radiogroup" aria-label="Unité de poids">
+                  <label><input type="radio" name="weight_unit" value="lbs" checked><span>lb</span></label>
+                  <label><input type="radio" name="weight_unit" value="kg"><span>kg</span></label>
+                </div>
+              </div>
+              <p class="qf-err" data-err="weight"></p>
+              <div class="qf-or"><span>ou</span></div>
+              <div class="qf-opts qf-opts--single">
+                <label class="qf-opt"><input type="radio" name="weight" value="unsure" data-advance><span class="qf-opt__key" aria-hidden="true">A</span><span class="qf-opt__label">Je ne sais pas encore</span></label>
+              </div>
+            </fieldset>
+
+            <!-- 8 -->
+            <fieldset class="qf-step" data-summary="Marchandise">
+              <legend><span class="qf-step__n">8</span><span class="qf-step__q" tabindex="-1">Qu’expédiez-vous?</span></legend>
+              <div class="qf-field qf-field--full"><label for="qf-commodity">Brève description de la marchandise</label><textarea class="qf-input" id="qf-commodity" name="commodity" rows="3" maxlength="500" required></textarea><p class="qf-err" data-err="commodity"></p></div>
+            </fieldset>
+
+            <!-- 9 -->
+            <fieldset class="qf-step" data-summary="Moment de la cueillette">
+              <legend><span class="qf-step__n">9</span><span class="qf-step__q" tabindex="-1">Quand la cueillette doit-elle avoir lieu?</span></legend>
+              <div class="qf-opts">
+                <label class="qf-opt"><input type="radio" name="timing" value="24h" required data-advance><span class="qf-opt__key" aria-hidden="true">A</span><span class="qf-opt__label">D’ici 24 heures</span></label>
+                <label class="qf-opt"><input type="radio" name="timing" value="48h" data-advance><span class="qf-opt__key" aria-hidden="true">B</span><span class="qf-opt__label">D’ici 24 à 48 heures</span></label>
+                <label class="qf-opt"><input type="radio" name="timing" value="3-7d" data-advance><span class="qf-opt__key" aria-hidden="true">C</span><span class="qf-opt__label">D’ici 3 à 7 jours</span></label>
+                <label class="qf-opt"><input type="radio" name="timing" value="week" data-advance><span class="qf-opt__key" aria-hidden="true">D</span><span class="qf-opt__label">Dans plus d’une semaine</span></label>
+                <label class="qf-opt"><input type="radio" name="timing" value="date" data-show="qf-date"><span class="qf-opt__key" aria-hidden="true">E</span><span class="qf-opt__label">Date de cueillette précise</span></label>
+                <div class="qf-more" id="qf-date" hidden>
+                  <div class="qf-field qf-field--num"><label for="qf-date-input">Date de cueillette</label><input class="qf-input" id="qf-date-input" name="pickup_date" type="date"><p class="qf-err" data-err="pickup_date"></p></div>
+                </div>
+                <label class="qf-opt"><input type="radio" name="timing" value="pricing" data-advance><span class="qf-opt__key" aria-hidden="true">F</span><span class="qf-opt__label">Je veux seulement connaître les prix</span></label>
+              </div>
+              <p class="qf-err" data-err="timing"></p>
+            </fieldset>
+
+            <!-- 10 -->
+            <fieldset class="qf-step" data-summary="Exigences particulières">
+              <legend><span class="qf-step__n">10</span><span class="qf-step__q" tabindex="-1">Votre envoi comporte-t-il des exigences particulières?</span></legend>
+              <div class="qf-opts qf-opts--row">
+                <label class="qf-opt"><input type="radio" name="special" value="yes" required data-show="qf-special"><span class="qf-opt__key" aria-hidden="true">A</span><span class="qf-opt__label">Oui</span></label>
+                <label class="qf-opt"><input type="radio" name="special" value="no" data-advance><span class="qf-opt__key" aria-hidden="true">B</span><span class="qf-opt__label">Non</span></label>
+              </div>
+              <div class="qf-more" id="qf-special" hidden>
+                <div class="qf-field qf-field--full"><label for="qf-special-input">Instructions particulières, besoins en équipement ou autres détails</label><textarea class="qf-input" id="qf-special-input" name="special_notes" rows="3" maxlength="2000"></textarea><p class="qf-err" data-err="special_notes"></p></div>
+              </div>
+              <p class="qf-err" data-err="special"></p>
+            </fieldset>
+
+            <!-- 11 -->
+            <fieldset class="qf-step" data-summary="Coordonnées">
+              <legend><span class="qf-step__n">11</span><span class="qf-step__q" tabindex="-1">Pour qui préparons-nous cette soumission?</span></legend>
+              <div class="qf-fields">
+                <div class="qf-field"><label for="qf-first">Prénom</label><input class="qf-input" id="qf-first" name="first_name" required maxlength="60" autocomplete="given-name"><p class="qf-err" data-err="first_name"></p></div>
+                <div class="qf-field"><label for="qf-last">Nom</label><input class="qf-input" id="qf-last" name="last_name" required maxlength="60" autocomplete="family-name"><p class="qf-err" data-err="last_name"></p></div>
+                <div class="qf-field"><label for="qf-company">Nom de l’entreprise <span class="qf-opt-tag">(facultatif)</span></label><input class="qf-input" id="qf-company" name="company" maxlength="120" autocomplete="organization"></div>
+                <div class="qf-field"><label for="qf-email">Adresse courriel</label><input class="qf-input" id="qf-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false"><p class="qf-err" data-err="email"></p></div>
+              </div>
+            </fieldset>
+
+            <!-- 12 -->
+            <fieldset class="qf-step" data-summary="Mode de communication">
+              <legend><span class="qf-step__n">12</span><span class="qf-step__q" tabindex="-1">Comment préférez-vous être joint?</span></legend>
+              <div class="qf-opts">
+                <label class="qf-opt"><input type="radio" name="contact_pref" value="email" required data-advance><span class="qf-opt__key" aria-hidden="true">A</span><span class="qf-opt__label">Courriel</span></label>
+                <label class="qf-opt"><input type="radio" name="contact_pref" value="phone" data-show="qf-phone"><span class="qf-opt__key" aria-hidden="true">B</span><span class="qf-opt__label">Téléphone</span></label>
+                <label class="qf-opt"><input type="radio" name="contact_pref" value="either" data-show="qf-phone"><span class="qf-opt__key" aria-hidden="true">C</span><span class="qf-opt__label">L’un ou l’autre</span></label>
+              </div>
+              <div class="qf-more" id="qf-phone" hidden>
+                <div class="qf-field qf-field--num"><label for="qf-phone-input">Numéro de téléphone</label><input class="qf-input" id="qf-phone-input" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel"><p class="qf-err" data-err="phone"></p></div>
+              </div>
+              <p class="qf-err" data-err="contact_pref"></p>
+            </fieldset>
+            </div>
+
+            <!-- Path 3: carrier partnership application (src/partials/carrier-steps.html) -->
+            <div class="qf-path" data-path="carrier">
+            <!-- Carrier partnership questionnaire (12 questions). Used inside /contact/ (option C, and /contact/#carrier
+                 from How we work). Field names start with cr_; questionnaire.js sends them without the prefix. -->
+            <!-- 1 -->
+            <fieldset class="qf-step" data-summary="Entreprise">
+              <legend><span class="qf-step__n">1</span><span class="qf-step__q" tabindex="-1">Parlez-nous de votre entreprise.</span></legend>
+              <div class="qf-fields">
+                <div class="qf-field qf-field--wide"><label for="qf-cr-legal">Raison sociale</label><input class="qf-input" id="qf-cr-legal" name="cr_legal_name" required maxlength="160" autocomplete="organization"><p class="qf-err" data-err="cr_legal_name"></p></div>
+                <div class="qf-field"><label for="qf-cr-operating">Nom commercial <span class="qf-opt-tag">(s’il est différent)</span></label><input class="qf-input" id="qf-cr-operating" name="cr_operating_name" maxlength="160"></div>
+                <div class="qf-field"><label for="qf-cr-website">Site Web de l’entreprise <span class="qf-opt-tag">(facultatif)</span></label><input class="qf-input" id="qf-cr-website" name="cr_company_website" maxlength="200" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="exemple.com"><p class="qf-err" data-err="cr_company_website"></p></div>
+              </div>
+            </fieldset>
+
+            <!-- 2 -->
+            <fieldset class="qf-step" data-summary="Emplacement" data-cr-place>
+              <legend><span class="qf-step__n">2</span><span class="qf-step__q" tabindex="-1">Où votre entreprise est-elle située?</span></legend>
+              <div class="qf-seg" role="radiogroup" aria-label="Pays">
+                <label><input type="radio" name="cr_country" value="CA" required><span>Canada</span></label>
+                <label><input type="radio" name="cr_country" value="US"><span>États-Unis</span></label>
+              </div>
+              <p class="qf-err" data-err="cr_country"></p>
+              <div class="qf-fields">
+                <div class="qf-field qf-field--wide"><label for="qf-cr-street">Adresse municipale</label><input class="qf-input" id="qf-cr-street" name="cr_street" required maxlength="160" autocomplete="street-address"><p class="qf-err" data-err="cr_street"></p></div>
+                <div class="qf-field qf-field--wide"><label for="qf-cr-city">Ville</label><input class="qf-input" id="qf-cr-city" name="cr_city" required maxlength="80" autocomplete="address-level2"><p class="qf-err" data-err="cr_city"></p></div>
+                <div class="qf-field"><label for="qf-cr-region" data-label-ca="Province" data-label-us="État">Province ou État</label><select class="qf-input" id="qf-cr-region" name="cr_region" required autocomplete="address-level1"></select><p class="qf-err" data-err="cr_region"></p></div>
+                <div class="qf-field"><label for="qf-cr-postal" data-label-ca="Code postal" data-label-us="Code ZIP">Code postal ou ZIP</label><input class="qf-input" id="qf-cr-postal" name="cr_postal" required maxlength="12" autocomplete="postal-code" autocapitalize="characters" spellcheck="false"><p class="qf-err" data-err="cr_postal"></p></div>
+              </div>
+            </fieldset>
+
+            <!-- 3 -->
+            <fieldset class="qf-step" data-summary="Type de transporteur">
+              <legend><span class="qf-step__n">3</span><span class="qf-step__q" tabindex="-1">Quel type de transporteur êtes-vous?</span></legend>
+              <div class="qf-opts">
+                <label class="qf-opt"><input type="radio" name="cr_type" value="owner" required data-advance><span class="qf-opt__key" aria-hidden="true">A</span><span class="qf-opt__label">Propriétaire-exploitant indépendant</span></label>
+                <label class="qf-opt"><input type="radio" name="cr_type" value="company" data-advance><span class="qf-opt__key" aria-hidden="true">B</span><span class="qf-opt__label">Entreprise de camionnage</span></label>
+                <label class="qf-opt"><input type="radio" name="cr_type" value="other" data-show="qf-cr-type-more"><span class="qf-opt__key" aria-hidden="true">C</span><span class="qf-opt__label">Autre</span></label>
+              </div>
+              <div class="qf-more" id="qf-cr-type-more" hidden>
+                <div class="qf-field qf-field--full"><label for="qf-cr-type-other">Veuillez décrire votre exploitation</label><input class="qf-input" id="qf-cr-type-other" name="cr_type_other" required maxlength="120"><p class="qf-err" data-err="cr_type_other"></p></div>
+              </div>
+              <p class="qf-err" data-err="cr_type"></p>
+            </fieldset>
+
+            <!-- 4: the fields shown and required follow the company's country (question 2) and territory (question 5) -->
+            <fieldset class="qf-step" data-summary="Immatriculation" data-cr-reg>
+              <legend><span class="qf-step__n">4</span><span class="qf-step__q" tabindex="-1">Quels sont vos numéros d’immatriculation de transporteur?</span></legend>
+              <div class="qf-fields qf-fields--stack">
+                <div class="qf-field" data-reg="ca"><label for="qf-cr-reg-ca"><span class="qf-lbl">Numéro d’immatriculation de transporteur canadien</span> <span class="qf-opt-tag" data-reg-tag>(s’il y a lieu)</span><span class="qf-hint-text">CCS (NSC), CVOR ou l’équivalent provincial applicable</span></label><input class="qf-input" id="qf-cr-reg-ca" name="cr_reg_ca" maxlength="40" autocapitalize="characters" spellcheck="false" data-sum><p class="qf-err" data-err="cr_reg_ca"></p></div>
+                <div class="qf-field" data-reg="us"><label for="qf-cr-usdot"><span class="qf-lbl">Numéro USDOT</span> <span class="qf-opt-tag" data-reg-tag>(s’il y a lieu)</span></label><input class="qf-input" id="qf-cr-usdot" name="cr_usdot" maxlength="40" inputmode="numeric" spellcheck="false" data-sum><p class="qf-err" data-err="cr_usdot"></p></div>
+                <div class="qf-field" data-reg="us"><label for="qf-cr-mc"><span class="qf-lbl">Numéro MC</span> <span class="qf-opt-tag">(s’il y a lieu)</span></label><input class="qf-input" id="qf-cr-mc" name="cr_mc" maxlength="40" autocapitalize="characters" spellcheck="false" data-sum><p class="qf-err" data-err="cr_mc"></p></div>
+              </div>
+            </fieldset>
+
+            <!-- 5 -->
+            <fieldset class="qf-step" data-summary="Territoire d’exploitation">
+              <legend><span class="qf-step__n">5</span><span class="qf-step__q" tabindex="-1">Où exercez-vous vos activités?</span></legend>
+              <p class="qf-step__help">Choisissez toutes les réponses qui s’appliquent.</p>
+              <div class="qf-opts" data-pick="cr_territory">
+                <label class="qf-opt"><input type="checkbox" name="cr_territory" value="ca"><span class="qf-opt__key" aria-hidden="true">A</span><span class="qf-opt__label">Au Canada</span></label>
+                <label class="qf-opt"><input type="checkbox" name="cr_territory" value="us"><span class="qf-opt__key" aria-hidden="true">B</span><span class="qf-opt__label">Aux États-Unis</span></label>
+                <label class="qf-opt"><input type="checkbox" name="cr_territory" value="cross"><span class="qf-opt__key" aria-hidden="true">C</span><span class="qf-opt__label">Transfrontalier entre le Canada et les États-Unis</span></label>
+              </div>
+              <p class="qf-err" data-err="cr_territory"></p>
+            </fieldset>
+
+            <!-- 6 -->
+            <fieldset class="qf-step" data-summary="Équipement">
+              <legend><span class="qf-step__n">6</span><span class="qf-step__q" tabindex="-1">Quel équipement exploitez-vous?</span></legend>
+              <p class="qf-step__help">Choisissez toutes les réponses qui s’appliquent.</p>
+              <div class="qf-opts qf-opts--grid" data-pick="cr_equipment">
+                <label class="qf-opt"><input type="checkbox" name="cr_equipment" value="dryvan"><span class="qf-opt__key" aria-hidden="true">A</span><span class="qf-opt__label">Remorque fermée (dry van)</span></label>
+                <label class="qf-opt"><input type="checkbox" name="cr_equipment" value="flatbed"><span class="qf-opt__key" aria-hidden="true">B</span><span class="qf-opt__label">Plateforme (flatbed)</span></label>
+                <label class="qf-opt"><input type="checkbox" name="cr_equipment" value="rolltite"><span class="qf-opt__key" aria-hidden="true">C</span><span class="qf-opt__label">Roll-Tite</span></label>
+                <label class="qf-opt"><input type="checkbox" name="cr_equipment" value="racktarp"><span class="qf-opt__key" aria-hidden="true">D</span><span class="qf-opt__label">Plateforme avec ridelles et bâche (rack &amp; tarp)</span></label>
+                <label class="qf-opt"><input type="checkbox" name="cr_equipment" value="stepdeck"><span class="qf-opt__key" aria-hidden="true">E</span><span class="qf-opt__label">Plateforme surbaissée (step deck)</span></label>
+                <label class="qf-opt"><input type="checkbox" name="cr_equipment" value="lowpro"><span class="qf-opt__key" aria-hidden="true">F</span><span class="qf-opt__label">Plateforme à profil bas (low pro)</span></label>
+                <label class="qf-opt"><input type="checkbox" name="cr_equipment" value="rgn"><span class="qf-opt__key" aria-hidden="true">G</span><span class="qf-opt__label">RGN (col de cygne amovible)</span></label>
+                <label class="qf-opt"><input type="checkbox" name="cr_equipment" value="doubledrop"><span class="qf-opt__key" aria-hidden="true">H</span><span class="qf-opt__label">Remorque à double surbaissement (double drop)</span></label>
+                <label class="qf-opt"><input type="checkbox" name="cr_equipment" value="reefer"><span class="qf-opt__key" aria-hidden="true">I</span><span class="qf-opt__label">Remorque réfrigérée</span></label>
+                <label class="qf-opt"><input type="checkbox" name="cr_equipment" value="other" data-show="qf-cr-equip-more"><span class="qf-opt__key" aria-hidden="true">J</span><span class="qf-opt__label">Autre</span></label>
+              </div>
+              <div class="qf-more" id="qf-cr-equip-more" hidden>
+                <div class="qf-field qf-field--full"><label for="qf-cr-equip-other">Autre équipement</label><input class="qf-input" id="qf-cr-equip-other" name="cr_equipment_other" required maxlength="120"><p class="qf-err" data-err="cr_equipment_other"></p></div>
+              </div>
+              <p class="qf-err" data-err="cr_equipment"></p>
+            </fieldset>
+
+            <!-- 7 -->
+            <fieldset class="qf-step" data-summary="Taille du parc">
+              <legend><span class="qf-step__n">7</span><span class="qf-step__q" tabindex="-1">Quelle est la taille de votre parc de camions?</span></legend>
+              <div class="qf-opts qf-opts--grid">
+                <label class="qf-opt"><input type="radio" name="cr_fleet" value="1" required data-advance><span class="qf-opt__key" aria-hidden="true">A</span><span class="qf-opt__label">1 camion</span></label>
+                <label class="qf-opt"><input type="radio" name="cr_fleet" value="2-5" data-advance><span class="qf-opt__key" aria-hidden="true">B</span><span class="qf-opt__label">2 à 5 camions</span></label>
+                <label class="qf-opt"><input type="radio" name="cr_fleet" value="6-20" data-advance><span class="qf-opt__key" aria-hidden="true">C</span><span class="qf-opt__label">6 à 20 camions</span></label>
+                <label class="qf-opt"><input type="radio" name="cr_fleet" value="21-50" data-advance><span class="qf-opt__key" aria-hidden="true">D</span><span class="qf-opt__label">21 à 50 camions</span></label>
+                <label class="qf-opt"><input type="radio" name="cr_fleet" value="51-100" data-advance><span class="qf-opt__key" aria-hidden="true">E</span><span class="qf-opt__label">51 à 100 camions</span></label>
+                <label class="qf-opt"><input type="radio" name="cr_fleet" value="100+" data-advance><span class="qf-opt__key" aria-hidden="true">F</span><span class="qf-opt__label">Plus de 100 camions</span></label>
+              </div>
+              <p class="qf-err" data-err="cr_fleet"></p>
+            </fieldset>
+
+            <!-- 8 -->
+            <fieldset class="qf-step" data-summary="Trajets privilégiés">
+              <legend><span class="qf-step__n">8</span><span class="qf-step__q" tabindex="-1">Quels sont vos trajets de transport privilégiés?</span></legend>
+              <div class="qf-field qf-field--full"><label for="qf-cr-lanes">Itinéraires privilégiés, couverture géographique et destinations régulières</label><textarea class="qf-input" id="qf-cr-lanes" name="cr_lanes" rows="4" required maxlength="2000"></textarea><p class="qf-err" data-err="cr_lanes"></p></div>
+            </fieldset>
+
+            <!-- 9 -->
+            <fieldset class="qf-step" data-summary="Assurance">
+              <legend><span class="qf-step__n">9</span><span class="qf-step__q" tabindex="-1">Parlez-nous de votre couverture d’assurance.</span></legend>
+              <div class="qf-seg" role="radiogroup" aria-label="Devise">
+                <label><input type="radio" name="cr_currency" value="CAD" checked><span>CAD</span></label>
+                <label><input type="radio" name="cr_currency" value="USD"><span>USD</span></label>
+              </div>
+              <div class="qf-fields">
+                <div class="qf-field"><label for="qf-cr-cargo"><span class="qf-lbl">Montant de l’assurance des marchandises</span></label><input class="qf-input" id="qf-cr-cargo" name="cr_cargo_amount" type="number" inputmode="decimal" min="1" step="any" required data-sum><p class="qf-err" data-err="cr_cargo_amount"></p></div>
+                <div class="qf-field"><label for="qf-cr-liability"><span class="qf-lbl">Montant de l’assurance responsabilité civile commerciale</span></label><input class="qf-input" id="qf-cr-liability" name="cr_liability_amount" type="number" inputmode="decimal" min="1" step="any" required data-sum><p class="qf-err" data-err="cr_liability_amount"></p></div>
+                <div class="qf-field qf-field--wide"><label for="qf-cr-insurer"><span class="qf-lbl">Assureur</span></label><input class="qf-input" id="qf-cr-insurer" name="cr_insurer" required maxlength="120" data-sum><p class="qf-err" data-err="cr_insurer"></p></div>
+              </div>
+            </fieldset>
+
+            <!-- 10 -->
+            <fieldset class="qf-step" data-summary="Dossier de transporteur">
+              <legend><span class="qf-step__n">10</span><span class="qf-step__q" tabindex="-1">Avez-vous un dossier de transporteur prêt à soumettre?</span></legend>
+              <div class="qf-opts qf-opts--row">
+                <label class="qf-opt"><input type="radio" name="cr_package" value="yes" required data-show="qf-cr-docs"><span class="qf-opt__key" aria-hidden="true">A</span><span class="qf-opt__label">Oui</span></label>
+                <label class="qf-opt"><input type="radio" name="cr_package" value="later" data-advance><span class="qf-opt__key" aria-hidden="true">B</span><span class="qf-opt__label">Non, je pourrai le fournir plus tard</span></label>
+              </div>
+              <div class="qf-more qf-docs" id="qf-cr-docs" hidden>
+                <p class="qf-docs__note">Fichiers PDF seulement, jusqu’à 5 Mo chacun. Vos documents sont transmis directement à notre équipe des transporteurs; ils ne sont ni publiés ni conservés sur ce site Web.</p>
+                <div class="qf-field qf-file"><label for="qf-cr-doc-package"><span class="qf-lbl">Dossier de transporteur</span></label><input class="qf-input" id="qf-cr-doc-package" name="cr_doc_package" type="file" accept="application/pdf,.pdf" data-sum><p class="qf-err" data-err="cr_doc_package"></p></div>
+                <div class="qf-field qf-file"><label for="qf-cr-doc-insurance"><span class="qf-lbl">Certificat d’assurance</span> <span class="qf-opt-tag">(facultatif)</span></label><input class="qf-input" id="qf-cr-doc-insurance" name="cr_doc_insurance" type="file" accept="application/pdf,.pdf" data-sum><p class="qf-err" data-err="cr_doc_insurance"></p></div>
+                <div class="qf-field qf-file"><label for="qf-cr-doc-authority"><span class="qf-lbl">Documents d’autorisation d’exploitation et d’immatriculation</span> <span class="qf-opt-tag">(facultatif)</span></label><input class="qf-input" id="qf-cr-doc-authority" name="cr_doc_authority" type="file" accept="application/pdf,.pdf" data-sum><p class="qf-err" data-err="cr_doc_authority"></p></div>
+              </div>
+              <p class="qf-err" data-err="cr_package"></p>
+            </fieldset>
+
+            <!-- 11 -->
+            <fieldset class="qf-step" data-summary="Personne-ressource principale">
+              <legend><span class="qf-step__n">11</span><span class="qf-step__q" tabindex="-1">Qui est notre personne-ressource principale?</span></legend>
+              <div class="qf-fields">
+                <div class="qf-field"><label for="qf-cr-first">Prénom</label><input class="qf-input" id="qf-cr-first" name="cr_first_name" required maxlength="60" autocomplete="given-name"><p class="qf-err" data-err="cr_first_name"></p></div>
+                <div class="qf-field"><label for="qf-cr-last">Nom</label><input class="qf-input" id="qf-cr-last" name="cr_last_name" required maxlength="60" autocomplete="family-name"><p class="qf-err" data-err="cr_last_name"></p></div>
+                <div class="qf-field qf-field--wide"><label for="qf-cr-position">Poste</label><input class="qf-input" id="qf-cr-position" name="cr_position" required maxlength="80" autocomplete="organization-title"><p class="qf-err" data-err="cr_position"></p></div>
+                <div class="qf-field"><label for="qf-cr-email">Adresse courriel</label><input class="qf-input" id="qf-cr-email" name="cr_email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false"><p class="qf-err" data-err="cr_email"></p></div>
+                <div class="qf-field"><label for="qf-cr-phone">Numéro de téléphone</label><input class="qf-input" id="qf-cr-phone" name="cr_phone" type="tel" required maxlength="40" autocomplete="tel" inputmode="tel"><p class="qf-err" data-err="cr_phone"></p></div>
+              </div>
+            </fieldset>
+
+            <!-- 12 -->
+            <fieldset class="qf-step" data-summary="Renseignements supplémentaires">
+              <legend><span class="qf-step__n">12</span><span class="qf-step__q" tabindex="-1">Y a-t-il autre chose que nous devrions savoir?</span></legend>
+              <div class="qf-field qf-field--full"><label for="qf-cr-notes">Renseignements supplémentaires, capacités spécialisées ou exigences d’affaires <span class="qf-opt-tag">(facultatif)</span></label><textarea class="qf-input" id="qf-cr-notes" name="cr_notes" rows="4" maxlength="3000"></textarea></div>
+            </fieldset>
+            </div>
+
+            <!-- Review -->
             <section class="qf-step qf-review" data-review aria-labelledby="qf-review-title">
-              <h2 class="qf-step__q qf-review__title" id="qf-review-title" tabindex="-1">Vérifiez votre message</h2>
+              <h2 class="qf-step__q qf-review__title" id="qf-review-title" tabindex="-1"><span data-for="contact">Vérifiez votre message</span><span data-for="quote" hidden>Vérifiez votre demande</span><span data-for="carrier" hidden>Vérifiez votre candidature</span></h2>
               <p class="qf-review__sub">Vérifiez vos réponses. Choisissez Modifier pour changer quoi que ce soit.</p>
               <dl class="qf-sum" data-qf-summary></dl>
+              <div class="qf-consent" data-for="carrier" hidden>
+                <label class="qf-check"><input type="checkbox" name="cr_consent" value="yes"><span>J’accepte que Que-Canus inc. communique avec moi au sujet de cette candidature.</span></label>
+                <p class="qf-err" data-err="cr_consent"></p>
+                <p class="qf-consent__note">L’envoi d’une candidature n’entraîne pas l’approbation ni l’autorisation automatique d’un transporteur.</p>
+              </div>
               <div class="qf-ts" data-qf-turnstile></div>
               <p class="qf-alert" role="alert" data-qf-alert hidden></p>
-              <button class="btn btn--xl qf-submit" type="submit" data-qf-submit><span data-qf-submit-label>Envoyer le message</span><svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+              <button class="btn btn--xl qf-submit" type="submit" data-qf-submit><span data-qf-submit-label data-for="contact">Envoyer le message</span><span data-qf-submit-label data-for="quote" hidden>Demander ma soumission de transport</span><span data-qf-submit-label data-for="carrier" hidden>Postuler comme transporteur partenaire</span><svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
             </section>
           </div>
 
@@ -137,14 +514,25 @@
           </div>
         </form>
 
-        <div class="qf-done" data-qf-done hidden>
+        <div class="qf-done" data-qf-done data-done-for="contact" hidden>
           <svg class="qf-done__check" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1"/><path d="M15 24.5l6 6 12-13" pathLength="1"/></svg>
           <h2 class="display qf-done__title" tabindex="-1">Votre message est en route.</h2>
           <p class="qf-done__text">Merci d’avoir écrit à Que-Canus. Notre équipe vous répondra sous peu.</p>
           <a class="btn btn--lg btn--ghost" href="/fr/">Retour à l’accueil</a>
         </div>
-
-        <p class="qf-aside">Besoin d’un prix pour un envoi? <a href="/fr/soumission/">Demander une soumission de transport</a></p>
+        <div class="qf-done" data-qf-done data-done-for="quote" hidden>
+          <svg class="qf-done__check" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1"/><path d="M15 24.5l6 6 12-13" pathLength="1"/></svg>
+          <h2 class="display qf-done__title" tabindex="-1">Votre prochain envoi commence ici.</h2>
+          <p class="qf-done__text">Merci d’avoir choisi Que-Canus. Notre équipe examinera les exigences de votre envoi et communiquera avec vous sous peu.</p>
+          <a class="btn btn--lg btn--ghost" href="/fr/">Retour à l’accueil</a>
+        </div>
+        <div class="qf-done" data-qf-done data-done-for="carrier" hidden>
+          <svg class="qf-done__check" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1"/><path d="M15 24.5l6 6 12-13" pathLength="1"/></svg>
+          <h2 class="display qf-done__title" tabindex="-1">Faisons avancer les affaires. Ensemble.</h2>
+          <p class="qf-done__text">Merci de votre intérêt pour le réseau de transporteurs de Que-Canus. Notre équipe examinera votre candidature et communiquera avec vous au sujet des prochaines étapes de notre processus d’intégration des transporteurs.</p>
+          <p class="qf-done__note">L’envoi d’une candidature n’entraîne pas l’approbation ni l’autorisation automatique d’un transporteur.</p>
+          <a class="btn btn--lg btn--ghost" href="/fr/">Retour à l’accueil</a>
+        </div>
       </div>
     </section>
   </main>

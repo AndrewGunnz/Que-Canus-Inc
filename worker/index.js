@@ -3,6 +3,8 @@
 //   POST /api/quote            -> validates the freight quote questionnaire, checks spam protection
 //                                 and emails a structured summary to the sales team through Resend.
 //   POST /api/contact          -> general inquiries (name, email, phone, message), same protection.
+//   POST /api/carrier          -> carrier partnership applications, same protection; optional PDF documents
+//                                 (validated, never stored on the site) are attached to the team's email.
 //
 // Configuration lives only on the Worker (Cloudflare dashboard > Workers & Pages > que-canus-inc >
 // Settings > Variables and Secrets), never in the browser or this repository:
@@ -10,12 +12,18 @@
 //   QUOTE_FROM            text     verified sender, e.g. "Que-Canus Website <quotes@yourdomain.ca>"
 //   QUOTE_TO              text     quote recipients, comma separated
 //   CONTACT_TO            text     general inquiry recipients, comma separated (defaults to QUOTE_TO)
+//   CARRIER_TO            text     carrier application recipients, comma separated (defaults to CONTACT_TO, then QUOTE_TO)
 //   TURNSTILE_SITE_KEY    text     public Turnstile key
 //   TURNSTILE_SECRET_KEY  secret   Turnstile secret; when set, every submission must pass Turnstile
 // No CORS headers are sent on purpose: only pages on this site may call these routes.
 
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const MAX_BODY_BYTES = 64 * 1024;
+// Carrier applications may carry up to three PDFs
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_FILES_BYTES = 12 * 1024 * 1024;
+const MAX_CARRIER_BYTES = MAX_FILES_BYTES + 128 * 1024;
+const CARRIER_DOCS = { doc_package: 'Carrier package', doc_insurance: 'Certificate of insurance', doc_authority: 'Operating authority and registration' };
 const TIMEOUT_MS = 8000;
 const TEST_SECRETS = new Set(['1x0000000000000000000000000000000AA', '2x0000000000000000000000000000000AA', '3x0000000000000000000000000000000AA']);
 
@@ -70,10 +78,12 @@ function sameOrigin(request) {
   return false;
 }
 
-async function readForm(request) {
+// Reads a posted form. Text fields appear once each, except the keys in `multi` (checkbox lists,
+// collected as arrays); files are accepted only for the keys in `files`.
+async function readForm(request, { max = MAX_BODY_BYTES, multi = [], files = [] } = {}) {
   const type = (request.headers.get('content-type') || '').toLowerCase();
   if (!type.startsWith('multipart/form-data') && !type.startsWith('application/x-www-form-urlencoded')) return { error: 'unsupported-type', status: 415 };
-  if (Number(request.headers.get('content-length') || '0') > MAX_BODY_BYTES) return { error: 'too-large', status: 413 };
+  if (Number(request.headers.get('content-length') || '0') > max) return { error: 'too-large', status: 413 };
   const reader = request.body ? request.body.getReader() : null;
   const chunks = []; let size = 0;
   if (reader) {
@@ -81,18 +91,24 @@ async function readForm(request) {
       const { done, value } = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > MAX_BODY_BYTES) { await reader.cancel(); return { error: 'too-large', status: 413 }; }
+      if (size > max) { await reader.cancel(); return { error: 'too-large', status: 413 }; }
       chunks.push(value);
     }
   }
   try {
     const form = await new Response(new Blob(chunks), { headers: { 'content-type': request.headers.get('content-type') } }).formData();
-    const data = {};
+    const data = {}; const uploads = {};
     for (const [k, v] of form.entries()) {
-      if (typeof v !== 'string' || k in data) return { error: 'bad-request', status: 400 };
+      if (typeof v !== 'string') {
+        if (!files.includes(k) || k in uploads) return { error: 'bad-request', status: 400 };
+        if (v.size) uploads[k] = v;
+        continue;
+      }
+      if (multi.includes(k)) { (data[k] = data[k] || []).push(v); continue; }
+      if (k in data) return { error: 'bad-request', status: 400 };
       data[k] = v;
     }
-    return { data };
+    return { data, uploads };
   } catch { return { error: 'bad-request', status: 400 }; }
 }
 
@@ -185,6 +201,90 @@ function validateContact(data) {
   } catch { return null; }
 }
 
+const CARRIER = {
+  type: { owner: 'Independent owner-operator', company: 'Trucking company', other: 'Other' },
+  territory: { ca: 'Within Canada', us: 'Within the United States', cross: 'Canada and USA cross-border' },
+  equipment: { dryvan: 'Dry Van', flatbed: 'Flatbed', rolltite: 'Roll-Tite', racktarp: 'Rack and Tarp', stepdeck: 'Step Deck', lowpro: 'Low Pro', rgn: 'RGN', doubledrop: 'Double Drop', reefer: 'Refrigerated Trailer', other: 'Other' },
+  fleet: { '1': '1 truck', '2-5': '2 to 5 trucks', '6-20': '6 to 20 trucks', '21-50': '21 to 50 trucks', '51-100': '51 to 100 trucks', '100+': 'Over 100 trucks' },
+  currency: { CAD: 'CAD', USD: 'USD' },
+  pkg: { yes: 'Yes', later: 'No, it will be provided later' },
+};
+const WEBSITE = /^(https?:\/\/)?[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+(:\d+)?(\/\S*)?$/;
+const REG_NUMBER = /^[A-Za-z0-9 .\/-]{1,40}$/;
+function pickList(data, key, allowed) {
+  const list = [...new Set([].concat(data[key] || []))];
+  if (!list.length || list.some((v) => !(v in allowed))) throw new Error(key);
+  return list;
+}
+function reg(data, key, required) {
+  const v = text(data, key, 40, { required });
+  if (v && !REG_NUMBER.test(v)) throw new Error(key);
+  return v;
+}
+
+// A PDF: checked by its own first bytes, not just its name or declared type
+async function pdfFile(file, label) {
+  if (!file) return null;
+  if (file.size > MAX_FILE_BYTES) throw new Error('file-size');
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const head = String.fromCharCode(...bytes.slice(0, 5));
+  if (head !== '%PDF-') throw new Error('file-type');
+  const base = String(file.name || label).replace(/\.pdf$/i, '').replace(/[^A-Za-z0-9 ._-]+/g, '').trim().slice(0, 60) || 'document';
+  return { label, filename: `${base}.pdf`, bytes };
+}
+
+async function validateCarrier(data, uploads = {}) {
+  try {
+    const country = choice(data, 'country', { CA: 1, US: 1 });
+    const regions = country === 'CA' ? PROVINCES : STATES;
+    const d = {
+      legal_name: text(data, 'legal_name', 160, { required: true }),
+      operating_name: text(data, 'operating_name', 160),
+      company_website: text(data, 'company_website', 200),
+      country,
+      street: text(data, 'street', 160, { required: true }),
+      city: text(data, 'city', 80, { required: true }),
+      region: choice(data, 'region', regions),
+      postal: text(data, 'postal', 12, { required: true }).toUpperCase(),
+      type: choice(data, 'type', CARRIER.type),
+      reg_ca: reg(data, 'reg_ca', country === 'CA'),
+      mc: reg(data, 'mc', false),
+      usdot: reg(data, 'usdot', country === 'US'),
+      territory: pickList(data, 'territory', CARRIER.territory),
+      equipment: pickList(data, 'equipment', CARRIER.equipment),
+      fleet: choice(data, 'fleet', CARRIER.fleet),
+      lanes: text(data, 'lanes', 2000, { required: true, multiline: true }),
+      cargo_amount: num(data.cargo_amount, 1e9),
+      liability_amount: num(data.liability_amount, 1e10),
+      currency: choice(data, 'currency', CARRIER.currency),
+      insurer: text(data, 'insurer', 120, { required: true }),
+      package: choice(data, 'package', CARRIER.pkg),
+      first_name: text(data, 'first_name', 60, { required: true }),
+      last_name: text(data, 'last_name', 60, { required: true }),
+      position: text(data, 'position', 80, { required: true }),
+      email: text(data, 'email', 254, { required: true }),
+      phone: text(data, 'phone', 40, { required: true }),
+      notes: text(data, 'notes', 3000, { multiline: true }),
+    };
+    d.type_other = d.type === 'other' ? text(data, 'type_other', 120, { required: true }) : '';
+    d.equipment_other = d.equipment.includes('other') ? text(data, 'equipment_other', 120, { required: true }) : '';
+    if (data.consent !== 'yes') throw new Error('consent');
+    if (d.company_website && !WEBSITE.test(d.company_website)) throw new Error('company_website');
+    if (!POSTAL[country].test(d.postal)) throw new Error('postal');
+    if (!EMAIL.test(d.email) || !PHONE.test(d.phone)) throw new Error('contact');
+    d.files = [];
+    if (d.package === 'yes') {
+      for (const [key, label] of Object.entries(CARRIER_DOCS)) {
+        const f = await pdfFile(uploads[key], label);
+        if (f) d.files.push(f);
+      }
+      if (!d.files.some((f) => f.label === CARRIER_DOCS.doc_package)) throw new Error('doc_package');
+      if (d.files.reduce((n, f) => n + f.bytes.byteLength, 0) > MAX_FILES_BYTES) throw new Error('file-size');
+    } else if (Object.keys(uploads).length) throw new Error('files');
+    return d;
+  } catch { return null; }
+}
+
 const placeLine = (p) => `${p.city}, ${p.region}${p.postal ? ` ${p.postal}` : ''} (${p.country})`;
 const fmt = (n) => Number(n).toLocaleString('en-CA');
 
@@ -246,13 +346,55 @@ ${sections.map(([title, rows]) => `<h2 style="font-size:13px;letter-spacing:.08e
 }
 
 function contactEmail(d, lang) {
+  const title = 'General inquiry';
   const rows = [['Name', d.name], ['Email', d.email], ['Phone', d.phone || '-'], ['Site language', lang === 'fr' ? 'French' : 'English']];
   return {
     subject: `General inquiry | ${d.name}`,
     text: `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nMESSAGE\n${d.message}\n`,
-    html: `<div style="font-family:Arial,Helvetica,sans-serif;color:#1f2328;max-width:640px"><h1 style="font-size:20px;margin:0 0 16px">General inquiry</h1><table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:8px 12px 8px 0;border-top:1px solid #e3e6ea;color:#4a5058;width:38%">${esc(k)}</td><td style="padding:8px 0;border-top:1px solid #e3e6ea">${esc(v)}</td></tr>`).join('')}</table><h2 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#0a5cff;margin:24px 0 8px">Message</h2><p style="white-space:pre-wrap;margin:0">${esc(d.message)}</p></div>`,
+    html: `<div style="font-family:Arial,Helvetica,sans-serif;color:#1f2328;max-width:640px"><h1 style="font-size:20px;margin:0 0 16px">${esc(title)}</h1><table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:8px 12px 8px 0;border-top:1px solid #e3e6ea;color:#4a5058;width:38%">${esc(k)}</td><td style="padding:8px 0;border-top:1px solid #e3e6ea">${esc(v)}</td></tr>`).join('')}</table><h2 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#0a5cff;margin:24px 0 8px">Message</h2><p style="white-space:pre-wrap;margin:0">${esc(d.message)}</p></div>`,
   };
 }
+
+// The carrier application email: every answer, grouped, with the PDFs attached
+function carrierEmail(d, lang) {
+  const money = (n) => `${Number(n).toLocaleString('en-CA')} ${d.currency}`;
+  const sections = [
+    ['Company', [
+      ['Legal company name', d.legal_name], ['Operating name', d.operating_name || '-'], ['Website', d.company_website || '-'],
+      ['Address', `${d.street}, ${d.city}, ${d.region} ${d.postal}, ${d.country === 'CA' ? 'Canada' : 'United States'}`],
+      ['Carrier type', d.type === 'other' ? `Other: ${d.type_other}` : CARRIER.type[d.type]],
+    ]],
+    ['Registration', [
+      ['Canadian registration (NSC, CVOR or provincial)', d.reg_ca || '-'], ['MC number', d.mc || '-'], ['USDOT number', d.usdot || '-'],
+    ]],
+    ['Operations', [
+      ['Operating territory', d.territory.map((t) => CARRIER.territory[t]).join(', ')],
+      ['Equipment', d.equipment.map((e) => (e === 'other' ? `Other: ${d.equipment_other}` : CARRIER.equipment[e])).join(', ')],
+      ['Fleet size', CARRIER.fleet[d.fleet]], ['Preferred lanes', d.lanes],
+    ]],
+    ['Insurance', [
+      ['Cargo insurance', money(d.cargo_amount)], ['Commercial liability', money(d.liability_amount)], ['Insurance provider', d.insurer],
+    ]],
+    ['Documents', [
+      ['Carrier package ready', CARRIER.pkg[d.package]],
+      ['Attached', d.files.length ? d.files.map((f) => `${f.label}: ${f.filename}`).join('\n') : 'None (request the documents from the carrier)'],
+    ]],
+    ['Primary contact', [
+      ['Name', `${d.first_name} ${d.last_name}`], ['Position', d.position], ['Email', d.email], ['Phone', d.phone],
+      ['Consent to be contacted', 'Yes'], ['Site language', lang === 'fr' ? 'French' : 'English'],
+    ]],
+  ];
+  if (d.notes) sections.push(['Additional information', [['Notes', d.notes]]]);
+  const textBody = sections.map(([h, rows]) => `${h.toUpperCase()}\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}`).join('\n\n') + '\n';
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;color:#1f2328;max-width:680px"><h1 style="font-size:20px;margin:0 0 4px">New carrier partnership application</h1><p style="margin:0 0 8px;color:#4a5058">${esc(d.legal_name)}</p>${sections.map(([h, rows]) => `<h2 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#0a5cff;margin:24px 0 8px">${esc(h)}</h2><table style="border-collapse:collapse;width:100%">${rows.map(([k, v]) => `<tr><td style="padding:8px 12px 8px 0;border-top:1px solid #e3e6ea;color:#4a5058;width:38%;vertical-align:top">${esc(k)}</td><td style="padding:8px 0;border-top:1px solid #e3e6ea;white-space:pre-wrap">${esc(v)}</td></tr>`).join('')}</table>`).join('')}</div>`;
+  return { subject: `New Carrier Partnership Application | ${d.legal_name}`, text: textBody, html };
+}
+
+const toBase64 = (bytes) => {
+  let s = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+};
 
 async function sendEmail(env, to, replyTo, mail) {
   if (!env.RESEND_API_KEY || !env.QUOTE_FROM || !to.length) return 'not-configured';
@@ -261,6 +403,7 @@ async function sendEmail(env, to, replyTo, mail) {
       method: 'POST',
       headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
       body: JSON.stringify({ from: env.QUOTE_FROM, to, reply_to: replyTo, ...mail }),
+      // (carrier applications pass `attachments`: [{ filename, content (base64) }])
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     return res.ok ? 'sent' : 'failed';
@@ -305,13 +448,16 @@ async function seen(id) {
 async function submit(request, env, kind) {
   if (!sameOrigin(request)) return json({ ok: false, error: 'forbidden' }, 403);
   if (await limited(env.FORM_LIMITER, `${kind}:${clientIp(request)}`)) return json({ ok: false, error: 'rate-limited' }, 429, { 'retry-after': '60' });
-  const { data, error, status } = await readForm(request);
+  const carrier = kind === 'carrier';
+  const { data, uploads, error, status } = await readForm(request, carrier
+    ? { max: MAX_CARRIER_BYTES, multi: ['territory', 'equipment'], files: Object.keys(CARRIER_DOCS) }
+    : {});
   if (error) return json({ ok: false, error }, status);
 
   // Honeypot: a field people never see. Bots that fill it get a quiet "ok" and nothing is sent.
   if (String(data.website || '').trim()) return json({ ok: true });
 
-  const clean = kind === 'quote' ? validateQuote(data) : validateContact(data);
+  const clean = kind === 'quote' ? validateQuote(data) : carrier ? await validateCarrier(data, uploads) : validateContact(data);
   if (!clean) return json({ ok: false, error: 'invalid-fields' }, 400);
 
   if (env.TURNSTILE_SECRET_KEY) {
@@ -323,8 +469,11 @@ async function submit(request, env, kind) {
   if (await seen(String(data.submission_id || ''))) return json({ ok: true, duplicate: true });
 
   const lang = data.lang === 'fr' ? 'fr' : 'en';
-  const mail = kind === 'quote' ? quoteEmail(clean, lang) : contactEmail(clean, lang);
-  const to = kind === 'quote' ? listOf(env.QUOTE_TO) : listOf(env.CONTACT_TO || env.QUOTE_TO);
+  const mail = kind === 'quote' ? quoteEmail(clean, lang) : carrier ? carrierEmail(clean, lang) : contactEmail(clean, lang);
+  if (carrier && clean.files.length) mail.attachments = clean.files.map((f) => ({ filename: f.filename, content: toBase64(f.bytes) }));
+  const to = kind === 'quote' ? listOf(env.QUOTE_TO)
+    : carrier ? listOf(env.CARRIER_TO || env.CONTACT_TO || env.QUOTE_TO)
+    : listOf(env.CONTACT_TO || env.QUOTE_TO);
   const sent = await sendEmail(env, to, clean.email, mail);
   if (sent === 'not-configured') return json({ ok: false, error: 'not-configured' }, 503);
   if (sent !== 'sent') return json({ ok: false, error: 'send-failed' }, 502);
@@ -337,9 +486,10 @@ async function route(request, env) {
     if (request.method !== 'GET') return json({ ok: false, error: 'method-not-allowed' }, 405, { allow: 'GET' });
     return json({ siteKey: env.TURNSTILE_SITE_KEY || null });
   }
-  if (url.pathname === '/api/quote' || url.pathname === '/api/contact') {
+  const kinds = { '/api/quote': 'quote', '/api/contact': 'contact', '/api/carrier': 'carrier' };
+  if (kinds[url.pathname]) {
     if (request.method !== 'POST') return json({ ok: false, error: 'method-not-allowed' }, 405, { allow: 'POST' });
-    return submit(request, env, url.pathname === '/api/quote' ? 'quote' : 'contact');
+    return submit(request, env, kinds[url.pathname]);
   }
   if (url.pathname.startsWith('/api/')) return json({ ok: false, error: 'not-found' }, 404);
   return env.ASSETS.fetch(request);
@@ -351,4 +501,4 @@ export default {
   },
 };
 
-export { validateQuote, quoteEmail, validateContact };
+export { validateQuote, quoteEmail, validateContact, validateCarrier, carrierEmail };

@@ -1,48 +1,87 @@
-    <!-- ============ Contact: general inquiries, same guided format as the quote (driven by /questionnaire.js) ============ -->
-    <section class="qf" aria-labelledby="qf-title">
-      <div class="qf__top">
-        <div class="wrap qf__top-inner">
-          <h1 class="qf__title" id="qf-title">Talk to our team</h1>
-          <p class="qf__count" aria-hidden="true"><span data-qf-count>Question 1 of 4</span><span class="qf__pct" data-qf-pct>0%</span></p>
+    <!-- ============ Contact: one guided questionnaire. The first answer picks the path:
+         a general inquiry (the contact questions), a freight quote (the same 12 questions as /quote/,
+         from src/partials/quote-steps.html) or a carrier application (src/partials/carrier-steps.html;
+         /contact/#carrier opens it directly). Driven by /questionnaire.js. ============ -->
+    <section class="team-hero page-hero" style="--hero-end: var(--ink-0)" aria-labelledby="contact-title">
+{{HERO_BG}}      <div class="wrap team-hero__inner">
+        <div class="section-head">
+          <h1 class="display h2" id="contact-title"><span data-hero="default">Talk to our team.</span><span data-hero="carrier" hidden>Become a carrier partner.</span></h1>
+          <p class="lede"><span data-hero="default">Questions about a shipment, a lane or working with Que-Canus? Send us a message and we’ll get back to you.</span><span data-hero="carrier" hidden>Join the Que-Canus carrier network and build a long-term business relationship with a freight brokerage that values reliability, professionalism and mutual success.</span></p>
         </div>
+      </div>
+    </section>
+
+    <section class="qf" aria-label="Questionnaire">
+      <div class="qf__top">
         <div class="qf__track" role="progressbar" aria-label="Questionnaire progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="qf__fill" data-qf-fill></span></div>
       </div>
       <p class="sr-only" aria-live="polite" data-qf-live></p>
 
       <div class="wrap qf__body">
+        <p class="qf-meter" aria-hidden="true"><span class="qf-meter__pct" data-qf-pct>0%</span><span class="qf-meter__count" data-qf-count>Question 1</span></p>
         <noscript><p class="qf__noscript">This form needs JavaScript to send your message.</p></noscript>
 
         <form class="qf__form" id="qf" data-kind="contact" action="/api/contact" method="post" novalidate hidden>
           <div class="qf__hp" aria-hidden="true"><label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
 
           <div class="qf__stage" data-qf-stage>
+            <!-- First question: which path -->
+            <fieldset class="qf-step" data-qf-gate data-summary="Topic">
+              <legend><span class="qf-step__n">1</span><span class="qf-step__q" tabindex="-1">What would you like to talk about?</span></legend>
+              <div class="qf-opts qf-opts--paths">
+                <label class="qf-opt qf-opt--path"><input type="radio" name="topic" value="contact" required data-advance><span class="qf-opt__key" aria-hidden="true">A</span><span class="qf-opt__body"><span class="qf-opt__label">I’d like to speak with a team member</span><span class="qf-opt__desc">For general inquiries, questions or business opportunities.</span></span></label>
+                <label class="qf-opt qf-opt--path"><input type="radio" name="topic" value="quote" data-advance><span class="qf-opt__key" aria-hidden="true">B</span><span class="qf-opt__body"><span class="qf-opt__label">I need a freight quote</span><span class="qf-opt__desc">For customers looking for freight transportation services and pricing.</span></span></label>
+                <label class="qf-opt qf-opt--path"><input type="radio" name="topic" value="carrier" data-advance><span class="qf-opt__key" aria-hidden="true">C</span><span class="qf-opt__body"><span class="qf-opt__label">I’d like to become a carrier partner</span><span class="qf-opt__desc">For owner-operators and trucking companies interested in hauling freight with Que-Canus.</span></span></label>
+              </div>
+              <p class="qf-err" data-err="topic"></p>
+            </fieldset>
+
+            <!-- Path 1: general inquiry -->
+            <div class="qf-path" data-path="contact">
             <fieldset class="qf-step" data-summary="Name">
-              <legend><span class="qf-step__n">1</span><span class="qf-step__q" tabindex="-1">What’s your name?</span></legend>
-              <div class="qf-field qf-field--full"><label for="qc-name">Full name</label><input class="qf-input" id="qc-name" name="name" required maxlength="120" autocomplete="name"><p class="qf-err" data-err="name"></p></div>
+              <legend><span class="qf-step__n">2</span><span class="qf-step__q" tabindex="-1">What’s your name?</span></legend>
+              <div class="qf-field qf-field--full"><label for="qc-name">Full name</label><input class="qf-input" id="qc-name" name="c_name" required maxlength="120" autocomplete="name"><p class="qf-err" data-err="c_name"></p></div>
             </fieldset>
 
             <fieldset class="qf-step" data-summary="Email">
-              <legend><span class="qf-step__n">2</span><span class="qf-step__q" tabindex="-1">What’s your email address?</span></legend>
-              <div class="qf-field qf-field--full"><label for="qc-email">Email address</label><input class="qf-input" id="qc-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false"><p class="qf-err" data-err="email"></p></div>
+              <legend><span class="qf-step__n">3</span><span class="qf-step__q" tabindex="-1">What’s your email address?</span></legend>
+              <div class="qf-field qf-field--full"><label for="qc-email">Email address</label><input class="qf-input" id="qc-email" name="c_email" type="email" required maxlength="254" autocomplete="email" inputmode="email" spellcheck="false"><p class="qf-err" data-err="c_email"></p></div>
             </fieldset>
 
             <fieldset class="qf-step" data-summary="Phone">
-              <legend><span class="qf-step__n">3</span><span class="qf-step__q" tabindex="-1">What’s the best number to reach you?</span></legend>
-              <div class="qf-field qf-field--full"><label for="qc-phone">Telephone number <span class="qf-opt-tag">(optional)</span></label><input class="qf-input" id="qc-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel"><p class="qf-err" data-err="phone"></p></div>
+              <legend><span class="qf-step__n">4</span><span class="qf-step__q" tabindex="-1">What’s the best number to reach you?</span></legend>
+              <div class="qf-field qf-field--full"><label for="qc-phone">Telephone number <span class="qf-opt-tag">(optional)</span></label><input class="qf-input" id="qc-phone" name="c_phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel"><p class="qf-err" data-err="c_phone"></p></div>
             </fieldset>
 
             <fieldset class="qf-step" data-summary="Message">
-              <legend><span class="qf-step__n">4</span><span class="qf-step__q" tabindex="-1">How can we help?</span></legend>
-              <div class="qf-field qf-field--full"><label for="qc-message">Your message</label><textarea class="qf-input" id="qc-message" name="message" rows="5" required maxlength="4000"></textarea><p class="qf-err" data-err="message"></p></div>
+              <legend><span class="qf-step__n">5</span><span class="qf-step__q" tabindex="-1">How can we help?</span></legend>
+              <div class="qf-field qf-field--full"><label for="qc-message">Your message</label><textarea class="qf-input" id="qc-message" name="c_message" rows="5" required maxlength="4000"></textarea><p class="qf-err" data-err="c_message"></p></div>
             </fieldset>
+            </div>
 
+            <!-- Path 2: freight quote (the same questions as /quote/) -->
+            <div class="qf-path" data-path="quote">
+{{QUOTE_STEPS}}
+            </div>
+
+            <!-- Path 3: carrier partnership application (src/partials/carrier-steps.html) -->
+            <div class="qf-path" data-path="carrier">
+{{CARRIER_STEPS}}
+            </div>
+
+            <!-- Review -->
             <section class="qf-step qf-review" data-review aria-labelledby="qf-review-title">
-              <h2 class="qf-step__q qf-review__title" id="qf-review-title" tabindex="-1">Review your message</h2>
+              <h2 class="qf-step__q qf-review__title" id="qf-review-title" tabindex="-1"><span data-for="contact">Review your message</span><span data-for="quote" hidden>Review your request</span><span data-for="carrier" hidden>Review your application</span></h2>
               <p class="qf-review__sub">Check your answers. Select Edit to change anything.</p>
               <dl class="qf-sum" data-qf-summary></dl>
+              <div class="qf-consent" data-for="carrier" hidden>
+                <label class="qf-check"><input type="checkbox" name="cr_consent" value="yes"><span>I agree to be contacted by Que-Canus Inc. regarding this application.</span></label>
+                <p class="qf-err" data-err="cr_consent"></p>
+                <p class="qf-consent__note">Submitting an application does not automatically approve or authorize a carrier.</p>
+              </div>
               <div class="qf-ts" data-qf-turnstile></div>
               <p class="qf-alert" role="alert" data-qf-alert hidden></p>
-              <button class="btn btn--xl qf-submit" type="submit" data-qf-submit><span data-qf-submit-label>Send message</span><svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+              <button class="btn btn--xl qf-submit" type="submit" data-qf-submit><span data-qf-submit-label data-for="contact">Send message</span><span data-qf-submit-label data-for="quote" hidden>Request My Freight Quote</span><span data-qf-submit-label data-for="carrier" hidden>Apply to Become a Carrier Partner</span><svg class="arrow" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
             </section>
           </div>
 
@@ -53,13 +92,24 @@
           </div>
         </form>
 
-        <div class="qf-done" data-qf-done hidden>
+        <div class="qf-done" data-qf-done data-done-for="contact" hidden>
           <svg class="qf-done__check" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1"/><path d="M15 24.5l6 6 12-13" pathLength="1"/></svg>
           <h2 class="display qf-done__title" tabindex="-1">Your message is on its way.</h2>
           <p class="qf-done__text">Thank you for reaching out to Que-Canus. Our team will get back to you shortly.</p>
           <a class="btn btn--lg btn--ghost" href="/">Back to home</a>
         </div>
-
-        <p class="qf-aside">Need a price for a shipment? <a href="/quote/">Request a freight quote</a></p>
+        <div class="qf-done" data-qf-done data-done-for="quote" hidden>
+          <svg class="qf-done__check" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1"/><path d="M15 24.5l6 6 12-13" pathLength="1"/></svg>
+          <h2 class="display qf-done__title" tabindex="-1">Your next shipment starts here.</h2>
+          <p class="qf-done__text">Thank you for choosing Que-Canus. Our team will review your shipment requirements and contact you shortly.</p>
+          <a class="btn btn--lg btn--ghost" href="/">Back to home</a>
+        </div>
+        <div class="qf-done" data-qf-done data-done-for="carrier" hidden>
+          <svg class="qf-done__check" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1"/><path d="M15 24.5l6 6 12-13" pathLength="1"/></svg>
+          <h2 class="display qf-done__title" tabindex="-1">Let’s keep business moving. Together.</h2>
+          <p class="qf-done__text">Thank you for your interest in joining the Que-Canus carrier network. Our team will review your application and contact you regarding the next steps in our carrier onboarding process.</p>
+          <p class="qf-done__note">Submitting an application does not automatically approve or authorize a carrier.</p>
+          <a class="btn btn--lg btn--ghost" href="/">Back to home</a>
+        </div>
       </div>
     </section>

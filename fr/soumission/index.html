@@ -83,17 +83,44 @@
 
   <main id="main">
     <!-- ============ Freight quote questionnaire (driven by /questionnaire.js) ============ -->
-    <section class="qf" aria-labelledby="qf-title">
-      <div class="qf__top">
-        <div class="wrap qf__top-inner">
-          <h1 class="qf__title" id="qf-title">Demander une soumission de transport</h1>
-          <p class="qf__count" aria-hidden="true"><span data-qf-count>Question 1 sur 12</span><span class="qf__pct" data-qf-pct>0%</span></p>
+    <section class="team-hero page-hero" style="--hero-end: var(--ink-0)" aria-labelledby="quote-title">
+        <div class="team-hero__bg" aria-hidden="true">
+          <svg class="team-hero__planes" viewBox="0 0 1440 350" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <linearGradient id="th-pane-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c3e3" stop-opacity="0.11"/><stop offset="1" stop-color="#a9c3e3" stop-opacity="0"/></linearGradient>
+              <linearGradient id="th-pane-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.07"/><stop offset="0.6" stop-color="#ffffff" stop-opacity="0.01"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="th-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0.28" stop-color="#000"/><stop offset="0.62" stop-color="#fff"/></linearGradient>
+              <mask id="th-mask"><rect width="1440" height="350" fill="url(#th-fade)"/></mask>
+            </defs>
+            <g mask="url(#th-mask)">
+              <polygon points="820,0 1060,0 930,350 690,350" fill="url(#th-pane-a)"/>
+              <polygon points="1060,0 1240,0 1150,350 930,350" fill="url(#th-pane-b)"/>
+              <polygon points="1240,0 1440,0 1440,350 1150,350" fill="url(#th-pane-a)" opacity="0.6"/>
+              <g fill="none" stroke="#a9c3e3" stroke-opacity="0.14" stroke-width="1">
+                <line x1="1060" y1="0" x2="930" y2="350"/><line x1="1240" y1="0" x2="1150" y2="350"/>
+                <line x1="820" y1="0" x2="690" y2="350"/><line x1="690" y1="232" x2="1440" y2="196"/>
+              </g>
+            </g>
+          </svg>
+          <span class="team-hero__sheen"></span>
+          <span class="team-hero__horizon"></span>
         </div>
+      <div class="wrap team-hero__inner">
+        <div class="section-head">
+          <h1 class="display h2" id="quote-title">Demander une soumission de transport.</h1>
+          <p class="lede">Répondez à quelques questions rapides sur votre envoi, une à la fois, et notre équipe préparera votre soumission.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="qf" aria-label="Questionnaire">
+      <div class="qf__top">
         <div class="qf__track" role="progressbar" aria-label="Progression du questionnaire" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="qf__fill" data-qf-fill></span></div>
       </div>
       <p class="sr-only" aria-live="polite" data-qf-live></p>
 
       <div class="wrap qf__body">
+        <p class="qf-meter" aria-hidden="true"><span class="qf-meter__pct" data-qf-pct>0%</span><span class="qf-meter__count" data-qf-count>Question 1 sur 12</span></p>
         <noscript><p class="qf__noscript">Ce questionnaire nécessite JavaScript. Vous pouvez aussi joindre notre équipe à partir de la <a href="/fr/contact/">page contact</a>.</p></noscript>
 
         <form class="qf__form" id="qf" data-kind="quote" action="/api/quote" method="post" novalidate hidden>

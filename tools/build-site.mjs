@@ -5,6 +5,8 @@
 //   src/pages/<key>.html   the content of each page (English)
 //   src/partials/cta.html  "Request a quote" band added to content pages
 //   src/partials/hero-bg.html  cinematic hero art ({{HERO_BG}}), shared with build-team.mjs
+//   src/partials/quote-steps.html  the 12 quote questions ({{QUOTE_STEPS}}), on /quote/ and inside /contact/
+//   src/partials/carrier-steps.html  the 12 carrier application questions ({{CARRIER_STEPS}}), inside /contact/
 //   content/translations.json  ordered [English, French] phrase pairs
 //
 // Run from anywhere:  node tools/build-site.mjs && node tools/build-team.mjs
@@ -40,8 +42,8 @@ const PAGES = [
     key: "work", en: "/how-we-work/", fr: "/fr/notre-facon-de-faire/", cta: true,
     title: { en: "How we work · Que-Canus Inc.", fr: "Notre façon de faire · Que-Canus inc." },
     description: {
-      en: "From first call to signed bill of lading: four steps, one team, and a family-scale carrier with forty years of road behind it.",
-      fr: "Du premier appel au connaissement signé : quatre étapes, une seule équipe, et un transporteur à échelle humaine fort de quarante ans sur la route.",
+      en: "From first call to proof of delivery: four steps, one team. Carriers: partner with a freight brokerage that values your business.",
+      fr: "Du premier appel à la preuve de livraison : quatre étapes, une seule équipe. Transporteurs : associez-vous à un courtier en transport qui valorise votre entreprise.",
     },
   },
   {
@@ -77,6 +79,8 @@ const SITE = "https://que-canus-inc.andrewgunn-cd5.workers.dev";
 const layout = read("src/layout.html");
 const cta = read("src/partials/cta.html");
 const heroBg = read("src/partials/hero-bg.html"); // cinematic page-hero art, shared with build-team.mjs
+const quoteSteps = read("src/partials/quote-steps.html").replace(/\n$/, "");
+const carrierSteps = read("src/partials/carrier-steps.html").replace(/\n$/, "");
 const pairs = JSON.parse(read("content/translations.json")).pairs;
 const urlMap = Object.fromEntries(PAGES.map((p) => [p.en, p.fr]));
 const TEAM = /<!-- team:start[\s\S]*?<!-- team:end -->/;
@@ -109,7 +113,7 @@ for (const p of PAGES) {
       ? { url: p.fr, code: "fr-CA", short: "FR", long: "Français", label: "Version française" }
       : { url: p.en, code: "en-CA", short: "EN", long: "English", label: "English version" };
     let html = layout
-      .replace("{{CONTENT}}", (read(`src/pages/${p.key}.html`) + (p.cta ? cta : "")).replace("{{HERO_BG}}", heroBg))
+      .replace("{{CONTENT}}", (read(`src/pages/${p.key}.html`) + (p.cta ? cta : "")).replace("{{HERO_BG}}", heroBg).replace("{{QUOTE_STEPS}}", () => quoteSteps).replace("{{CARRIER_STEPS}}", () => carrierSteps))
       .replace("{{TITLE}}", escAttr(p.title[lang]))
       .replace("{{DESCRIPTION}}", escAttr(p.description[lang]))
       .replace("{{URL_EN}}", SITE + p.en)

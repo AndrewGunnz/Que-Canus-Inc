@@ -165,7 +165,7 @@
     var DURATION = reduceMotion ? 0 : 480;
 
     var targetRect = function () {
-      var pad = 24, capSpace = 96;
+      var pad = 24, capSpace = 120;
       var maxW = Math.min(window.innerWidth - pad * 2, 520);
       var maxH = window.innerHeight - pad * 2 - capSpace;
       var w = maxW, h = w * 6 / 5;               // photos are 5:6 (w:h)
@@ -191,7 +191,14 @@
       zImg.style.transform = reduceMotion ? "none" : fromCard(card, big);
       zCap.style.top = (big.top + big.height + 18) + "px";
       viewer.querySelector(".zoom__name").textContent = member.querySelector(".member__name").textContent;
-      viewer.querySelector(".zoom__role").textContent = member.querySelector(".member__role").textContent;
+      var roleBox = viewer.querySelector(".zoom__role");
+      roleBox.textContent = "";
+      (member.dataset.zoomTitles ? member.dataset.zoomTitles.split("|") : [member.querySelector(".member__role").textContent]).forEach(function (title) {
+        var line = document.createElement("span");
+        line.className = "zoom__line";
+        line.textContent = title;
+        roleBox.appendChild(line);
+      });
       viewer.setAttribute("aria-label", member.querySelector(".member__name").textContent);
       viewer.hidden = false;
       doc.classList.add("zoom-lock");

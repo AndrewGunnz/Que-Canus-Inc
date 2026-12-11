@@ -2,12 +2,436 @@
   "_howto": "Ordered [English, French] replacements applied to each generated English page to make its French twin. Add a pair whenever you add English copy to src/. Page titles and descriptions live in tools/build-site.mjs.",
   "pairs": [
     [
-      "<span>lbs</span>",
-      "<span>lb</span>"
+      ">Become a carrier partner.<",
+      ">Devenir un transporteur partenaire.<"
     ],
     [
-      ">Request a freight quote<",
-      ">Demander une soumission de transport<"
+      ">Join the Que-Canus carrier network and build a long-term business relationship with a freight brokerage that values reliability, professionalism and mutual success.<",
+      ">Joignez-vous au réseau de transporteurs de Que-Canus et bâtissez une relation d’affaires durable avec un courtier en transport qui valorise la fiabilité, le professionnalisme et la réussite mutuelle.<"
+    ],
+    [
+      ">Review your application<",
+      ">Vérifiez votre candidature<"
+    ],
+    [
+      ">I agree to be contacted by Que-Canus Inc. regarding this application.<",
+      ">J’accepte que Que-Canus inc. communique avec moi au sujet de cette candidature.<"
+    ],
+    [
+      ">Submitting an application does not automatically approve or authorize a carrier.<",
+      ">L’envoi d’une candidature n’entraîne pas l’approbation ni l’autorisation automatique d’un transporteur.<"
+    ],
+    [
+      ">Apply to Become a Carrier Partner<",
+      ">Postuler comme transporteur partenaire<"
+    ],
+    [
+      ">Thank you for your interest in joining the Que-Canus carrier network. Our team will review your application and contact you regarding the next steps in our carrier onboarding process.<",
+      ">Merci de votre intérêt pour le réseau de transporteurs de Que-Canus. Notre équipe examinera votre candidature et communiquera avec vous au sujet des prochaines étapes de notre processus d’intégration des transporteurs.<"
+    ],
+    [
+      "data-summary=\"Company\"",
+      "data-summary=\"Entreprise\""
+    ],
+    [
+      "data-summary=\"Location\"",
+      "data-summary=\"Emplacement\""
+    ],
+    [
+      "data-summary=\"Carrier type\"",
+      "data-summary=\"Type de transporteur\""
+    ],
+    [
+      "data-summary=\"Registration\"",
+      "data-summary=\"Immatriculation\""
+    ],
+    [
+      "data-summary=\"Operating territory\"",
+      "data-summary=\"Territoire d’exploitation\""
+    ],
+    [
+      "data-summary=\"Equipment\"",
+      "data-summary=\"Équipement\""
+    ],
+    [
+      "data-summary=\"Fleet size\"",
+      "data-summary=\"Taille du parc\""
+    ],
+    [
+      "data-summary=\"Preferred lanes\"",
+      "data-summary=\"Trajets privilégiés\""
+    ],
+    [
+      "data-summary=\"Insurance\"",
+      "data-summary=\"Assurance\""
+    ],
+    [
+      "data-summary=\"Carrier package\"",
+      "data-summary=\"Dossier de transporteur\""
+    ],
+    [
+      "data-summary=\"Primary contact\"",
+      "data-summary=\"Personne-ressource principale\""
+    ],
+    [
+      "data-summary=\"Additional information\"",
+      "data-summary=\"Renseignements supplémentaires\""
+    ],
+    [
+      ">Tell us about your company.<",
+      ">Parlez-nous de votre entreprise.<"
+    ],
+    [
+      ">Legal company name<",
+      ">Raison sociale<"
+    ],
+    [
+      ">Operating name <span",
+      ">Nom commercial <span"
+    ],
+    [
+      ">(if different)<",
+      ">(s’il est différent)<"
+    ],
+    [
+      ">Company website <span",
+      ">Site Web de l’entreprise <span"
+    ],
+    [
+      "placeholder=\"example.com\"",
+      "placeholder=\"exemple.com\""
+    ],
+    [
+      ">Where is your company based?<",
+      ">Où votre entreprise est-elle située?<"
+    ],
+    [
+      "aria-label=\"Country\"",
+      "aria-label=\"Pays\""
+    ],
+    [
+      "<span>United States</span>",
+      "<span>États-Unis</span>"
+    ],
+    [
+      ">Street address<",
+      ">Adresse municipale<"
+    ],
+    [
+      "data-label-us=\"State\">Province or state<",
+      "data-label-us=\"État\">Province ou État<"
+    ],
+    [
+      "data-label-ca=\"Postal code\" data-label-us=\"ZIP code\">Postal or ZIP code<",
+      "data-label-ca=\"Code postal\" data-label-us=\"Code ZIP\">Code postal ou ZIP<"
+    ],
+    [
+      ">What type of carrier are you?<",
+      ">Quel type de transporteur êtes-vous?<"
+    ],
+    [
+      ">Independent owner-operator<",
+      ">Propriétaire-exploitant indépendant<"
+    ],
+    [
+      ">Trucking company<",
+      ">Entreprise de camionnage<"
+    ],
+    [
+      "<span class=\"qf-opt__label\">Other</span>",
+      "<span class=\"qf-opt__label\">Autre</span>"
+    ],
+    [
+      ">Please describe your operation<",
+      ">Veuillez décrire votre exploitation<"
+    ],
+    [
+      ">What are your carrier registration numbers?<",
+      ">Quels sont vos numéros d’immatriculation de transporteur?<"
+    ],
+    [
+      ">Canadian carrier registration number<",
+      ">Numéro d’immatriculation de transporteur canadien<"
+    ],
+    [
+      ">(if applicable)<",
+      ">(s’il y a lieu)<"
+    ],
+    [
+      ">NSC, CVOR or the applicable provincial equivalent<",
+      ">CCS (NSC), CVOR ou l’équivalent provincial applicable<"
+    ],
+    [
+      ">USDOT number<",
+      ">Numéro USDOT<"
+    ],
+    [
+      ">MC number<",
+      ">Numéro MC<"
+    ],
+    [
+      ">Where do you operate?<",
+      ">Où exercez-vous vos activités?<"
+    ],
+    [
+      ">Choose all that apply.<",
+      ">Choisissez toutes les réponses qui s’appliquent.<"
+    ],
+    [
+      ">Within Canada<",
+      ">Au Canada<"
+    ],
+    [
+      ">Within the United States<",
+      ">Aux États-Unis<"
+    ],
+    [
+      ">Canada and USA cross-border<",
+      ">Transfrontalier entre le Canada et les États-Unis<"
+    ],
+    [
+      ">What equipment do you operate?<",
+      ">Quel équipement exploitez-vous?<"
+    ],
+    [
+      "<span class=\"qf-opt__label\">Dry Van</span>",
+      "<span class=\"qf-opt__label\">Remorque fermée (dry van)</span>"
+    ],
+    [
+      "<span class=\"qf-opt__label\">Flatbed</span>",
+      "<span class=\"qf-opt__label\">Plateforme (flatbed)</span>"
+    ],
+    [
+      "<span class=\"qf-opt__label\">Rack and Tarp</span>",
+      "<span class=\"qf-opt__label\">Plateforme avec ridelles et bâche (rack &amp; tarp)</span>"
+    ],
+    [
+      "<span class=\"qf-opt__label\">Step Deck</span>",
+      "<span class=\"qf-opt__label\">Plateforme surbaissée (step deck)</span>"
+    ],
+    [
+      "<span class=\"qf-opt__label\">Low Pro</span>",
+      "<span class=\"qf-opt__label\">Plateforme à profil bas (low pro)</span>"
+    ],
+    [
+      "<span class=\"qf-opt__label\">RGN</span>",
+      "<span class=\"qf-opt__label\">RGN (col de cygne amovible)</span>"
+    ],
+    [
+      "<span class=\"qf-opt__label\">Double Drop</span>",
+      "<span class=\"qf-opt__label\">Remorque à double surbaissement (double drop)</span>"
+    ],
+    [
+      "<span class=\"qf-opt__label\">Refrigerated Trailer</span>",
+      "<span class=\"qf-opt__label\">Remorque réfrigérée</span>"
+    ],
+    [
+      ">Other equipment<",
+      ">Autre équipement<"
+    ],
+    [
+      ">What is your fleet size?<",
+      ">Quelle est la taille de votre parc de camions?<"
+    ],
+    [
+      ">1 truck<",
+      ">1 camion<"
+    ],
+    [
+      ">2 to 5 trucks<",
+      ">2 à 5 camions<"
+    ],
+    [
+      ">6 to 20 trucks<",
+      ">6 à 20 camions<"
+    ],
+    [
+      ">21 to 50 trucks<",
+      ">21 à 50 camions<"
+    ],
+    [
+      ">51 to 100 trucks<",
+      ">51 à 100 camions<"
+    ],
+    [
+      ">Over 100 trucks<",
+      ">Plus de 100 camions<"
+    ],
+    [
+      ">What are your preferred transportation lanes?<",
+      ">Quels sont vos trajets de transport privilégiés?<"
+    ],
+    [
+      ">Preferred routes, geographic coverage and regular destinations<",
+      ">Itinéraires privilégiés, couverture géographique et destinations régulières<"
+    ],
+    [
+      ">Tell us about your insurance coverage.<",
+      ">Parlez-nous de votre couverture d’assurance.<"
+    ],
+    [
+      "aria-label=\"Currency\"",
+      "aria-label=\"Devise\""
+    ],
+    [
+      ">Cargo insurance coverage amount<",
+      ">Montant de l’assurance des marchandises<"
+    ],
+    [
+      ">Commercial liability insurance coverage amount<",
+      ">Montant de l’assurance responsabilité civile commerciale<"
+    ],
+    [
+      ">Insurance provider<",
+      ">Assureur<"
+    ],
+    [
+      ">Do you have a carrier package ready to submit?<",
+      ">Avez-vous un dossier de transporteur prêt à soumettre?<"
+    ],
+    [
+      ">No, I can provide it later<",
+      ">Non, je pourrai le fournir plus tard<"
+    ],
+    [
+      ">PDF files only, up to 5 MB each. Your documents are sent directly to our carrier team and are not published or stored on this website.<",
+      ">Fichiers PDF seulement, jusqu’à 5 Mo chacun. Vos documents sont transmis directement à notre équipe des transporteurs; ils ne sont ni publiés ni conservés sur ce site Web.<"
+    ],
+    [
+      "<span class=\"qf-lbl\">Carrier package</span>",
+      "<span class=\"qf-lbl\">Dossier de transporteur</span>"
+    ],
+    [
+      ">Certificate of insurance<",
+      ">Certificat d’assurance<"
+    ],
+    [
+      ">Operating authority and registration documents<",
+      ">Documents d’autorisation d’exploitation et d’immatriculation<"
+    ],
+    [
+      ">Who is our primary contact?<",
+      ">Qui est notre personne-ressource principale?<"
+    ],
+    [
+      ">Position<",
+      ">Poste<"
+    ],
+    [
+      ">Phone number<",
+      ">Numéro de téléphone<"
+    ],
+    [
+      ">Is there anything else we should know?<",
+      ">Y a-t-il autre chose que nous devrions savoir?<"
+    ],
+    [
+      ">Additional information, specialized capabilities or business requirements <span",
+      ">Renseignements supplémentaires, capacités spécialisées ou exigences d’affaires <span"
+    ],
+    [
+      ">From first call to proof of delivery.<",
+      ">Du premier appel à la preuve de livraison.<"
+    ],
+    [
+      ">Delivered. Signed. Confirmed.<",
+      ">Livré. Signé. Confirmé.<"
+    ],
+    [
+      ">Your freight is delivered to its destination, proof of delivery (POD) is obtained, and our team ensures your shipment is properly closed out.<",
+      ">Votre marchandise est livrée à destination, la preuve de livraison (POD) est obtenue et notre équipe s’assure que le dossier de votre envoi est bien clôturé.<"
+    ],
+    [
+      "alt=\"Mark Melnyk of Que-Canus shaking hands with a truck driver at his cab window\"",
+      "alt=\"Mark Melnyk, de Que-Canus, serre la main d’un camionneur à la fenêtre de sa cabine\""
+    ],
+    [
+      ">Carrier partnerships<",
+      ">Partenariats avec les transporteurs<"
+    ],
+    [
+      ">Let’s keep business moving. Together.<",
+      ">Faisons avancer les affaires. Ensemble.<"
+    ],
+    [
+      ">Great transportation starts with strong partnerships.<",
+      ">Un transport de qualité commence par des partenariats solides.<"
+    ],
+    [
+      ">At Que-Canus, we value dependable carriers who share our commitment to reliability, professionalism and exceptional customer service.<",
+      ">Chez Que-Canus, nous valorisons les transporteurs fiables qui partagent notre engagement envers la fiabilité, le professionnalisme et un service à la clientèle exceptionnel.<"
+    ],
+    [
+      ">Whether you’re an independent owner-operator or an established trucking company, we’re always looking to build lasting relationships with qualified carriers across Canada and the United States.<",
+      ">Que vous soyez propriétaire-exploitant indépendant ou une entreprise de camionnage bien établie, nous cherchons toujours à bâtir des relations durables avec des transporteurs qualifiés partout au Canada et aux États-Unis.<"
+    ],
+    [
+      ">Partner with a freight brokerage that values your business, respects your time and believes in growing together.<",
+      ">Associez-vous à un courtier en transport qui valorise votre entreprise, respecte votre temps et croit en une croissance commune.<"
+    ],
+    [
+      ">Ready to become a carrier partner?<",
+      ">Prêt à devenir un transporteur partenaire?<"
+    ],
+    [
+      ">Submit your carrier package, MC number or applicable Canadian carrier credentials, along with your contact information. Our team will review your application and guide you through our carrier onboarding process.<",
+      ">Soumettez votre dossier de transporteur, votre numéro MC ou vos titres de transporteur canadiens applicables, ainsi que vos coordonnées. Notre équipe examinera votre demande et vous guidera tout au long de notre processus d’intégration des transporteurs.<"
+    ],
+    [
+      ">Become a Carrier Partner <svg",
+      ">Devenir un transporteur partenaire <svg"
+    ],
+    [
+      ">I’d like to become a carrier partner<",
+      ">J’aimerais devenir un transporteur partenaire<"
+    ],
+    [
+      ">For owner-operators and trucking companies interested in hauling freight with Que-Canus.<",
+      ">Pour les propriétaires-exploitants et les entreprises de camionnage qui souhaitent transporter des marchandises avec Que-Canus.<"
+    ],
+    [
+      ">Request a freight quote.<",
+      ">Demander une soumission de transport.<"
+    ],
+    [
+      ">Answer a few quick questions about your shipment, one at a time, and our team will prepare your quote.<",
+      ">Répondez à quelques questions rapides sur votre envoi, une à la fois, et notre équipe préparera votre soumission.<"
+    ],
+    [
+      ">Talk to our team.<",
+      ">Parlez à notre équipe.<"
+    ],
+    [
+      ">Questions about a shipment, a lane or working with Que-Canus? Send us a message and we’ll get back to you.<",
+      ">Des questions sur un envoi, un trajet ou sur la façon de travailler avec Que-Canus? Écrivez-nous et nous vous répondrons.<"
+    ],
+    [
+      ">What would you like to talk about?<",
+      ">De quoi aimeriez-vous parler?<"
+    ],
+    [
+      ">I’d like to speak with a team member<",
+      ">J’aimerais parler à un membre de l’équipe<"
+    ],
+    [
+      ">For general inquiries, questions or business opportunities.<",
+      ">Pour les demandes générales, les questions ou les occasions d’affaires.<"
+    ],
+    [
+      ">I need a freight quote<",
+      ">J’ai besoin d’une soumission de transport<"
+    ],
+    [
+      ">For customers looking for freight transportation services and pricing.<",
+      ">Pour les clients qui recherchent des services de transport de marchandises et des prix.<"
+    ],
+    [
+      "data-summary=\"Topic\"",
+      "data-summary=\"Sujet\""
+    ],
+    [
+      "<span>lbs</span>",
+      "<span>lb</span>"
     ],
     [
       "aria-label=\"Questionnaire progress\"",
@@ -370,10 +794,6 @@
       "            Demander une soumission\n"
     ],
     [
-      "From first call to signed bill of lading.",
-      "Du premier appel au connaissement signé."
-    ],
-    [
       "Four steps, one team. The person who quotes your load is never far from the person moving it.",
       "Quatre étapes, une seule équipe. La personne qui établit votre prix n’est jamais loin de celle qui transporte votre chargement."
     ],
@@ -404,46 +824,6 @@
     [
       "Loaded at your dock. One dispatcher follows the load from here on.",
       "Chargement à votre quai. Un seul répartiteur suit le chargement à partir de là."
-    ],
-    [
-      "<h2>Delivered &amp; signed</h2>",
-      "<h2>Livré et signé</h2>"
-    ],
-    [
-      "Delivered to their dock and closed out with the signed bill of lading.",
-      "Livraison à leur quai, conclue par le connaissement signé."
-    ],
-    [
-      "<span>Years on the road</span>",
-      "<span>Ans sur la route</span>"
-    ],
-    [
-      "A family-scale carrier with forty years of road behind it.",
-      "Un transporteur à échelle humaine, fort de quarante ans sur la route."
-    ],
-    [
-      "<h3>You deal with the owner</h3>",
-      "<h3>Vous traitez avec le propriétaire</h3>"
-    ],
-    [
-      "Operations, pricing and sales are overseen directly by our managing shareholder. Decisions get made on the first call.",
-      "Les opérations, la tarification et les ventes sont supervisées directement par notre actionnaire directeur. Les décisions se prennent dès le premier appel."
-    ],
-    [
-      "<h3>Rooted in Québec</h3>",
-      "<h3>Enracinés au Québec</h3>"
-    ],
-    [
-      "Based in Saint-Lazare since 1986, between Montréal, the Ottawa Valley and the Ontario border.",
-      "Établis à Saint-Lazare depuis 1986, entre Montréal, la vallée de l'Outaouais et la frontière ontarienne."
-    ],
-    [
-      "<h3>Straight answers</h3>",
-      "<h3>Des réponses franches</h3>"
-    ],
-    [
-      "A quoted price you can plan around, and a real person to call when you need to know where your freight is.",
-      "Un prix soumis sur lequel vous pouvez compter, et une vraie personne à appeler quand vous voulez savoir où se trouve votre marchandise."
     ],
     [
       "Tell us about the load.",
@@ -994,14 +1374,6 @@
       "<dt>Transport transfrontalier</dt><dd>Du Canada vers les États-Unis et des États-Unis vers le Canada, avec une seule équipe qui suit le chargement à chaque étape.</dd>"
     ],
     [
-      ">Talk to our team<",
-      ">Parlez à notre équipe<"
-    ],
-    [
-      ">Question 1 of 4<",
-      ">Question 1 sur 4<"
-    ],
-    [
       ">This form needs JavaScript to send your message.<",
       ">Ce formulaire nécessite JavaScript pour envoyer votre message.<"
     ],
@@ -1044,10 +1416,6 @@
     [
       ">Thank you for reaching out to Que-Canus. Our team will get back to you shortly.<",
       ">Merci d’avoir écrit à Que-Canus. Notre équipe vous répondra sous peu.<"
-    ],
-    [
-      ">Need a price for a shipment? <a",
-      ">Besoin d’un prix pour un envoi? <a"
     ],
     [
       "data-summary=\"Name\"",
