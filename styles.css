@@ -265,6 +265,47 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .brand { display: block; flex: none; }
 .brand img { width: 168px; height: auto; }
 
+/* Header logo wind streaks (all pages but Home): fine lines leave the cab and stream back
+   past the speed bars, behind the logo, fading out to the left. Transform/opacity only. */
+.brand { position: relative; }
+.brand img { position: relative; z-index: 1; }
+.brand__wind {
+  position: absolute;
+  left: -30%;
+  width: 102%;            /* ends at the cab (≈72% across the logo) */
+  top: 3%;
+  height: 56%;            /* the speed-bar band */
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 30%, #000 88%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 30%, #000 88%, transparent);
+}
+.brand__wind i {
+  position: absolute;
+  right: 0;
+  height: 1px;
+  width: 16%;
+  border-radius: 1px;
+  background: linear-gradient(90deg, transparent, var(--streak, #dfe4ea) 30%, var(--streak, #dfe4ea) 70%, transparent);
+  opacity: 0;
+}
+.brand__wind i:nth-child(1) { top: 8%;  width: 18%; --o: 0.55; --d: 1.5s; --b: 0s; }
+.brand__wind i:nth-child(2) { top: 26%; width: 12%; --o: 0.4;  --d: 1.9s; --b: 0.5s; --streak: #8fb3d9; }
+.brand__wind i:nth-child(3) { top: 44%; width: 20%; --o: 0.5;  --d: 1.3s; --b: 0.9s; }
+.brand__wind i:nth-child(4) { top: 62%; width: 14%; --o: 0.45; --d: 1.7s; --b: 0.2s; }
+.brand__wind i:nth-child(5) { top: 80%; width: 17%; --o: 0.5;  --d: 1.45s; --b: 0.7s; --streak: #8fb3d9; }
+.brand__wind i:nth-child(6) { top: 35%; width: 10%; --o: 0.35; --d: 2.1s; --b: 1.2s; }
+.brand__wind i:nth-child(7) { top: 70%; width: 11%; --o: 0.35; --d: 2.3s; --b: 1.5s; }
+@media (prefers-reduced-motion: no-preference) {
+  .brand__wind i { animation: brand-wind var(--d) linear var(--b) infinite; }
+}
+@keyframes brand-wind {
+  0%   { transform: translateX(20%); opacity: 0; }
+  12%  { opacity: var(--o); }
+  85%  { opacity: var(--o); }
+  100% { transform: translateX(-560%); opacity: 0; }
+}
+
 .nav {
   display: flex;
   align-items: center;

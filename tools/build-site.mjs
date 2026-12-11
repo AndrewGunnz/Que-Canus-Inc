@@ -100,6 +100,8 @@ for (const p of PAGES) {
       .replace("{{DESCRIPTION}}", escAttr(p.description[lang]))
       .replace("{{URL_EN}}", p.en)
       .replace("{{URL_FR}}", p.fr)
+      // Header logo wind streaks on every page except Home (Home has the big hero version)
+      .replace("{{BRAND_WIND}}", p.key === "home" ? "" : '<span class="brand__wind" aria-hidden="true">' + "<i></i>".repeat(7) + "</span>")
       .replace("{{PRELOAD}}",
         (p.preload ? '  <link rel="preload" href="/assets/logo-base.webp" as="image" type="image/webp">\n' : "") +
         (p.preloadImage ? `  <link rel="preload" as="image" type="image/webp" href="${p.preloadImage.href}" imagesrcset="${p.preloadImage.srcset}" imagesizes="100vw">\n` : ""))
