@@ -79,33 +79,39 @@
   </header>
 
   <main id="main">
-    <!-- ============ Story (introduction) ============ -->
-    <section class="section story" id="company" aria-labelledby="story-title">
-      <div class="wrap story__grid">
-        <div class="story__text">
-          <h1 class="display story__title" id="story-title" data-reveal>Family-owned. Customer-driven. Built on trust.</h1>
-          <p class="story__lede" data-reveal style="--i:1">At Que-Canus Inc., our people are the driving force behind everything we do. We are a family-owned business built on accountability, integrity and a genuine commitment to the success of our customers and partners.</p>
-          <p data-reveal style="--i:2">Every member of our team brings experience, initiative and a solution-oriented mindset. We don’t just coordinate freight. We anticipate challenges, solve problems and take ownership of every shipment. When you need us, we’re there.</p>
-          <p data-reveal style="--i:3">With deep roots in our community and a legacy dating back to 1986, we believe in building lasting relationships rather than simply completing transactions. We treat our customers and partners with the same care, respect and commitment we give our own family.</p>
-          <p class="story__close" data-reveal style="--i:4">We’re here for the long haul, and we’re invested in your success.</p>
-        </div>
-        <ul class="story__pillars" role="list">
-          <li class="story__pillar" data-reveal style="--i:0"><span>Family-owned since 1986</span></li>
-          <li class="story__pillar" data-reveal style="--i:1"><span>People-first culture</span></li>
-          <li class="story__pillar" data-reveal style="--i:2"><span>Unwavering customer commitment</span></li>
-          <li class="story__pillar" data-reveal style="--i:3"><span>Long-term partnerships</span></li>
-        </ul>
-      </div>
-    </section>
-
     <!-- ============ Team ============ -->
     <!-- team:start (generated from content/team.json by tools/build-team.mjs — edit the JSON, not this block) -->
-    <section class="section team" id="team" aria-labelledby="team-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 class="display h2" id="team-title">Real people. Real expertise. Real accountability.</h2>
-          <p class="lede">Meet the people who keep your business moving.</p>
+    <section class="team" id="team" aria-labelledby="team-title">
+      <div class="team-hero">
+        <div class="team-hero__bg" aria-hidden="true">
+          <svg class="team-hero__planes" viewBox="0 0 1440 350" preserveAspectRatio="xMidYMid slice" focusable="false">
+            <defs>
+              <linearGradient id="th-pane-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c3e3" stop-opacity="0.11"/><stop offset="1" stop-color="#a9c3e3" stop-opacity="0"/></linearGradient>
+              <linearGradient id="th-pane-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.07"/><stop offset="0.6" stop-color="#ffffff" stop-opacity="0.01"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="th-fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0.28" stop-color="#000"/><stop offset="0.62" stop-color="#fff"/></linearGradient>
+              <mask id="th-mask"><rect width="1440" height="350" fill="url(#th-fade)"/></mask>
+            </defs>
+            <g mask="url(#th-mask)">
+              <polygon points="820,0 1060,0 930,350 690,350" fill="url(#th-pane-a)"/>
+              <polygon points="1060,0 1240,0 1150,350 930,350" fill="url(#th-pane-b)"/>
+              <polygon points="1240,0 1440,0 1440,350 1150,350" fill="url(#th-pane-a)" opacity="0.6"/>
+              <g fill="none" stroke="#a9c3e3" stroke-opacity="0.14" stroke-width="1">
+                <line x1="1060" y1="0" x2="930" y2="350"/><line x1="1240" y1="0" x2="1150" y2="350"/>
+                <line x1="820" y1="0" x2="690" y2="350"/><line x1="690" y1="232" x2="1440" y2="196"/>
+              </g>
+            </g>
+          </svg>
+          <span class="team-hero__sheen"></span>
+          <span class="team-hero__horizon"></span>
         </div>
+        <div class="wrap team-hero__inner">
+          <div class="section-head">
+            <h1 class="display h2" id="team-title">Real people. Real expertise. Real accountability.</h1>
+            <p class="lede">Meet the people who keep your business moving.</p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap team__people">
         <ul class="team-grid" role="list">
           <li class="member" data-reveal style="--i:0">
             <div class="member__photo"><button class="member__zoom" type="button" aria-haspopup="dialog" aria-label="Enlarge photo of Robert Melnyk"><img src="/assets/team/robert-melnyk.webp" alt="" width="640" height="768" loading="lazy" decoding="async"></button></div>
@@ -146,6 +152,25 @@
       </div>
     </section>
     <!-- team:end -->
+
+    <!-- ============ Story (introduction) ============ -->
+    <section class="section story" id="company" aria-labelledby="story-title">
+      <div class="wrap story__grid">
+        <div class="story__text">
+          <h2 class="display story__title" id="story-title" data-reveal>Family-owned. Customer-driven. Built on trust.</h2>
+          <p class="story__lede" data-reveal style="--i:1">At Que-Canus Inc., our people are the driving force behind everything we do. We are a family-owned business built on accountability, integrity and a genuine commitment to the success of our customers and partners.</p>
+          <p data-reveal style="--i:2">Every member of our team brings experience, initiative and a solution-oriented mindset. We don’t just coordinate freight. We anticipate challenges, solve problems and take ownership of every shipment. When you need us, we’re there.</p>
+          <p data-reveal style="--i:3">With deep roots in our community and a legacy dating back to 1986, we believe in building lasting relationships rather than simply completing transactions. We treat our customers and partners with the same care, respect and commitment we give our own family.</p>
+          <p class="story__close" data-reveal style="--i:4">We’re here for the long haul, and we’re invested in your success.</p>
+        </div>
+        <ul class="story__pillars" role="list">
+          <li class="story__pillar" data-reveal style="--i:0"><span>Family-owned since 1986</span></li>
+          <li class="story__pillar" data-reveal style="--i:1"><span>People-first culture</span></li>
+          <li class="story__pillar" data-reveal style="--i:2"><span>Unwavering customer commitment</span></li>
+          <li class="story__pillar" data-reveal style="--i:3"><span>Long-term partnerships</span></li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <footer class="footer" aria-label="Contact and site information">

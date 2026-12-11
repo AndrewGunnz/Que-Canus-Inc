@@ -1125,6 +1125,89 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 /* ---------- Team ---------- */
 .team { background: var(--ink-1); }
 
+/* Meet the team hero: short cinematic band (abstract glass architecture, brushed-metal
+   texture, slow light sweep, electric horizon) that hands off into the portraits. */
+.team-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 350px;
+  padding-block: 56px;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 120% at 80% 20%, rgba(36, 52, 72, 0.55) 0%, rgba(10, 11, 13, 0) 60%),
+    linear-gradient(180deg, #050607 0%, #0a0c0f 70%, var(--ink-1) 100%);
+}
+.team-hero__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.team-hero__planes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.team-hero__bg::before {
+  /* fine vertical texture, like a glass facade or brushed metal, strongest on the right */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 64px);
+  -webkit-mask: linear-gradient(90deg, transparent 30%, #000 75%);
+  mask: linear-gradient(90deg, transparent 30%, #000 75%);
+}
+.team-hero__bg::after {
+  /* soft bottom fade so the band melts into the portraits section */
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(10, 11, 13, 0), var(--ink-1));
+}
+.team-hero__sheen {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(214, 228, 245, 0.07) 45%, rgba(255, 255, 255, 0.11) 50%, rgba(214, 228, 245, 0.05) 56%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(-120%) skewX(-12deg);
+  mix-blend-mode: screen;
+}
+.team-hero__horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(10, 92, 255, 0) 0%, rgba(79, 155, 255, 0.55) 30%, rgba(79, 155, 255, 0.85) 62%, rgba(10, 92, 255, 0) 100%);
+  box-shadow: 0 0 18px 1px rgba(79, 155, 255, 0.35);
+  overflow: hidden;
+}
+.team-hero__horizon::after {
+  /* a short glint that travels along the horizon */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #e8f1ff, transparent);
+  transform: translateX(-100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .team-hero__sheen { animation: team-sheen 14s cubic-bezier(0.45, 0, 0.25, 1) 1s infinite; }
+  .team-hero__horizon::after { animation: team-glint 9s cubic-bezier(0.45, 0, 0.25, 1) 2s infinite; }
+}
+@keyframes team-sheen {
+  0%   { transform: translateX(-120%) skewX(-12deg); }
+  55%, 100% { transform: translateX(320%) skewX(-12deg); }
+}
+@keyframes team-glint {
+  0%   { transform: translateX(-100%); }
+  45%, 100% { transform: translateX(760%); }
+}
+.team-hero__inner { position: relative; }
+.team-hero .section-head { margin-bottom: 0; }
+.team__people { padding-block: clamp(40px, 5vw, 64px) var(--section); }
+@media (max-width: 900px) { .team-hero { min-height: 300px; } }
+@media (max-width: 600px) { .team-hero { min-height: 0; padding-block: 56px 48px; } }
+
 .team-grid {
   --cols: 5;
   --gap-x: clamp(16px, 2vw, 28px);
