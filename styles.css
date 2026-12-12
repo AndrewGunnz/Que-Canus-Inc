@@ -681,10 +681,12 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 }
 
 /* 3. Services (light band) */
-/* Cinematic band: a full-bleed photograph between the numbers and the services.
-   The photo is drawn 40% taller than the band; as the band crosses the viewport
-   main.js moves it (parallax) and eases a slight zoom out (push-in feel), both as
-   one transform. Reduced motion keeps it still. Gradients keep the headline readable over the sky and sea. */
+/* Cinematic band: six full-bleed photographs between the numbers and the services.
+   The photos are stacked and crossfade (main.js, every 6.5 s), each drifting in
+   slowly while it shows. The stack is drawn taller than the band so main.js can
+   move it (parallax) as the band crosses the viewport. The headline sits on the
+   open side of each photo (data-side on the band), with a gradient behind it.
+   Reduced motion: first photo only, no drift, no parallax. */
 .h-band {
   position: relative;
   isolation: isolate;
@@ -695,23 +697,52 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   background: var(--ink-0);
 }
 .h-band__media { position: absolute; inset: -20% 0; z-index: -2; will-change: transform; transform-origin: 50% 50%; }
-.h-band__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; }
-.h-band::after {
+.h-band__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  opacity: 0;
+  transition: opacity 1500ms cubic-bezier(0.45, 0, 0.55, 1);
+}
+.h-band__img.is-active { opacity: 1; }
+.h-band__img.is-leaving { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .h-band__img.is-active, .h-band__img.is-leaving { animation: h-band-drift 9s linear both; }
+}
+@keyframes h-band-drift { from { transform: scale(1); } to { transform: scale(1.07); } }
+/* One gradient per side; the side holding the headline is darkened */
+.h-band::before, .h-band::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.38) 34%, rgba(0, 0, 0, 0) 62%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.34) 100%);
   pointer-events: none;
+  transition: opacity 1200ms ease;
 }
-.h-band__copy { position: relative; }
-/* Sized and capped to the open sky left of the truck (the truck's front sits at
-   about 51% of the frame); a longer line wraps before it reaches the truck */
+.h-band::after {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.64) 0%, rgba(0, 0, 0, 0.4) 30%, rgba(0, 0, 0, 0) 56%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.34) 100%);
+}
+.h-band::before {
+  opacity: 0;
+  background:
+    linear-gradient(270deg, rgba(0, 0, 0, 0.64) 0%, rgba(0, 0, 0, 0.4) 30%, rgba(0, 0, 0, 0) 56%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.34) 100%);
+}
+.h-band[data-side="right"]::before { opacity: 1; }
+.h-band[data-side="right"]::after { opacity: 0; }
+.h-band__copy { position: relative; width: 100%; padding-inline: max(var(--gutter), 5vw); }
+/* Capped to the open part of each frame so a line wraps before it reaches a truck */
+.h-band__text { max-width: 30vw; transition: opacity 400ms var(--ease-out); }
+.h-band__text.is-out { opacity: 0; transition-duration: 380ms; transition-timing-function: ease; }
+.h-band[data-side="right"] .h-band__text { margin-left: auto; }
 .h-band__title {
-  max-width: min(16em, 38vw);
-  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-size: clamp(1.5rem, 2.2vw, 2.125rem);
   line-height: 1.16;
   color: var(--fg-1);
   text-wrap: balance;
@@ -719,29 +750,26 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 .h-band__title > .h-band__line { display: block; }
 .h-band__sub {
   margin-top: 18px;
-  max-width: min(30em, 40vw);
   font-size: var(--step-1);
   line-height: 1.6;
   color: var(--fg-2);
   text-wrap: balance;
 }
-/* Phones: the truck sits to the right of the frame; text rides the lower,
-   darker part of the photo */
+/* Phones: text rides the darker bottom of every photo, each photo framed on its truck */
 @media (max-width: 640px) {
-  .h-band { align-items: flex-end; height: 440px; }
-  .h-band__media { inset: -8% 0; }
-  .h-band__img { object-position: 74% 45%; }
+  .h-band { align-items: flex-end; height: 460px; }
+  /* Extra photo above the band lifts each truck clear of the words */
+  .h-band__media { inset: -26% 0 -4%; }
+  .h-band__title { font-size: 1.375rem; }
+  .h-band__sub { font-size: 1rem; }
+  .h-band__img { object-position: var(--pos, 50%) 45%; }
   .h-band__copy { padding-bottom: 36px; }
-  .h-band__title, .h-band__sub { max-width: none; }
-  .h-band::after {
+  .h-band__text, .h-band[data-side="right"] .h-band__text { max-width: none; margin-left: 0; }
+  .h-band::after, .h-band::before, .h-band[data-side="right"]::after {
+    opacity: 1;
     background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.5) 58%, rgba(0, 0, 0, 0.84) 100%);
   }
-}
-/* Tablets: pull the photo left so the truck clears the headline */
-@media (min-width: 641px) and (max-width: 1100px) {
-  .h-band__img { object-position: 30% 55%; }
-  .h-band__title { max-width: min(16em, 46vw); }
-  .h-band__sub { max-width: 46vw; }
+  .h-band::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .h-band__media { will-change: auto; } }
 /* Headline reveal: each line slides up out of its own mask, one after the other

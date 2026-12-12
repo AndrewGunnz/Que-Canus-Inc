@@ -231,8 +231,11 @@
       // -1 when the band enters at the bottom, +1 when it leaves at the top
       var progress = Math.max(-1, Math.min(1, (vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2)));
       var zoom = 1.04 - progress * 0.04;
-      // travel within the photo's spare height (smaller on phones, where it is shallower)
-      var room = (bandMedia.offsetHeight - r.height) / 2;
+      // travel within the photo's spare height above (moving down) or below
+      // (moving up); on phones there is more spare photo above than below
+      var above = -bandMedia.offsetTop;
+      var below = bandMedia.offsetHeight - r.height - above;
+      var room = progress > 0 ? above : below;
       bandMedia.style.transform = "translate3d(0," + (progress * room * 0.8).toFixed(1) + "px,0) scale(" + zoom.toFixed(4) + ")";
     };
     var bandQueue = function () { if (bandOn && !bandTick) { bandTick = true; window.requestAnimationFrame(bandPaint); } };
@@ -242,6 +245,62 @@
     }, { rootMargin: "100px 0px" }).observe(band);
     window.addEventListener("scroll", bandQueue, { passive: true });
     window.addEventListener("resize", bandQueue);
+  }
+
+  /* ---------- Home cinematic band: six-photo slideshow ----------
+     A slow crossfade every 6.5 s while the band is on screen and the tab is
+     visible. Each photo loads just before its turn. The headline moves to the
+     open side of each photo (data-side), fading out and back in only when the
+     side changes. Reduced motion: the first photo stays, no autoplay. */
+  var slides = band ? band.querySelectorAll(".h-band__img") : [];
+  if (slides.length > 1 && !reduceMotion && "IntersectionObserver" in window) {
+    var slideAt = 0, slideTimer = 0, slideVisible = false;
+    var bandText = band.querySelector("[data-band-text]");
+    var loadSlide = function (img) {
+      if (img && img.getAttribute("data-src")) {
+        img.srcset = img.getAttribute("data-srcset");
+        img.src = img.getAttribute("data-src");
+        img.removeAttribute("data-src");
+        img.removeAttribute("data-srcset");
+      }
+    };
+    var showSlide = function (next) {
+      var from = slides[slideAt], to = slides[next];
+      var go = function () {
+        from.classList.remove("is-active");
+        from.classList.add("is-leaving");
+        to.classList.remove("is-leaving");
+        to.classList.add("is-active");
+        window.setTimeout(function () { from.classList.remove("is-leaving"); }, 1600);
+        var side = to.getAttribute("data-side");
+        if (side !== band.getAttribute("data-side")) {
+          bandText.classList.add("is-out");
+          window.setTimeout(function () {
+            band.setAttribute("data-side", side);
+            bandText.classList.remove("is-out");
+          }, 420);
+        }
+        slideAt = next;
+        loadSlide(slides[(next + 1) % slides.length]);
+      };
+      // Wait for the photo to be decoded so it never fades in half-drawn
+      if (to.complete && to.naturalWidth) go();
+      else if (to.decode) to.decode().then(go, go);
+      else to.addEventListener("load", go, { once: true });
+    };
+    var slideStop = function () { window.clearInterval(slideTimer); slideTimer = 0; };
+    var slideStart = function () {
+      if (slideTimer || !slideVisible || document.hidden) return;
+      loadSlide(slides[(slideAt + 1) % slides.length]);
+      slideTimer = window.setInterval(function () { showSlide((slideAt + 1) % slides.length); }, 6500);
+    };
+    new IntersectionObserver(function (entries) {
+      slideVisible = entries[0].isIntersecting;
+      if (slideVisible) slideStart(); else slideStop();
+    }, { rootMargin: "200px 0px" }).observe(band);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) slideStop(); else slideStart();
+    });
   }
 
   /* ---------- Scroll reveals ---------- */

@@ -141,14 +141,21 @@
       </div>
     </section>
 
-    <!-- ============ Cinematic band: full-bleed photo with parallax ============ -->
-    <section class="h-band" aria-labelledby="band-title" data-band>
+    <!-- ============ Cinematic band: six photos crossfading (slow zoom each), parallax ============ -->
+    <section class="h-band" aria-labelledby="band-title" data-band data-side="left">
       <div class="h-band__media" aria-hidden="true">
-        <img class="h-band__img" src="/assets/home/coastal-highway-1774.webp" srcset="/assets/home/coastal-highway-960.webp 960w, /assets/home/coastal-highway-1774.webp 1774w" sizes="100vw" alt="" width="1774" height="887" loading="lazy" decoding="async" data-band-img>
+        <img class="h-band__img is-active" src="/assets/home/coastal-highway-1774.webp" srcset="/assets/home/coastal-highway-960.webp 960w, /assets/home/coastal-highway-1774.webp 1774w" sizes="100vw" alt="" width="1774" height="887" loading="lazy" decoding="async" data-side="left" style="--pos:74%">
+        <img class="h-band__img" data-src="/assets/home/highway-lake-1774.webp" data-srcset="/assets/home/highway-lake-960.webp 960w, /assets/home/highway-lake-1774.webp 1774w" sizes="100vw" alt="" width="1774" height="887" decoding="async" data-side="left" style="--pos:54%">
+        <img class="h-band__img" data-src="/assets/home/highway-snow-1774.webp" data-srcset="/assets/home/highway-snow-960.webp 960w, /assets/home/highway-snow-1774.webp 1774w" sizes="100vw" alt="" width="1774" height="887" decoding="async" data-side="right" style="--pos:28%">
+        <img class="h-band__img" data-src="/assets/home/highway-bridge-1774.webp" data-srcset="/assets/home/highway-bridge-960.webp 960w, /assets/home/highway-bridge-1774.webp 1774w" sizes="100vw" alt="" width="1774" height="887" decoding="async" data-side="right" style="--pos:24%">
+        <img class="h-band__img" data-src="/assets/home/highway-prairie-1774.webp" data-srcset="/assets/home/highway-prairie-960.webp 960w, /assets/home/highway-prairie-1774.webp 1774w" sizes="100vw" alt="" width="1774" height="887" decoding="async" data-side="left" style="--pos:58%">
+        <img class="h-band__img" data-src="/assets/home/highway-forest-1774.webp" data-srcset="/assets/home/highway-forest-960.webp 960w, /assets/home/highway-forest-1774.webp 1774w" sizes="100vw" alt="" width="1774" height="887" decoding="async" data-side="left" style="--pos:50%">
       </div>
-      <div class="wrap h-band__copy">
-        <h2 class="display h-band__title" id="band-title"><span class="h-band__line" data-reveal style="--i:0"><span>Connecting Businesses.</span></span> <span class="h-band__line" data-reveal style="--i:2"><span>Moving North America.</span></span></h2>
-        <p class="h-band__sub h-band__line" data-reveal style="--i:4"><span>Reliable freight solutions across Canada and the United States.</span></p>
+      <div class="h-band__copy">
+        <div class="h-band__text" data-band-text>
+          <h2 class="display h-band__title" id="band-title"><span class="h-band__line" data-reveal style="--i:0"><span>Connecting Businesses.</span></span> <span class="h-band__line" data-reveal style="--i:2"><span>Moving North America.</span></span></h2>
+          <p class="h-band__sub h-band__line" data-reveal style="--i:4"><span>Reliable freight solutions across Canada and the United States.</span></p>
+        </div>
       </div>
     </section>
 
