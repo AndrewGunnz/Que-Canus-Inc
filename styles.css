@@ -682,7 +682,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 
 /* 3. Services (light band) */
 /* Cinematic band: six full-bleed photographs between the numbers and the services.
-   The photos are stacked and crossfade (main.js, every 6.5 s), each drifting in
+   The photos are stacked and crossfade (main.js, every 4 s), each drifting in
    slowly while it shows. The stack is drawn taller than the band so main.js can
    move it (parallax) as the band crosses the viewport. The headline sits on the
    open side of each photo (data-side on the band), with a gradient behind it.
@@ -706,12 +706,12 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   object-fit: cover;
   object-position: 50% 55%;
   opacity: 0;
-  transition: opacity 1500ms cubic-bezier(0.45, 0, 0.55, 1);
+  transition: opacity 1200ms cubic-bezier(0.45, 0, 0.55, 1);
 }
 .h-band__img.is-active { opacity: 1; }
 .h-band__img.is-leaving { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  .h-band__img.is-active, .h-band__img.is-leaving { animation: h-band-drift 9s linear both; }
+  .h-band__img.is-active, .h-band__img.is-leaving { animation: h-band-drift 6s linear both; }
 }
 @keyframes h-band-drift { from { transform: scale(1); } to { transform: scale(1.07); } }
 /* One gradient per side; the side holding the headline is darkened */

@@ -32,7 +32,7 @@ _headers                 security headers + CSP for every page; the inline "js" 
 tools/build-team.mjs     writes the team section into the About pages
 */index.html             GENERATED: never edit by hand; edit src/ and rebuild
 styles.css · main.js · assets/   shared by every page (root-relative URLs: /assets/…)
-assets/home/             Home cinematic band: 6 truck photos (1774 and 960 wide) that crossfade every 6.5 s;
+assets/home/             Home cinematic band: 6 truck photos (1774 and 960 wide) that crossfade every 4 s;
                          each img sets data-side (headline side on desktop) and --pos (phone crop). main.js
 assets/work/             How we work: carrier handshake photo (1600 and 800 wide)
 assets/services/         Services photos (hero truck, coverage map, loading docks), 2 widths each

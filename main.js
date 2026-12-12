@@ -248,7 +248,7 @@
   }
 
   /* ---------- Home cinematic band: six-photo slideshow ----------
-     A slow crossfade every 6.5 s while the band is on screen and the tab is
+     A crossfade every 4 s while the band is on screen and the tab is
      visible. Each photo loads just before its turn. The headline moves to the
      open side of each photo (data-side), fading out and back in only when the
      side changes. Reduced motion: the first photo stays, no autoplay. */
@@ -271,7 +271,7 @@
         from.classList.add("is-leaving");
         to.classList.remove("is-leaving");
         to.classList.add("is-active");
-        window.setTimeout(function () { from.classList.remove("is-leaving"); }, 1600);
+        window.setTimeout(function () { from.classList.remove("is-leaving"); }, 1300);
         var side = to.getAttribute("data-side");
         if (side !== band.getAttribute("data-side")) {
           bandText.classList.add("is-out");
@@ -292,7 +292,7 @@
     var slideStart = function () {
       if (slideTimer || !slideVisible || document.hidden) return;
       loadSlide(slides[(slideAt + 1) % slides.length]);
-      slideTimer = window.setInterval(function () { showSlide((slideAt + 1) % slides.length); }, 6500);
+      slideTimer = window.setInterval(function () { showSlide((slideAt + 1) % slides.length); }, 4000);
     };
     new IntersectionObserver(function (entries) {
       slideVisible = entries[0].isIntersecting;
