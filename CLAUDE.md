@@ -26,6 +26,8 @@ questionnaire.js         the guided forms (quote on /quote/; contact, quote and 
                          at a time, review, submit; answers live only while the page is open (refresh = start over)
 worker/index.js          Cloudflare Worker: POST /api/quote, /api/contact, /api/carrier, GET /api/turnstile-config
 _redirects               301s for retired URLs (/process/, /approach/ and FR twins)
+_headers                 security headers + CSP for every page; the inline "js" script is allowed by its
+                         sha256 hash (update it if that line changes). See SECURITY-AUDIT.md
 tools/build-team.mjs     writes the team section into the About pages
 */index.html             GENERATED: never edit by hand; edit src/ and rebuild
 styles.css · main.js · assets/   shared by every page (root-relative URLs: /assets/…)

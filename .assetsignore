@@ -14,3 +14,7 @@ src
 worker
 .dev.vars
 .dev.vars.*
+.wrangler
+SECURITY-AUDIT.md
+.env
+.env.*

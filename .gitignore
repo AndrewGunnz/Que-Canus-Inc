@@ -4,3 +4,9 @@
 .claude/settings.local.json
 .claude/skills/impeccable/scripts/bin/
 node_modules/
+# Local secrets and Wrangler working files: never commit
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+.wrangler/

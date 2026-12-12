@@ -264,7 +264,8 @@
     fr: { services: "/fr/services/", process: "/fr/notre-facon-de-faire/", approach: "/fr/notre-facon-de-faire/#approach", company: "/fr/a-propos/", team: "/fr/a-propos/#team", quote: "/fr/soumission/", contact: "/fr/contact/" }
   };
   var home = location.pathname === "/" || location.pathname === "/index.html" || /^\/fr\/(index\.html)?$/.test(location.pathname);
-  var target = home && location.hash && legacy[lang][location.hash.slice(1)];
+  var hashKey = location.hash.slice(1);
+  var target = home && hashKey && Object.prototype.hasOwnProperty.call(legacy[lang], hashKey) && legacy[lang][hashKey];
   if (target) location.replace(target);
 
   /* ---------- Services map: run the route pulse only while the map is on screen ---------- */

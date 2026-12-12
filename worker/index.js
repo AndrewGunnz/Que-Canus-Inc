@@ -25,12 +25,16 @@ const MAX_FILES_BYTES = 12 * 1024 * 1024;
 const MAX_CARRIER_BYTES = MAX_FILES_BYTES + 128 * 1024;
 const CARRIER_DOCS = { doc_package: 'Carrier package', doc_insurance: 'Certificate of insurance', doc_authority: 'Operating authority and registration' };
 const TIMEOUT_MS = 8000;
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 const TEST_SECRETS = new Set(['1x0000000000000000000000000000000AA', '2x0000000000000000000000000000000AA', '3x0000000000000000000000000000000AA']);
 
 const EMAIL = /^[^\s@<>()[\]\\,;:"]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 const PHONE = /^[0-9+().\s-]{7,40}$/;
 const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
 const NEWLINE = /[\r\n\u2028\u2029]/;
+// Bidirectional overrides and invisible characters: used to disguise names and subjects in the inbox
+const INVISIBLE = /[\u00ad\u061c\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff\ufff9-\ufffb]/;
+const has = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
 
 const PROVINCES = { AB: 'Alberta', BC: 'British Columbia', MB: 'Manitoba', NB: 'New Brunswick', NL: 'Newfoundland and Labrador', NS: 'Nova Scotia', NT: 'Northwest Territories', NU: 'Nunavut', ON: 'Ontario', PE: 'Prince Edward Island', QC: 'Quebec', SK: 'Saskatchewan', YT: 'Yukon' };
 const STATES = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma', OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming' };
@@ -48,6 +52,8 @@ const L = {
 
 const SECURITY_HEADERS = {
   'cache-control': 'no-store',
+  'strict-transport-security': 'max-age=31536000; includeSubDomains',
+  'x-robots-tag': 'noindex',
   'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
   'cross-origin-resource-policy': 'same-origin',
   'referrer-policy': 'no-referrer',
@@ -97,7 +103,8 @@ async function readForm(request, { max = MAX_BODY_BYTES, multi = [], files = [] 
   }
   try {
     const form = await new Response(new Blob(chunks), { headers: { 'content-type': request.headers.get('content-type') } }).formData();
-    const data = {}; const uploads = {};
+    // Prototype-free maps: a field named __proto__ or constructor is just a key
+    const data = Object.create(null); const uploads = Object.create(null);
     for (const [k, v] of form.entries()) {
       if (typeof v !== 'string') {
         if (!files.includes(k) || k in uploads) return { error: 'bad-request', status: 400 };
@@ -114,14 +121,14 @@ async function readForm(request, { max = MAX_BODY_BYTES, multi = [], files = [] 
 
 // Text field: trimmed, length-capped, no control characters; single-line fields reject line breaks
 function text(data, key, max, { required = false, multiline = false } = {}) {
-  const v = String(data[key] || '').trim();
-  if (v.length > max || CONTROL.test(v) || (!multiline && NEWLINE.test(v))) throw new Error(key);
+  const v = String(data[key] || '').normalize('NFC').trim();
+  if (v.length > max || CONTROL.test(v) || INVISIBLE.test(v) || (!multiline && NEWLINE.test(v))) throw new Error(key);
   if (required && !v) throw new Error(key);
   return v;
 }
 function choice(data, key, allowed) {
   const v = String(data[key] || '');
-  if (!(v in allowed)) throw new Error(key);
+  if (!has(allowed, v)) throw new Error(key);
   return v;
 }
 function num(v, max) {
@@ -213,7 +220,7 @@ const WEBSITE = /^(https?:\/\/)?[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+(:\d+)?(\/\S*)?$/
 const REG_NUMBER = /^[A-Za-z0-9 .\/-]{1,40}$/;
 function pickList(data, key, allowed) {
   const list = [...new Set([].concat(data[key] || []))];
-  if (!list.length || list.some((v) => !(v in allowed))) throw new Error(key);
+  if (!list.length || list.length > Object.keys(allowed).length || list.some((v) => !has(allowed, v))) throw new Error(key);
   return list;
 }
 function reg(data, key, required) {
@@ -412,6 +419,8 @@ async function sendEmail(env, to, replyTo, mail) {
 
 async function verifyTurnstile(request, env, token, action) {
   if (!token || token.length > 2048) return 'missing-token';
+  // Cloudflare's always-pass test secrets are for local development only
+  if (TEST_SECRETS.has(env.TURNSTILE_SECRET_KEY) && !LOCAL_HOSTS.has(new URL(request.url).hostname)) return 'test-secret-in-production';
   const body = new FormData();
   body.append('secret', env.TURNSTILE_SECRET_KEY);
   body.append('response', token);
@@ -427,7 +436,7 @@ async function verifyTurnstile(request, env, token, action) {
   if (!outcome || outcome.success !== true) return 'verification-failed';
   if (!TEST_SECRETS.has(env.TURNSTILE_SECRET_KEY)) {
     if (outcome.hostname !== new URL(request.url).hostname) return 'verification-failed';
-    if (outcome.action && outcome.action !== action) return 'verification-failed';
+    if (outcome.action !== action) return 'verification-failed';
   }
   return 'ok';
 }
@@ -447,7 +456,9 @@ async function seen(id) {
 
 async function submit(request, env, kind) {
   if (!sameOrigin(request)) return json({ ok: false, error: 'forbidden' }, 403);
-  if (await limited(env.FORM_LIMITER, `${kind}:${clientIp(request)}`)) return json({ ok: false, error: 'rate-limited' }, 429, { 'retry-after': '60' });
+  // One budget per visitor across all three forms (cf-connecting-ip is set by Cloudflare and cannot be
+  // supplied by the client; X-Forwarded-For and similar headers are never trusted)
+  if (await limited(env.FORM_LIMITER, `form:${clientIp(request)}`)) return json({ ok: false, error: 'rate-limited' }, 429, { 'retry-after': '60' });
   const carrier = kind === 'carrier';
   const { data, uploads, error, status } = await readForm(request, carrier
     ? { max: MAX_CARRIER_BYTES, multi: ['territory', 'equipment'], files: Object.keys(CARRIER_DOCS) }
@@ -463,6 +474,7 @@ async function submit(request, env, kind) {
   if (env.TURNSTILE_SECRET_KEY) {
     const v = await verifyTurnstile(request, env, String(data['cf-turnstile-response'] || ''), kind);
     if (v === 'verify-unavailable') return json({ ok: false, error: v }, 502);
+    if (v === 'test-secret-in-production') return json({ ok: false, error: 'not-configured' }, 503);
     if (v !== 'ok') return json({ ok: false, error: 'verification-failed' }, 403);
   }
 
@@ -487,7 +499,7 @@ async function route(request, env) {
     return json({ siteKey: env.TURNSTILE_SITE_KEY || null });
   }
   const kinds = { '/api/quote': 'quote', '/api/contact': 'contact', '/api/carrier': 'carrier' };
-  if (kinds[url.pathname]) {
+  if (has(kinds, url.pathname)) {
     if (request.method !== 'POST') return json({ ok: false, error: 'method-not-allowed' }, 405, { allow: 'POST' });
     return submit(request, env, kinds[url.pathname]);
   }
@@ -501,4 +513,4 @@ export default {
   },
 };
 
-export { validateQuote, quoteEmail, validateContact, validateCarrier, carrierEmail };
+export { validateQuote, quoteEmail, validateContact, contactEmail, validateCarrier, carrierEmail };

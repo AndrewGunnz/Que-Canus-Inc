@@ -140,7 +140,10 @@
   };
   var countries = function () { return ROUTES[val("route")] || ["CA", "CA"]; };
   var uid = function () {
-    return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "q" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = new Uint8Array(16);
+    crypto.getRandomValues(b);
+    return "q" + Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join("");
   };
 
   /* ---------- Places: the country follows the chosen route ---------- */
