@@ -542,6 +542,7 @@
 
   /* ---------- Turnstile (only when the site has a key configured) ---------- */
   // Rendered for the active path (its action is checked by the Worker); re-rendered if the path changes.
+  // Always visible on the review step (the owner prefers the visible Cloudflare check).
   var ts = { id: null, ready: null, kind: null, cfg: null, script: null };
   function loadTurnstile() {
     if (ts.script) return ts.script;
@@ -570,7 +571,7 @@
         if (!ok || !window.turnstile) return null;
         if (ts.id !== null) { try { window.turnstile.remove(ts.id); } catch (e) { /* already gone */ } ts.id = null; }
         ts.id = window.turnstile.render($("[data-qf-turnstile]"), {
-          sitekey: cfg.siteKey, action: action, appearance: "interaction-only", theme: "dark",
+          sitekey: cfg.siteKey, action: action, appearance: "always", theme: "dark",
           language: lang === "fr" ? "fr" : "en"
         });
         return ts.id;
