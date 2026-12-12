@@ -74,7 +74,7 @@ const PAGES = [
 
 // Public address of the site: used for canonical URLs, hreflang and structured data.
 // Change this one line when the site moves to its own domain.
-const SITE = "https://que-canus-inc.andrewgunn-cd5.workers.dev";
+const SITE = "https://quecanus.com";
 
 const layout = read("src/layout.html");
 const cta = read("src/partials/cta.html");
