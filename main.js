@@ -215,6 +215,31 @@
     phoneMq.addEventListener("change", syncEquip);
   }
 
+  /* ---------- Home cinematic band: slow parallax on the photo ----------
+     Moves only while the band is on screen, one transform per frame, never
+     with reduced motion. The photo is 24% taller than the band, so it can
+     travel up to 10% of the band height either way without showing an edge. */
+  var band = document.querySelector("[data-band]");
+  var bandMedia = band && band.querySelector(".h-band__media");
+  if (bandMedia && !reduceMotion && "IntersectionObserver" in window && window.requestAnimationFrame) {
+    var bandTick = false, bandOn = false;
+    var bandPaint = function () {
+      bandTick = false;
+      var r = band.getBoundingClientRect();
+      var vh = window.innerHeight || 1;
+      // -1 when the band enters at the bottom, +1 when it leaves at the top
+      var progress = Math.max(-1, Math.min(1, (vh / 2 - (r.top + r.height / 2)) / (vh / 2 + r.height / 2)));
+      bandMedia.style.transform = "translate3d(0," + (progress * r.height * 0.1).toFixed(1) + "px,0)";
+    };
+    var bandQueue = function () { if (bandOn && !bandTick) { bandTick = true; window.requestAnimationFrame(bandPaint); } };
+    new IntersectionObserver(function (entries) {
+      bandOn = entries[0].isIntersecting;
+      if (bandOn) bandQueue();
+    }, { rootMargin: "100px 0px" }).observe(band);
+    window.addEventListener("scroll", bandQueue, { passive: true });
+    window.addEventListener("resize", bandQueue);
+  }
+
   /* ---------- Scroll reveals ---------- */
   var revealables = document.querySelectorAll("[data-reveal], .steps, .plate");
   if ("IntersectionObserver" in window) {

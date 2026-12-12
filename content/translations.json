@@ -2,6 +2,18 @@
   "_howto": "Ordered [English, French] replacements applied to each generated English page to make its French twin. Add a pair whenever you add English copy to src/. Page titles and descriptions live in tools/build-site.mjs.",
   "pairs": [
     [
+      "Connecting Businesses.",
+      "Relier les entreprises."
+    ],
+    [
+      "Moving North America.",
+      "Faire rouler l’Amérique du Nord."
+    ],
+    [
+      "Reliable freight solutions across Canada and the United States.",
+      "Des solutions de transport fiables partout au Canada et aux États-Unis."
+    ],
+    [
       ">Become a carrier partner.<",
       ">Devenir un transporteur partenaire.<"
     ],

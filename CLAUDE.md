@@ -31,6 +31,7 @@ _headers                 security headers + CSP for every page; the inline "js" 
 tools/build-team.mjs     writes the team section into the About pages
 */index.html             GENERATED: never edit by hand; edit src/ and rebuild
 styles.css · main.js · assets/   shared by every page (root-relative URLs: /assets/…)
+assets/home/             Home cinematic band photo (coastal highway, 1774 and 960 wide); parallax in main.js
 assets/work/             How we work: carrier handshake photo (1600 and 800 wide)
 assets/services/         Services photos (hero truck, coverage map, loading docks), 2 widths each
 assets/equipment/        8 trailer photos (768×240 webp, 16:5), one per equipment card; replace a
