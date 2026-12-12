@@ -682,9 +682,9 @@ h1, h2, h3, p, dl, dd { margin: 0; }
 
 /* 3. Services (light band) */
 /* Cinematic band: a full-bleed photograph between the numbers and the services.
-   The photo is drawn 24% taller than the band and main.js shifts it with a
-   transform as the band crosses the viewport (a slow parallax); reduced motion
-   keeps it still. Gradients keep the headline readable over the sky and sea. */
+   The photo is drawn 40% taller than the band; as the band crosses the viewport
+   main.js moves it (parallax) and eases a slight zoom out (push-in feel), both as
+   one transform. Reduced motion keeps it still. Gradients keep the headline readable over the sky and sea. */
 .h-band {
   position: relative;
   isolation: isolate;
@@ -694,7 +694,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   overflow: hidden;
   background: var(--ink-0);
 }
-.h-band__media { position: absolute; inset: -12% 0; z-index: -2; will-change: transform; }
+.h-band__media { position: absolute; inset: -20% 0; z-index: -2; will-change: transform; transform-origin: 50% 50%; }
 .h-band__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; }
 .h-band::after {
   content: "";
@@ -716,7 +716,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   color: var(--fg-1);
   text-wrap: balance;
 }
-.h-band__title > span { display: block; }
+.h-band__title > .h-band__line { display: block; }
 .h-band__sub {
   margin-top: 18px;
   max-width: min(30em, 40vw);
@@ -729,6 +729,7 @@ h1, h2, h3, p, dl, dd { margin: 0; }
    darker part of the photo */
 @media (max-width: 640px) {
   .h-band { align-items: flex-end; height: 440px; }
+  .h-band__media { inset: -8% 0; }
   .h-band__img { object-position: 74% 45%; }
   .h-band__copy { padding-bottom: 36px; }
   .h-band__title, .h-band__sub { max-width: none; }
@@ -743,6 +744,27 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   .h-band__sub { max-width: 46vw; }
 }
 @media (prefers-reduced-motion: reduce) { .h-band__media { will-change: auto; } }
+/* Headline reveal: each line slides up out of its own mask, one after the other
+   (replaces the generic rise for this band only). The mask (.h-band__line) stays
+   in place so the scroll observer can see it; only the text inside moves. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .h-band .h-band__line {
+    opacity: 1;
+    transform: none;
+    overflow: hidden;
+    padding-block: 0.12em;
+    margin-block: -0.12em;
+    transition: none;
+  }
+  .js .h-band .h-band__sub { margin-top: calc(18px - 0.12em); }
+  .js .h-band .h-band__line > span {
+    display: block;
+    transform: translateY(110%);
+    transition: transform 1000ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 90ms + 80ms);
+  }
+  .js .h-band .h-band__line.is-in > span { transform: none; }
+}
 
 .h-svc { background: #fff; color: var(--charcoal); color-scheme: light; padding-block: var(--section); }
 .h-svc ::selection { background: var(--electric); color: #fff; }
