@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://quecanus.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://quecanus.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://quecanus.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quecanus.com/"/>
+  </url>
+  <url>
+    <loc>https://quecanus.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://quecanus.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://quecanus.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quecanus.com/"/>
+  </url>
+  <url>
+    <loc>https://quecanus.com/services/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://quecanus.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://quecanus.com/fr/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quecanus.com/services/"/>
+  </url>
+  <url>
+    <loc>https://quecanus.com/fr/services/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://quecanus.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://quecanus.com/fr/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quecanus.com/services/"/>
+  </url>
+  <url>
+    <loc>https://quecanus.com/how-we-work/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://quecanus.com/how-we-work/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://quecanus.com/fr/notre-facon-de-faire/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quecanus.com/how-we-work/"/>
+  </url>
+  <url>
+    <loc>https://quecanus.com/fr/notre-facon-de-faire/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://quecanus.com/how-we-work/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://quecanus.com/fr/notre-facon-de-faire/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quecanus.com/how-we-work/"/>
+  </url>
+  <url>
+    <loc>https://quecanus.com/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://quecanus.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://quecanus.com/fr/a-propos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quecanus.com/about/"/>
+  </url>
+  <url>
+    <loc>https://quecanus.com/fr/a-propos/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://quecanus.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://quecanus.com/fr/a-propos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quecanus.com/about/"/>
+  </url>
+  <url>
+    <loc>https://quecanus.com/quote/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://quecanus.com/quote/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://quecanus.com/fr/soumission/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quecanus.com/quote/"/>
+  </url>
+  <url>
+    <loc>https://quecanus.com/fr/soumission/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://quecanus.com/quote/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://quecanus.com/fr/soumission/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quecanus.com/quote/"/>
+  </url>
+  <url>
+    <loc>https://quecanus.com/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://quecanus.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://quecanus.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quecanus.com/contact/"/>
+  </url>
+  <url>
+    <loc>https://quecanus.com/fr/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://quecanus.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://quecanus.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quecanus.com/contact/"/>
+  </url>
+</urlset>

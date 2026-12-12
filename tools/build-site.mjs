@@ -155,6 +155,22 @@ for (const p of PAGES) {
   console.log(`built ${outFile(p.en)} + ${outFile(p.fr)}`);
 }
 
+// sitemap.xml and robots.txt, generated from PAGES so they never drift from the site.
+// Each English/French pair lists the other as its alternate (Google's hreflang format).
+const alt = (p) => [
+  `    <xhtml:link rel="alternate" hreflang="en-CA" href="${SITE}${p.en}"/>`,
+  `    <xhtml:link rel="alternate" hreflang="fr-CA" href="${SITE}${p.fr}"/>`,
+  `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${p.en}"/>`,
+].join("\n");
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${PAGES.flatMap((p) => [p.en, p.fr].map((url) => `  <url>\n    <loc>${SITE}${url}</loc>\n${alt(p)}\n  </url>`)).join("\n")}
+</urlset>
+`;
+writeFileSync(join(root, "sitemap.xml"), sitemap);
+writeFileSync(join(root, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`built sitemap.xml (${PAGES.length * 2} pages) + robots.txt`);
+
 const unused = pairs.filter((_, i) => !usedPairs.has(i)).map(([en]) => en.slice(0, 60));
 if (unused.length) console.log("translation pairs not used on any page:", unused);
 if (suspects.size) console.log("possible untranslated English on French pages:", [...suspects]);

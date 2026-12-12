@@ -21,7 +21,8 @@ src/partials/quote-steps.html    the 12 quote questions, shared by /quote/ and /
 src/partials/carrier-steps.html  the 12 carrier application questions (inside /contact/)
 content/translations.json  ordered [English, French] phrase pairs for the French pages
 content/team.json        team profiles (EN + FR)
-tools/build-site.mjs     builds all 12 pages; page titles/descriptions/URLs live here
+tools/build-site.mjs     builds all 12 pages plus sitemap.xml and robots.txt; page titles/descriptions/URLs
+                         and the site address (SITE = https://quecanus.com) live here
 questionnaire.js         the guided forms (quote on /quote/; contact, quote and carrier paths on /contact/): one question
                          at a time, review, submit; answers live only while the page is open (refresh = start over)
 worker/index.js          Cloudflare Worker: POST /api/quote, /api/contact, /api/carrier, GET /api/turnstile-config
